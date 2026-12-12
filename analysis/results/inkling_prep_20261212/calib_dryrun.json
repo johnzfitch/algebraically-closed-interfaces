@@ -1,0 +1,95 @@
+[
+ {
+  "seed": 901,
+  "arm": "U",
+  "atomic_with_header": "90/90",
+  "iid_with_header": "300/300",
+  "iid_name_positions": 600,
+  "atomic_fields": 90
+ },
+ {
+  "seed": 901,
+  "arm": "L",
+  "atomic_with_header": "90/90",
+  "iid_with_header": "300/300",
+  "iid_name_positions": 600,
+  "atomic_fields": 90
+ },
+ {
+  "seed": 901,
+  "arm": "X",
+  "atomic_with_header": "90/90",
+  "iid_with_header": "300/300",
+  "iid_name_positions": 600,
+  "atomic_fields": 90
+ },
+ {
+  "seed": 901,
+  "arm": "P",
+  "atomic_with_header": "90/90",
+  "iid_with_header": "300/300",
+  "iid_name_positions": 600
+ },
+ {
+  "seed": 902,
+  "arm": "U",
+  "atomic_with_header": "90/90",
+  "iid_with_header": "300/300",
+  "iid_name_positions": 600,
+  "atomic_fields": 90
+ },
+ {
+  "seed": 902,
+  "arm": "L",
+  "atomic_with_header": "90/90",
+  "iid_with_header": "300/300",
+  "iid_name_positions": 600,
+  "atomic_fields": 90
+ },
+ {
+  "seed": 902,
+  "arm": "X",
+  "atomic_with_header": "90/90",
+  "iid_with_header": "300/300",
+  "iid_name_positions": 600,
+  "atomic_fields": 90
+ },
+ {
+  "seed": 902,
+  "arm": "P",
+  "atomic_with_header": "90/90",
+  "iid_with_header": "300/300",
+  "iid_name_positions": 600
+ },
+ {
+  "seed": 903,
+  "arm": "U",
+  "atomic_with_header": "90/90",
+  "iid_with_header": "300/300",
+  "iid_name_positions": 600,
+  "atomic_fields": 90
+ },
+ {
+  "seed": 903,
+  "arm": "L",
+  "atomic_with_header": "90/90",
+  "iid_with_header": "300/300",
+  "iid_name_positions": 600,
+  "atomic_fields": 90
+ },
+ {
+  "seed": 903,
+  "arm": "X",
+  "atomic_with_header": "90/90",
+  "iid_with_header": "300/300",
+  "iid_name_positions": 600,
+  "atomic_fields": 90
+ },
+ {
+  "seed": 903,
+  "arm": "P",
+  "atomic_with_header": "90/90",
+  "iid_with_header": "300/300",
+  "iid_name_positions": 600
+ }
+]

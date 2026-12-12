@@ -658,6 +658,38 @@ Earlier plan for the fix (advisor review), for the record:
   measured questions will be read: the P-minus-U next-name penalty, and the X-minus-L excess field loss at first
   use as a predecessor. "Comparable" means the paired interval includes zero. The readings follow the
   independent audit's note of the same day. Main-run folder still absent.
+- **Pipelined-trainer check complete: the Inkling main batch runs on `train_tinker_pipe.py` (2026-12-12, 05:17 UTC).**
+  Part B (full pipelined run, calib_n2000 L seed 901, 800 steps) exited 0 at 21:16:53 PST.
+  `scratch/tinker_equiv_4/check_20261211-211737.json`.
+  - `in_flight` was 1 at steps 160, 320, 480, 640 and 800. **pass**
+  - Final atomic (27 composed) 1.000 and IID 0.9967, both at or above the calibration minimum (1.000, 0.9933);
+    all 9 atomic-only depth-1 items correct. **pass**
+  - Code read: `submit` issues `forward_backward` then `optim_step`; submission stops at an unprocessed eval step;
+    `assert not pending` runs before each eval; the pipeline is empty before the final save. **pass**
+  - Part A exact and spread clauses: pass (entry above).
+  - The one clause not met as written (Python `random` state) is not met by old-versus-old either, and was read
+    before Part B as not separating the trainers. The user was told twice and chose to run Inkling.
+  - Departure from the rule as written, to be stated when Inkling is reported: the `final_state.pt` RNG equality
+    holds for every RNG the training uses, but not for Python's global one, which the Tinker SDK draws from.
+  Step time in Part B was about 11 to 13 s (submit to done), not the hoped 1 clock cycle; 32 runs at about
+  1.7 h each is about 2.3 days.
+- **Inkling main batch started (2026-12-12, 06:15 UTC).** `configs/jobs/main_inkling.json` (32 jobs, `tinker_pipe`,
+  n2000, seeds 0 to 7, seed outer and arm inner). Gate `gate/records/main_inkling_20261211-211839.json` passed all
+  4 signatures (U, L, X, P). Run detached as a Windows process: `scratch/chain.py inkling_main`, pid 20472. Log
+  `scratch/chain_inkling_main.log`; queue log `runs/exp1/queue_logs/main_inkling.jsonl`. The console log holds
+  eval lines for every split and is not read while the batch is blinded.
+- **Inkling comparison script frozen before any Inkling main score (2026-12-12, about 06:45 UTC).**
+  `analysis/inkling_compare.py` (sha256 `f751a0987505fd2cd56a697243a21e63fa355307dd5523912011695b6e7b8466`) computes the three questions in
+  `analysis/INKLING_QUESTIONS.md` for both reporting populations (all answers; answers that open with the trained
+  header), with Inkling paired world by world against the mean of Qwen, Gemma and SmolLM3.
+  - `reproduce` mode recomputes the open-model Q1 and Q2 values from raw arrays and matches the audit's
+    `architecture` summary with no mismatch (an earlier run summing float32 differed at about 1e-8 relative and is
+    kept as `reproduce_float32sum.json`). Output `analysis/results/inkling_prep_20261212/`.
+  - `calib` dry run, atomic and IID files only, on the 12 n2000 calibration runs: 90/90 atomic and 300/300 IID
+    answers open with the header in every run; name extraction gives 600 IID positions per run, and
+    standalone-field extraction 90 per U, L and X run. No other split was opened.
+  - The Q3 depth table was checked on an already reported model (Qwen X seed 0): counts add up.
+  No Inkling main run had finished when this was written.
 
 ## Disk
 
