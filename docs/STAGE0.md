@@ -622,6 +622,37 @@ Earlier plan for the fix (advisor review), for the record:
     `analysis/results/mixed_logit_20261212/` and not used. statsmodels 0.15.0 and patsy 1.0.3 were installed
     with `pip --target scratch/analysis_env/site --no-deps`; `.venv` is unchanged.
   - Checked: the 128-token generation budget does not truncate any correct output (longest target 99 tokens).
+- **Pipelined-trainer check, Part A read against the pass rule (2026-12-12, 03:35 UTC).** Session 8a98e6 took
+  over Inkling from here (agreed with session algebra-env-7f, which keeps running the `tinker_equiv_4` driver
+  untouched). Script `scratch/tinker_equiv_4_check.py`; output `scratch/tinker_equiv_4/check_20261211-193522.json`.
+  Only the six `tinker_equiv_4` A runs are used (3 old, 3 pipelined, all `done.json`).
+  - Exact: step-1 loss bit-identical in all 6 (6.421334266662598); `batch_items`, `lr`, `n_target_tokens`,
+    `tokens_seen` and `epoch` equal at every step in all 6; step-0 atomic and IID eval arrays identical in all 6;
+    `final_state.pt` `order`, `pos_in_epoch`, `tokens_seen` and RNG states `numpy_global`, `torch_cpu` and
+    `data_generator` equal in all 6. **pass**
+  - **One clause fails as written, for the old trainer too:** the `python` RNG state in `final_state.pt` differs
+    across runs. There are 3 distinct states among the 6 runs, and old repeat 1 differs from old repeats 2 and 3. The trainers
+    seed Python's global `random` (`runio.py`) but never draw from it; the Tinker SDK does: retry jitter
+    (`tinker/lib/retry_handler.py`), JWT refresh timing (`tinker/lib/_jwt_auth.py`) and client backoff
+    (`tinker/_base_client.py`). Its state at the end therefore counts service retries, not training. The data
+    order and every RNG the training uses are equal. The clause cannot be met by old-versus-old, so it does not
+    separate the trainers; read like the 01:50 UTC stall entry above. This reading is written here before Part B
+    is read.
+  - Spread: g1 = 1.5% (the PLAN gate-versus-full value; old-vs-old here 0.16 to 0.60%). Pipe-vs-old step-1
+    grad-norm gaps 0.03 to 0.88%, all under 3 x g1 = 4.5%. **pass.** Mean |loss difference| over steps 2 to 30:
+    old-vs-old 0.026 to 0.042, pipe-vs-old 0.018 to 0.036, all under 3 x 0.042. **pass.**
+  - Step-30 atomic and IID (reported, not judged): atomic 0.01 to 0.06, IID 0 in all six (30 steps is early).
+  - Part B (full pipelined L seed 901, 800 steps) started 19:34:52 PST (03:34:52 UTC); `in_flight` and final
+    accuracy are read when it finishes.
+- **Inkling architecture questions written before any Inkling main score (2026-12-12, about 04:08 UTC).** User
+  (same day): Inkling cannot change the verdict, but the looped architecture is now the main interest, so the batch
+  runs. `analysis/INKLING_QUESTIONS.md` (sha256 `118093407abf119944066aef3217c596727081b7f6fa1f5a2063e4295b921b2e`) states three descriptive comparisons:
+  - the P-minus-U next-name penalty given the correct prefix;
+  - the X-minus-L excess field loss when an atomic-only primitive is first used as a predecessor;
+  - accuracy and failure classes by depth.
+  Each is paired by world against the mean of the three open pretrained models. The metrics and baselines come
+  from the independent audit's `architecture.py`. PLAN's rule and the Qwen predictions are unchanged.
+  `runs/exp1/main/inkling-2-mini/` did not exist at the time of writing.
 
 ## Disk
 

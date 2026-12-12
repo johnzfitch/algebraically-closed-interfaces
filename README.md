@@ -26,8 +26,8 @@ Zack Fitch &middot; December 2026
 > The wiring cost does appear elsewhere, at a sharply defined point (&sect;5).
 
 > [!NOTE]
-> **In progress: Inkling 2 Mini, a looped transformer.** Its main batch (4 arms &times; 8 worlds) runs on
-> Tinker. It cannot change the verdict above, and that is not why it runs. Three questions about what looping
+> **Next: Inkling 2 Mini, a looped transformer.** It has passed calibration, and its main batch (4 arms &times;
+> 8 worlds) starts on Tinker once a check of its faster trainer finishes. It cannot change the verdict above, and that is not why it runs. Three questions about what looping
 > might change were written down before any Inkling score existed (&sect;8).
 
 ---
@@ -68,8 +68,9 @@ algebra of an interface from other differences:
 - program length;
 - whether intermediate results are visible.
 
-Two literature reviews written for this project (cited in [`docs/PLAN.md`](docs/PLAN.md)) both concluded that
-the strong form of the hypothesis had not been tested.
+Two literature reviews were written for this project (cited in [`docs/PLAN.md`](docs/PLAN.md)). Neither found a
+study that isolates the interface's algebra. One judged the hypothesis plausible but untested. The other noted
+that the one exposure-controlled test it found, in a language built from pure combinators, points the other way.
 
 This experiment holds those factors fixed and varies only the interface. It also includes a control arm that
 splits the bespoke interface's cost into its two parts: more names to learn (*vocabulary*), and having to
@@ -180,7 +181,7 @@ learn. The from-scratch model is reported separately as an exposure control.</dd
 | [Gemma 4 E2B][gemma] | base, LoRA | Runpod RTX 4090 | 500 | 8 &times; 4 |
 | [SmolLM3-3B-Base][smol] | base, LoRA | Runpod RTX 4090 | 1,000 | 8 &times; 4 |
 | Scratch transformer, 7.5M parameters | no pretraining, word-level | Runpod RTX 4090 | 1,000 | 20 &times; 4 |
-| [Inkling 2 Mini][inkling] | looped MoE, chat, LoRA | Tinker | 2,000 | 8 &times; 4, *running* |
+| [Inkling 2 Mini][inkling] | looped MoE, chat, LoRA | Tinker | 2,000 | 8 &times; 4, *not yet run* |
 
 - **Fixed for every model and arm:** LoRA r16/&alpha;32 on all decoder linear layers, lr 2&times;10<sup>&minus;4</sup>,
   AdamW, 5% warmup then linear decay, gradient clip 1.0, batch 32, 10 epochs. The scratch model used lr
@@ -241,9 +242,9 @@ Four observations go beyond the verdict:
 3. **Brevity has a cost.** The pipe arm, the shortest syntax, has a larger gap than U in Qwen, SmolLM3 and the
    scratch model (all 20 seeds), but not in Gemma. Pooled over the pretrained models: +6.9 [+1.4, +12.4].
    - The independent audit (&sect;10) measured the next-name error at held-out junctions given a correct
-     prefix. It reproduces this contrast almost exactly: +5.8, +0.5, +14.0 and +18.7 points.
-   - So the pipe penalty arises when the model picks the next primitive at the novel junction, not from errors
-     carried forward.
+     prefix. It gives nearly the same values: +5.8, +0.5, +14.0 and +18.7 points.
+   - Free generation and the correct-prefix score mostly coincide on these short programs, so this is a
+     decomposition, not an independent result. It places the penalty at the choice of the next primitive.
 4. **The pattern is not an artifact of accuracies near 100%.** Every contrast that is not near zero keeps its
    sign on the per-seed log-odds scale.
 
@@ -277,11 +278,11 @@ predecessor.</sub>
 - **U and L are about 20 points above X here** in the pretrained models (U&minus;X +21.6 [+9.8, +33.5], 8 of 8
   worlds). This is the pattern the plan had named as evidence for a wiring cost, and it shows up where the
   primary split could not see it.
-- **The failure is precise.** X's field errors here all name the wrong *previous-output field*, at the step
-  right after the atomic-only primitive. The next primitive's *name* is right 95&ndash;99% of the time.
+- **The failure is precise.** Nearly all of X's field errors here name the wrong *previous-output field*, at the
+  step right after the atomic-only primitive: 63 of 63 in Qwen, 209 of 212 in Gemma and 53 of 53 in SmolLM3. The next primitive's *name* is right 95&ndash;99% of the time.
 - **The model knows the field, just not in that role.** The pretrained models produce the field almost
-  perfectly as the standalone return (loss about 10<sup>&minus;5</sup> nats). In the predecessor position, the
-  loss on the same tokens is 0.3 to 3.3 nats (Figure 3B). The X-minus-L excess is positive in all 8 worlds in
+  perfectly as the standalone return (mean loss 10<sup>&minus;5</sup> nats or less). In the predecessor position,
+  the mean loss on the same tokens is 0.33 to 3.3 nats (Figure 3B). The X-minus-L excess is positive in all 8 worlds in
   each of the three models.
 - **The scratch model does not show it** at all.
 
@@ -300,10 +301,13 @@ better", and it is the main lead this experiment leaves for a follow-up.
 - **Slot binding.** A primitive never trained as a successor mostly cannot be written as one. Accuracy drops 47
   to 85 points between the first and later positions, in every model and arm except Gemma's pipe arm (14
   points). The scratch model shows it too, so it does not depend on pretrained knowledge of the words.
-- **The right answer is present, then overwritten.** A linear probe trained on IID junctions reads the hidden
-  states at the junctions the model got *wrong*. In the pretrained models it recovers the described primitive
-  most of the time in the upper-middle layers. That falls off before the output, most sharply in SmolLM3, which
-  peaks at layers 22&ndash;24. The scratch model's 7 layers show no such peak.
+- **In Qwen, the right answer is present and then overwritten.** A linear probe trained on IID junctions reads
+  the hidden states at the junctions the model got *wrong*. In Qwen's arm L, it names the described primitive
+  at 86% of those junctions three-quarters of the way up, and at 56% in the last layer.
+  - SmolLM3 shows the same rise and fall, peaking earlier (0.97 at layer 22 in L).
+  - Gemma's curves peak lower (0.79 in L, 0.56 in P) and fall less by the last layer (0.61 and 0.56).
+  - The prediction written from Qwen at the fixed 0.75 depth (P6) therefore failed in both models.
+  - The scratch model's 7 layers show no peak.
 
 <p>
 <picture>
@@ -311,7 +315,7 @@ better", and it is the main lead this experiment leaves for a follow-up.
   <img src="docs/figures/fig4-probes-light.png" alt="Probe accuracy for the described primitive at failed held-out junctions, by relative layer depth">
 </picture>
 <br><sub><b>Figure 4.</b> At held-out junctions the model got wrong: the share where a probe trained on IID
-junctions names the primitive the task described. Pooled over seeds, final checkpoint.</sub>
+junctions names the primitive the task described. Pooled over seeds, final checkpoint. Exploratory.</sub>
 </p>
 
 ## 7. Predictions that did not transfer
@@ -380,7 +384,8 @@ compared world by world against the mean of the three open pretrained models:
 There is only one looped model, and it is also a chat model trained by a different recipe, so a difference here
 would describe this model, not looping as such. Two cleaner follow-ups exist:
 
-- **Inkling 2 Mini Base:** the same architecture, trained with plain completion.
+- **Inkling 2 Mini Base:** the base checkpoint the chat model was post-trained from. It would remove the
+  chat-versus-base difference.
 - **A variable-loop research checkpoint:** trained with one to five passes, so the pass count can be changed at
   evaluation with the weights fixed. That would be a direct intervention on depth.
 
@@ -423,7 +428,7 @@ would describe this model, not looping as such. Two cleaner follow-ups exist:
   - adapters;
   - optimizer and RNG state.
 
-  Final hidden states were also saved for a fixed probe set. Failed attempts were kept: about 160 GB in all.
+  Final hidden states were also saved for a fixed probe set. Failed attempts were kept: about 190 GB in all.
 - **Staged unblinding.** The analysis scripts and reading rules were hash-recorded in the lab notebook before
   the Gemma, SmolLM3 and scratch scores were opened. Every script written afterwards is labelled post hoc.
 - **Transfers verified.** All 26,852 files (157 GB) from the rented GPUs were checked against a sha256 manifest

@@ -150,13 +150,13 @@ def fig_atomic_only(theme, t):
             mk = MODEL_MARK[mi]
             ax2.scatter(x + rng.uniform(-0.03, 0.03, len(v)), v, s=10, marker=mk,
                         color=t['mute'] if mi == 3 else ARM_COL['X'], alpha=0.35, lw=0)
-            ax2.plot(x, np.exp(np.log(v).mean()), mk, ms=7, color=t['mute'] if mi == 3 else ARM_COL['X'],
+            ax2.plot(x, v.mean(), mk, ms=7, color=t['mute'] if mi == 3 else ARM_COL['X'],
                      mfc=t['bg'] if mi == 3 else ARM_COL['X'], label=label if ci == 0 else None)
     ax2.set_yscale('log')
     ax2.set_xticks(range(3), [c[1] for c in conds])
     ax2.set_ylabel('loss on the output field (nats, log)')
     ax2.set_title('B. Arm X, same field, three contexts (correct prefix)', loc='left')
-    ax2.text(0.99, 0.02, 'small: one world; large: geometric mean', transform=ax2.transAxes, ha='right',
+    ax2.text(0.99, 0.02, 'small: one world; large: mean over worlds', transform=ax2.transAxes, ha='right',
              va='bottom', color=t['mute'], fontsize=8)
     ax2.legend(fontsize=8, loc='upper left')
     ax2.grid(axis='x', visible=False)
