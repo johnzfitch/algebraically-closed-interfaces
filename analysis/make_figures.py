@@ -1,211 +1,253 @@
-"""Figures for README.md, drawn only from result files in this repository.
+"""Build both themes from published Batch A tables. No training archive required.
 
-    python analysis/make_figures.py
-
-Writes docs/figures/<name>-light.png and <name>-dark.png. Inputs:
-    analysis/results/main_*/per_run.jsonl                    per-run exact match on every split
-    analysis/results/decision_20261212/secondary_cuts.json  atomic-only split cut by position
-    analysis/results/explore_*/probes_[LP].jsonl             linear probes on final hidden states
-    analysis/results/independent_audit_20261212/architecture/seeds.csv
-                                                            correct-prefix field losses (Codex audit)
-Post hoc and descriptive. The decision-rule numbers come from analysis/analyze_main.py, not from here.
+Use a fresh --out directory. A replacement --summary is allowed with
+--primary-only so archived probe and field results never stand in for new runs.
 """
-import csv, json, os
+import argparse
 from collections import defaultdict
+import csv
+from io import BytesIO
+import json
+import os
+from pathlib import Path
+from statistics import mean
 
-import numpy as np
 import matplotlib
-matplotlib.use('Agg')
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from scipy import stats
+import numpy as np
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-RES = os.path.join(ROOT, 'analysis', 'results')
-OUT = os.path.join(ROOT, 'docs', 'figures')
-MODELS = [('Qwen3.5-2B', 'main_qwen_gc_20261211-031733', 'explore_qwen_20261211', 'qwen', 'Qwen'),
-          ('Gemma 4 E2B', 'main_rp_gemma_20261211-181122', 'explore_gemma_20261212', 'gemma', 'Gemma'),
-          ('SmolLM3-3B', 'main_rp_smollm3_20261211-181132', 'explore_smollm3_20261212', 'smollm3', 'SmolLM3'),
-          ('Scratch 7.5M', 'main_rp_scratch_20261211-181212', 'explore_scratch_20261212', 'scratch', 'Scratch')]
-ARMS = ['U', 'L', 'X', 'P']
-ARM_NAME = {'U': 'U  uniform (closed)', 'L': 'L  bespoke, local', 'X': 'X  bespoke, crossing', 'P': 'P  pipe'}
-# Okabe-Ito, readable in both themes and for colour-blind readers
-ARM_COL = {'U': '#0072B2', 'L': '#E69F00', 'X': '#D55E00', 'P': '#009E73'}
-THEMES = {'light': dict(fg='#1f2328', mute='#656d76', grid='#d0d7de', bg='#ffffff', band='#eaeef2'),
-          'dark': dict(fg='#e6edf3', mute='#8d96a0', grid='#30363d', bg='#0d1117', band='#161b22')}
+from batch_a import FAMILIES, HERE, RESULTS, per_run, select
+from verify import count, interval
 
-
-def per_run(folder):
-    rows = [json.loads(l) for l in open(os.path.join(RES, folder, 'per_run.jsonl'), encoding='utf-8') if l.strip()]
-    d = defaultdict(dict)
-    for r in rows:
-        d[r['arm']][r['seed']] = r
-    return d
-
-
-def tci(x):
-    x = np.asarray(x, float)
-    m = x.mean()
-    h = stats.t.ppf(0.975, len(x) - 1) * x.std(ddof=1) / np.sqrt(len(x))
-    return m, m - h, m + h
+ARMS = "ULXP"
+LABELS = [f.label for f in FAMILIES]
+MARKERS = ["o", "s", "D", "^"]
+THEMES = {
+    "light": dict(bg="#ffffff", fg="#1d2735", dim="#475769", grid="#d8e0e8",
+                  band="#e6eef9", bar="#ae4332", ink=["#135ca1", "#b34e0c", "#00755e", "#58657a"]),
+    "dark": dict(bg="#0d1117", fg="#f1f5fc", dim="#b2bfcd", grid="#313c4a",
+                 band="#182b41", bar="#ff9d83", ink=["#74bfff", "#ffa765", "#54dabb", "#c1c7d6"]),
+}
 
 
 def style(t):
-    plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 10, 'text.color': t['fg'],
-                         'axes.labelcolor': t['fg'], 'axes.edgecolor': t['grid'], 'xtick.color': t['mute'],
-                         'ytick.color': t['mute'], 'axes.facecolor': t['bg'], 'figure.facecolor': t['bg'],
-                         'savefig.facecolor': t['bg'], 'axes.spines.top': False, 'axes.spines.right': False,
-                         'axes.grid': True, 'grid.color': t['grid'], 'grid.linewidth': 0.6, 'axes.axisbelow': True,
-                         'legend.frameon': False, 'axes.titleweight': 'bold', 'axes.titlesize': 11})
+    return {
+        "font.family": "DejaVu Sans", "font.size": 11, "text.color": t["fg"],
+        "axes.labelcolor": t["dim"], "axes.facecolor": t["bg"], "axes.axisbelow": True,
+        "axes.titlesize": 13, "axes.titleweight": "bold", "axes.titlepad": 10,
+        "figure.facecolor": t["bg"], "savefig.facecolor": t["bg"],
+        "xtick.color": t["dim"], "ytick.color": t["dim"],
+        "xtick.major.size": 0, "ytick.major.size": 0, "xtick.major.pad": 6, "ytick.major.pad": 6,
+        "grid.color": t["grid"], "grid.linewidth": .8,
+        **{f"axes.spines.{side}": False for side in ("top", "bottom", "right", "left")},
+    }
 
 
-def save(fig, name, theme):
-    os.makedirs(OUT, exist_ok=True)
-    fig.savefig(os.path.join(OUT, f'{name}-{theme}.png'), dpi=160, bbox_inches='tight')
+def save(fig, path):
+    buf = BytesIO()
+    fig.savefig(buf, format="png", dpi=180, metadata={"Software": "Matplotlib"})
     plt.close(fig)
+    temp = path.with_suffix(".tmp")
+    with temp.open("xb") as f:
+        f.write(buf.getvalue())
+    os.replace(temp, path)
 
 
-def gaps(d, arm):
-    return {s: 100 * (r['iid.exact'] - r['pair.exact']) for s, r in d[arm].items()}
+def paired_gaps(paths):
+    result = []
+    for family, path in paths.items():
+        grid = per_run(family, path)
+        by_arm = {}
+        for arm in ARMS:
+            scores = [grid[arm, seed] for seed in range(family.worlds)]
+            by_arm[arm] = [(count(r["iid.exact"], 300) - count(r["pair.exact"], 300)) / 3
+                           for r in scores]
+        result.append(by_arm)
+    return result
 
 
-def fig_gaps(theme, t, data):
-    fig, axes = plt.subplots(1, 4, figsize=(12, 3.4), sharey=False)
-    rng = np.random.default_rng(0)
-    for ax, (label, *_), d in zip(axes, MODELS, data):
-        for i, a in enumerate(ARMS):
-            g = np.array(list(gaps(d, a).values()))
-            m, lo, hi = tci(g)
-            ax.scatter(i + rng.uniform(-0.17, 0.17, len(g)), g, s=12, color=ARM_COL[a], alpha=0.45, lw=0)
-            ax.errorbar(i, m, yerr=[[m - lo], [hi - m]], fmt='o', color=ARM_COL[a], ms=6, capsize=3, lw=1.6)
-        ax.axhline(0, color=t['mute'], lw=0.8)
+def contrasts(t, gaps):
+    fig, axes = plt.subplots(2, 2, figsize=(10.2, 5.8), layout="constrained")
+    fig.get_layout_engine().set(w_pad=.14, h_pad=.12, wspace=.05, hspace=.09)
+    for ax, (name, a, b) in zip(axes.flat, [("Closure", "X", "U"), ("Wiring", "X", "L"),
+                                           ("Vocabulary", "L", "U"), ("Brevity", "P", "U")]):
+        primary = name == "Closure"
+        ax.set_title(f"{name}    {a} − {b}", loc="left")
+        ax.set_ylim(-.53, 3.53)
+        ax.set_yticks(range(4), LABELS[::-1])
+        estimates = [interval([x - y for x, y in zip(group[a], group[b], strict=True)])
+                     for group in gaps]
+        bound = max(13 if primary else 32, max(abs(v) for row in estimates for v in row) * 1.04)
+        ax.set_xlim(-bound, bound)
+        if bound <= (13 if primary else 32):
+            ax.set_xticks([-10, -5, 0, 5, 10] if primary else [-30, -15, 0, 15, 30])
+        ax.grid(axis="x")
+        if primary:
+            ax.axvspan(-10, 10, color=t["band"], zorder=0)
+            ax.axvline(10, color=t["bar"], lw=1.6, ls=(0, (4, 3)))
+        ax.axvline(0, color=t["dim"], lw=1)
+        for i, (m, lo, hi) in enumerate(estimates):
+            y, color = 3 - i, t["ink"][i]
+            ax.plot([lo, hi], [y, y], color=color, lw=2.4, solid_capstyle="round")
+            ax.plot(m, y, marker=MARKERS[i], ms=8, color=color,
+                    mfc=t["bg"] if i == 3 else color, mew=1.6)
+            ax.text(1.03, y, f"{m:+.3f}".replace("-", "−"), color=color, fontweight="bold",
+                    transform=ax.get_yaxis_transform(), va="center", ha="left")
+    fig.supxlabel("Difference in generalization gaps (percentage points)", fontsize=11)
+    return fig
+
+
+def worlds(ax, t, i, x, values, width, bars=False):
+    """Spread small dots deterministically. Offset the world mean so it stays visible."""
+    color = t["ink"][i]
+    dx = np.linspace(-width, width * .4, len(values))
+    rng = np.random.default_rng(i)
+    ax.scatter(x + rng.permutation(dx), values, s=20, alpha=.68, color=color,
+               linewidths=0, clip_on=False, zorder=3)
+    m = mean(values)
+    center = x + width * .91
+    if bars:
+        _, lo, hi = interval(values)
+        ax.errorbar(center, m, yerr=[[m - lo], [hi - m]], ecolor=color,
+                    lw=2, capsize=3, capthick=1.7, zorder=4)
+    ax.plot(center, m, marker=MARKERS[i], ms=8, mec=t["bg"], mew=1.1,
+            mfc=color, ls="none", zorder=5)
+
+
+def by_world(t, gaps):
+    fig, axes = plt.subplots(1, 4, figsize=(10.2, 3.65), sharey=True, layout="constrained")
+    fig.get_layout_engine().set(w_pad=.09, h_pad=.1)
+    extent = [v for group in gaps for values in group.values() for v in (*values, *interval(values))]
+    limits = min(-6, min(extent) - 2), max(54, max(extent) + 2)
+    for i, (ax, group) in enumerate(zip(axes, gaps, strict=True)):
+        ax.set_title(f"{LABELS[i]}  ({len(group['X'])})", color=t["ink"][i])
         ax.set_xticks(range(4), ARMS)
-        ax.set_title(label + (f'  (n={len(g)})'))
-        ax.grid(axis='x', visible=False)
-    axes[0].set_ylabel('IID − held-out-pair exact match (points)')
-    fig.suptitle('Generalization gap by interface: seeds (dots), mean and 95% CI', x=0.01, ha='left',
-                 color=t['fg'], fontsize=11)
-    fig.tight_layout()
-    save(fig, 'fig1-gaps', theme)
+        ax.set_xlim(-.5, 3.5)
+        ax.set_ylim(*limits)
+        if limits == (-6, 54):
+            ax.set_yticks(range(0, 51, 10))
+        ax.grid(axis="y")
+        ax.axhline(0, color=t["dim"], lw=1)
+        for j, arm in enumerate(ARMS):
+            worlds(ax, t, i, j, group[arm], .31, bars=True)
+    axes[0].set_ylabel("IID − Pair (points)")
+    return fig
 
 
-CONTRASTS = [('Closure', 'X', 'U', 'gap X − gap U  (primary)'), ('Wiring', 'X', 'L', 'gap X − gap L'),
-             ('Vocabulary', 'L', 'U', 'gap L − gap U'), ('Brevity', 'P', 'U', 'gap P − gap U')]
-MODEL_MARK = ['o', 's', 'D', '^']
+def table(path):
+    with path.open(encoding="utf8", newline="") as f:
+        return list(csv.DictReader(f))
 
 
-def fig_contrasts(theme, t, data):
-    fig, axes = plt.subplots(1, 4, figsize=(12, 3.3), sharey=True)
-    for ax, (name, a, b, desc) in zip(axes, CONTRASTS):
-        for mi, ((label, *_), d) in enumerate(zip(MODELS, data)):
-            ga, gb = gaps(d, a), gaps(d, b)
-            m, lo, hi = tci([ga[s] - gb[s] for s in sorted(ga)])
-            col = t['mute'] if mi == 3 else t['fg']
-            y = 3 - mi
-            ax.plot([lo, hi], [y, y], color=col, lw=1.8, solid_capstyle='round')
-            ax.plot(m, y, MODEL_MARK[mi], color=col, ms=6.5, mfc=t['bg'] if mi == 3 else col)
-        ax.axvline(0, color=t['mute'], lw=0.9)
-        if name == 'Closure':
-            ax.axvspan(-10, 10, color=t['band'], zorder=0)
-            ax.axvline(10, color=ARM_COL['X'], lw=1.1, ls='--')
-            ax.text(10.6, 3.45, 'support\nbar', color=ARM_COL['X'], fontsize=8, va='top')
-            ax.set_xlim(-12, 16)
-        ax.set_title(name, loc='left')
-        ax.set_xlabel(desc, color=t['mute'], fontsize=9)
-        ax.grid(axis='y', visible=False)
-        ax.set_ylim(-0.6, 3.6)
-    axes[0].set_yticks(range(4), [m[0] for m in MODELS][::-1])
-    axes[0].tick_params(axis='y', length=0)
-    fig.suptitle('Pre-specified contrasts, points: mean and 95% t-interval over seeds '
-                 '(shaded: the null band; scratch hollow, reported separately)',
-                 x=0.01, ha='left', color=t['fg'], fontsize=11)
-    fig.tight_layout()
-    save(fig, 'fig2-contrasts', theme)
+def atomic(t):
+    first = table(HERE / "review/first_by_world.csv")
+    seeds = table(RESULTS / "independent_audit_20261212/architecture/seeds.csv")
+    fig, (acc, loss) = plt.subplots(2, 1, figsize=(10.2, 6.45), layout="constrained")
+    fig.get_layout_engine().set(w_pad=.16, h_pad=.13, hspace=.13)
+    acc.set_title("A    Programs starting with an atomic-only operation", loc="left")
+    acc.set_ylabel("Exact match (%)")
+    acc.set_yticks(range(0, 101, 25))
+    acc.set_ylim(0, 108)
+    acc.set_xlim(-.55, 15.55)
+    acc.set_xticks(range(16), list(ARMS) * 4)
+    acc.grid(axis="y")
+    for i, family in enumerate(FAMILIES):
+        for j, arm in enumerate(ARMS):
+            values = [100 * int(r["exact"]) / int(r["n"]) for r in first
+                      if r["model"] == family.label and r["arm"] == arm]
+            worlds(acc, t, i, 4 * i + j, values, .32)
+        acc.text(4 * i + 1.5, 4, family.label, color=t["ink"][i], ha="center", weight="bold")
+        if i:
+            acc.axvline(4 * i - .5, color=t["grid"], lw=1)
+
+    loss.set_title("B    Predicting the output field in X with a correct prefix", loc="left")
+    loss.set_ylabel("Loss (nats, log scale)")
+    loss.set_yscale("log")
+    loss.set_yticks([1e-6, 1e-4, 1e-2, 1])
+    loss.set_ylim(2e-7, 23)
+    loss.set_xlim(-.55, 11.55)
+    loss.set_xticks(range(12), LABELS * 3, fontsize=9)
+    loss.grid(axis="y")
+    loss.axvspan(7.5, 11.55, color=t["band"], zorder=0)
+    loss.axvline(3.5, color=t["grid"], lw=1)
+    contexts = [("atomic_only_return", "Alone"), ("atomic_only_out", "First use in a chain"),
+                ("pair_out", "Pair reference")]
+    for j, (field, label) in enumerate(contexts):
+        loss.text(4 * j + 1.5, -.21, label, ha="center", va="top", weight="bold",
+                  transform=loss.get_xaxis_transform())
+        for i, family in enumerate(FAMILIES):
+            values = [float(r[field]) for r in seeds if r["model"] == family.label and r["arm"] == "X"]
+            worlds(loss, t, i, 4 * j + i, values, .3)
+    return fig
 
 
-def fig_atomic_only(theme, t):
-    sc = json.load(open(os.path.join(RES, 'decision_20261212', 'secondary_cuts.json'), encoding='utf-8'))
-    seeds = list(csv.DictReader(open(os.path.join(RES, 'independent_audit_20261212', 'architecture', 'seeds.csv'),
-                                     encoding='utf-8')))
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 3.9), gridspec_kw={'width_ratios': [1.05, 1]})
-    w = 0.19
-    for mi, (label, _, _, key, _) in enumerate(MODELS):
-        mp = sc[key]['splits']['atomic_only, primitive first']['mean_pct']
-        for ai, a in enumerate(ARMS):
-            ax1.bar(mi + (ai - 1.5) * w, mp[a], w * 0.92, color=ARM_COL[a], label=ARM_NAME[a] if mi == 0 else None)
-    ax1.set_xticks(range(4), [m[0] for m in MODELS])
-    ax1.set_ylim(0, 105)
-    ax1.set_ylabel('exact match (%)')
-    ax1.set_title('A. Atomic-only primitive used first', loc='left')
-    ax1.legend(loc='lower left', fontsize=8, ncol=2, bbox_to_anchor=(0, -0.42))
-    ax1.grid(axis='x', visible=False)
-    # B: X-arm loss on the output field, three contexts (Codex audit, correct prefix)
-    conds = [('atomic_only_return', 'standalone\nreturn'), ('pair_out', 'familiar predecessor,\nnovel pair'),
-             ('atomic_only_out', 'first use as\npredecessor')]
-    rng = np.random.default_rng(1)
-    for mi, (label, _, _, _, ck) in enumerate(MODELS):
-        rows = [r for r in seeds if r['model'] == ck and r['arm'] == 'X']
-        for ci, (col, _) in enumerate(conds):
-            v = np.array([max(float(r[col]), 1e-7) for r in rows])
-            x = ci + (mi - 1.5) * 0.17
-            mk = MODEL_MARK[mi]
-            ax2.scatter(x + rng.uniform(-0.03, 0.03, len(v)), v, s=10, marker=mk,
-                        color=t['mute'] if mi == 3 else ARM_COL['X'], alpha=0.35, lw=0)
-            ax2.plot(x, v.mean(), mk, ms=7, color=t['mute'] if mi == 3 else ARM_COL['X'],
-                     mfc=t['bg'] if mi == 3 else ARM_COL['X'], label=label if ci == 0 else None)
-    ax2.set_yscale('log')
-    ax2.set_xticks(range(3), [c[1] for c in conds])
-    ax2.set_ylabel('loss on the output field (nats, log)')
-    ax2.set_title('B. Arm X, same field, three contexts (correct prefix)', loc='left')
-    ax2.text(0.99, 0.02, 'small: one world; large: mean over worlds', transform=ax2.transAxes, ha='right',
-             va='bottom', color=t['mute'], fontsize=8)
-    ax2.legend(fontsize=8, loc='upper left')
-    ax2.grid(axis='x', visible=False)
-    fig.tight_layout()
-    save(fig, 'fig3-atomic-only', theme)
+def curve(family, arm):
+    totals = defaultdict(lambda: [0, 0])
+    for line in (RESULTS / family.explore / f"probes_{arm}.jsonl").read_bytes().splitlines():
+        row = json.loads(line)
+        n = row["n_heldout_model_wrong"]
+        if n:
+            item = totals[row["layer"]]
+            item[0] += count(row["A_heldout_when_model_wrong"], n)
+            item[1] += n
+    layers = sorted(totals)
+    sizes = {n for _, n in totals.values()}
+    if len(sizes) != 1:
+        raise ValueError(f"Inconsistent layer denominators in {family.label} {arm}")
+    n = sizes.pop()
+    return layers, [100 * totals[layer][0] / n for layer in layers], n
 
 
-def probe_curve(folder, arm):
-    p = os.path.join(RES, folder, f'probes_{arm}.jsonl')
-    acc = defaultdict(lambda: [0.0, 0])
-    for l in open(p, encoding='utf-8'):
-        r = json.loads(l)
-        n = r['n_heldout_model_wrong']
-        if n and r['A_heldout_when_model_wrong'] == r['A_heldout_when_model_wrong']:
-            acc[r['layer']][0] += r['A_heldout_when_model_wrong'] * n
-            acc[r['layer']][1] += n
-    layers = sorted(acc)
-    return np.array(layers), np.array([acc[k][0] / acc[k][1] for k in layers]), acc[layers[0]][1]
-
-
-def fig_probes(theme, t):
-    fig, axes = plt.subplots(1, 2, figsize=(11, 3.7), sharey=True)
-    for ax, arm in zip(axes, ['L', 'P']):
-        for mi, (label, _, ex, _, _) in enumerate(MODELS):
-            L, a, n = probe_curve(ex, arm)
-            ax.plot(L / L.max(), a, marker=MODEL_MARK[mi], ms=4, lw=1.5,
-                    color=t['mute'] if mi == 3 else ARM_COL[arm], alpha=0.35 + 0.65 * (mi != 3) * (1 - mi * 0.2),
-                    mfc=t['bg'] if mi == 3 else None, label=f'{label} ({n} failures)')
-        ax.set_title(f'Arm {arm}', loc='left')
-        ax.set_xlabel('relative depth (layer / last saved layer)')
-        ax.set_ylim(0, 1.02)
-        ax.legend(fontsize=8, loc='upper left')
-    axes[0].set_ylabel('probe names the described primitive')
-    fig.suptitle('At junctions the model got wrong, the requested primitive is decodable mid-network',
-                 x=0.01, ha='left', color=t['fg'], fontsize=11)
-    fig.tight_layout()
-    save(fig, 'fig4-probes', theme)
+def probes(t):
+    fig, axes = plt.subplots(4, 3, figsize=(10.2, 6.95), sharex=True, sharey=True, layout="constrained")
+    fig.get_layout_engine().set(w_pad=.12, h_pad=.08, wspace=.03, hspace=.035)
+    for j, title in enumerate(["L   Local", "X   Crossing", "P   Pipe"]):
+        axes[0, j].set_title(title, loc="left")
+    for i, family in enumerate(FAMILIES):
+        color = t["ink"][i]
+        axes[i, 0].set_ylabel(family.label, rotation=0, ha="right", va="center",
+                             labelpad=9, color=color, weight="bold")
+        for j, arm in enumerate("LXP"):
+            ax = axes[i, j]
+            layers, rates, n = curve(family, arm)
+            relative = np.array(layers) / layers[-1]
+            ax.set_xlim(0, 1.035)
+            ax.set_ylim(-5, 107)
+            ax.set_xticks([0, .25, .5, .75, 1], ["0", ".25", ".50", ".75", "1"])
+            ax.set_yticks([0, 60, 100])
+            ax.axhline(0, color=t["grid"], lw=.9)
+            ax.axhline(60, color=t["dim"], lw=.9, ls=(0, (3, 3)))
+            ax.plot(relative, rates, color=color, lw=1.9, marker=MARKERS[i], ms=3,
+                    ls=["-", (0, (4, 1)), (0, (5, 1, 1, 1)), (0, (2, 1))][i])
+            if n >= 50 and family.label != "Scratch":
+                k = layers.index(round(.75 * layers[-1]))
+                ax.plot(relative[k], rates[k], "o", ms=9, mfc=t["bg"], mec=color, mew=2.4)
+            ax.text(.01, .98, f"n = {n}", transform=ax.transAxes, va="top", color=t["dim"], fontsize=10)
+    fig.suptitle("Probe accuracy on names the model missed (%)", fontsize=13, weight="bold")
+    fig.supxlabel("Layer index / final layer index", fontsize=11)
+    return fig
 
 
 def main():
-    data = [per_run(m[1]) for m in MODELS]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--primary-only", action="store_true")
+    parser.add_argument("--summary", action="append", default=[], type=Path)
+    args = parser.parse_args()
+    if args.summary and not args.primary_only:
+        parser.error("Replacement summaries require --primary-only")
+    gaps = paired_gaps(select(args.summary))
+    args.out.mkdir(parents=True, exist_ok=False)
     for theme, t in THEMES.items():
-        style(t)
-        fig_gaps(theme, t, data)
-        fig_contrasts(theme, t, data)
-        fig_atomic_only(theme, t)
-        fig_probes(theme, t)
-    print('written to', OUT)
+        with plt.rc_context(style(t)):
+            save(contrasts(t, gaps), args.out / f"fig1-contrasts-{theme}.png")
+            save(by_world(t, gaps), args.out / f"fig2-gaps-{theme}.png")
+            if not args.primary_only:
+                save(atomic(t), args.out / f"fig3-atomic-only-{theme}.png")
+                save(probes(t), args.out / f"fig4-probes-{theme}.png")
+    print("Figures written to", args.out)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
