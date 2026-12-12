@@ -653,6 +653,11 @@ Earlier plan for the fix (advisor review), for the record:
   Each is paired by world against the mean of the three open pretrained models. The metrics and baselines come
   from the independent audit's `architecture.py`. PLAN's rule and the Qwen predictions are unchanged.
   `runs/exp1/main/inkling-2-mini/` did not exist at the time of writing.
+- **Inkling outcome readings added before any Inkling main score (2026-12-12, about 04:58 UTC).**
+  `analysis/INKLING_OUTCOMES.md` (sha256 `155f45876087c49d291d2bafbda5ad78eecde951998cc8d5512b20f9c4dfbea1`) says how each combination of results on the two
+  measured questions will be read: the P-minus-U next-name penalty, and the X-minus-L excess field loss at first
+  use as a predecessor. "Comparable" means the paired interval includes zero. The readings follow the
+  independent audit's note of the same day. Main-run folder still absent.
 
 ## Disk
 

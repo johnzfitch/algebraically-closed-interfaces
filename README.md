@@ -367,7 +367,8 @@ flowchart LR
 The four arms differ in how much of a composition is written out between primitive names. P writes almost
 nothing; U writes a predictable scaffold; X writes a dependency on the previous step. A model that computes more
 per token might rely less on that scaffold. Three questions were written into
-[`analysis/INKLING_QUESTIONS.md`](analysis/INKLING_QUESTIONS.md) before any Inkling main score existed. Each is
+[`analysis/INKLING_QUESTIONS.md`](analysis/INKLING_QUESTIONS.md), and how each outcome will be read into
+[`analysis/INKLING_OUTCOMES.md`](analysis/INKLING_OUTCOMES.md), before any Inkling main score existed. Each is
 compared world by world against the mean of the three open pretrained models:
 
 1. **Does extra computation per token reduce the cost of a short interface?**
