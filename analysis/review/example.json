@@ -1,0 +1,94 @@
+{
+  "model": "Qwen",
+  "world": 0,
+  "single": {
+    "id": "atomic-09-2",
+    "split": "atomic",
+    "depth": 1,
+    "prog": [
+      9
+    ],
+    "phr": [
+      2
+    ],
+    "prompt": "Task: arrange the items in increasing order.\nProgram:",
+    "heldout_pos": [],
+    "atomic_pos": [
+      0
+    ],
+    "targets": {
+      "P": " movet",
+      "U": " movet ( rulef : x ) ; return @ . vegik",
+      "L": " movet ( firez : x ) . ribet ; return @",
+      "X": " movet ( firez : x ) ; return @ . ribet"
+    },
+    "generated_X": " movet ( firez : x ) ; return @ . ribet"
+  },
+  "chain": {
+    "id": "atomonly-0072",
+    "split": "atomic_only",
+    "depth": 3,
+    "prog": [
+      9,
+      15,
+      16
+    ],
+    "phr": [
+      2,
+      1,
+      2
+    ],
+    "prompt": "Task: arrange the items in increasing order, then replace each element by the total so far, then compute prefix maxima.\nProgram:",
+    "heldout_pos": [
+      0
+    ],
+    "atomic_pos": [
+      0
+    ],
+    "targets": {
+      "P": " movet | morab | lawus",
+      "U": " movet ( rulef : x ) ; morab ( rulef : @ . vegik ) ; lawus ( rulef : @ . vegik ) ; return @ . vegik",
+      "L": " movet ( firez : x ) . ribet ; morab ( kusiv : @ ) . pamow ; lawus ( zimam : @ ) . sarab ; return @",
+      "X": " movet ( firez : x ) ; morab ( kusiv : @ . ribet ) ; lawus ( zimam : @ . pamow ) ; return @ . sarab"
+    },
+    "atomic_ptype": "d3p0",
+    "generated_X": " movet ( firez : x ) ; morab ( kusiv : @ . welad ) ; lawus ( zimam : @ . pamow ) ; return @ . sarab"
+  },
+  "training_predecessors": [
+    {
+      "name": "munep",
+      "output": "welad",
+      "count": 55
+    },
+    {
+      "name": "posof",
+      "output": "gutuj",
+      "count": 90
+    }
+  ],
+  "four_interfaces": {
+    "id": "iid-0000",
+    "split": "iid",
+    "depth": 3,
+    "prog": [
+      8,
+      25,
+      10
+    ],
+    "phr": [
+      2,
+      0,
+      1
+    ],
+    "prompt": "Task: flip the order of the items, then keep even numbers, then order the elements from largest to smallest.\nProgram:",
+    "heldout_pos": [],
+    "atomic_pos": [],
+    "targets": {
+      "P": " pitif | faban | sagut",
+      "U": " pitif ( rulef : x ) ; faban ( rulef : @ . vegik ) ; sagut ( rulef : @ . vegik ) ; return @ . vegik",
+      "L": " pitif ( dolaj : x ) . petif ; faban ( widiz : @ ) . nazad ; sagut ( sorif : @ ) . surub ; return @",
+      "X": " pitif ( dolaj : x ) ; faban ( widiz : @ . petif ) ; sagut ( sorif : @ . nazad ) ; return @ . surub"
+    },
+    "generated_X": " pitif ( dolaj : x ) ; faban ( widiz : @ . petif ) ; sagut ( sorif : @ . nazad ) ; return @ . surub"
+  }
+}
