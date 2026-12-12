@@ -129,8 +129,8 @@ runs to Runpod. I also accepted the platform-check difference, and I decided to 
 
 Google's Gemini reviewed the plan in two rounds. The changes taken from those reviews are the rows marked
 "Review" in `docs/PLAN.md`. After the results were in, OpenAI's Codex independently re-scored the final
-generations from the saved token ids, re-executed every program, and re-hashed every file copied back from
-Runpod; see
+generations from the saved token ids, re-executed every program, recomputed 16,831 reported numbers (six
+disagreements, all one floating-point sign) and re-hashed every file copied back from Runpod; see
 `analysis/results/independent_audit_20261212/`.
 
 The results rest on the saved per-item outputs and the scripts in `analysis/`, which can be rerun, and not on

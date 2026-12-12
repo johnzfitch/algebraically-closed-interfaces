@@ -1,0 +1,50 @@
+[
+ {
+  "section": "decision",
+  "where": "Gemma/closure/n_neg",
+  "independent": 1,
+  "reported": 2,
+  "tol": 1e-09,
+  "ok": false
+ },
+ {
+  "section": "decision",
+  "where": "Gemma/closure/n_zero",
+  "independent": 2,
+  "reported": 1,
+  "tol": 1e-09,
+  "ok": false
+ },
+ {
+  "section": "model",
+  "where": "Gemma/exact/closure/n_neg",
+  "independent": 1,
+  "reported": 2,
+  "tol": 1e-09,
+  "ok": false
+ },
+ {
+  "section": "model",
+  "where": "Gemma/exact/closure/n_zero",
+  "independent": 2,
+  "reported": 1,
+  "tol": 1e-09,
+  "ok": false
+ },
+ {
+  "section": "model",
+  "where": "Gemma/execution/closure/n_neg",
+  "independent": 1,
+  "reported": 2,
+  "tol": 1e-09,
+  "ok": false
+ },
+ {
+  "section": "model",
+  "where": "Gemma/execution/closure/n_zero",
+  "independent": 2,
+  "reported": 1,
+  "tol": 1e-09,
+  "ok": false
+ }
+]

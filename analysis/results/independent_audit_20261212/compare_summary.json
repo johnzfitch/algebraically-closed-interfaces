@@ -1,0 +1,22 @@
+{
+ "checks": {
+  "decision": 208,
+  "report": 160,
+  "bootstrap": 32,
+  "model": 864,
+  "logodds": 128,
+  "secondary": 960,
+  "per_run": 7392,
+  "curves": 672,
+  "probe": 5607,
+  "prediction": 368,
+  "name_logp": 16,
+  "pooled": 252,
+  "overlap": 120,
+  "spearman": 24,
+  "first_field": 12,
+  "mixed_input": 16
+ },
+ "total": 16831,
+ "discrepancies": 6
+}
