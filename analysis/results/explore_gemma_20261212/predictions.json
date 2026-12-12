@@ -1,0 +1,211 @@
+{
+ "jobs": "configs/jobs/main_rp_gemma.json",
+ "model": "gemma-4-e2b",
+ "n_seeds": 8,
+ "final_step": 200,
+ "predictions": {
+  "P1": {
+   "by_arm": {
+    "U": {
+     "seeds_first_above_later": 8,
+     "mean_first_minus_later_pp": 59.08564814814815
+    },
+    "L": {
+     "seeds_first_above_later": 8,
+     "mean_first_minus_later_pp": 83.44907407407408
+    },
+    "X": {
+     "seeds_first_above_later": 8,
+     "mean_first_minus_later_pp": 48.148148148148145
+    },
+    "P": {
+     "seeds_first_above_later": 5,
+     "mean_first_minus_later_pp": 13.657407407407407
+    }
+   },
+   "need_seeds": 7,
+   "need_pp": 30,
+   "agrees": false
+  },
+  "P2": {
+   "by_arm": {
+    "U": {
+     "n_substitutions": 575,
+     "same_family_share": 0.7095652173913043,
+     "another_atomic_only_share": 0.0
+    },
+    "L": {
+     "n_substitutions": 691,
+     "same_family_share": 0.6570188133140377,
+     "another_atomic_only_share": 0.0
+    },
+    "X": {
+     "n_substitutions": 661,
+     "same_family_share": 0.7473524962178517,
+     "another_atomic_only_share": 0.0
+    },
+    "P": {
+     "n_substitutions": 289,
+     "same_family_share": 0.698961937716263,
+     "another_atomic_only_share": 0.0
+    }
+   },
+   "agrees": true
+  },
+  "P3": {
+   "by_arm": {
+    "U": {
+     "n_fail": 84,
+     "trained_successor_share": 0.4880952380952381
+    },
+    "L": {
+     "n_fail": 244,
+     "trained_successor_share": 0.5778688524590164
+    },
+    "X": {
+     "n_fail": 176,
+     "trained_successor_share": 0.45454545454545453
+    },
+    "P": {
+     "n_fail": 96,
+     "trained_successor_share": 0.5520833333333334
+    }
+   },
+   "arms_with_30_failures": [
+    "U",
+    "L",
+    "X",
+    "P"
+   ],
+   "agrees": false
+  },
+  "P4": {
+   "by_arm": {
+    "U": {
+     "n_fail": 84,
+     "seeds_higher_at_high_overlap": 8,
+     "seeds_lower": 0,
+     "seeds_equal": 0,
+     "pooled_fail_high": 0.07731958762886598,
+     "pooled_fail_low": 0.03127833182230281
+    },
+    "L": {
+     "n_fail": 244,
+     "seeds_higher_at_high_overlap": 7,
+     "seeds_lower": 1,
+     "seeds_equal": 0,
+     "pooled_fail_high": 0.18556701030927836,
+     "pooled_fail_low": 0.0942883046237534
+    },
+    "X": {
+     "n_fail": 176,
+     "seeds_higher_at_high_overlap": 6,
+     "seeds_lower": 2,
+     "seeds_equal": 0,
+     "pooled_fail_high": 0.13402061855670103,
+     "pooled_fail_low": 0.06799637352674524
+    },
+    "P": {
+     "n_fail": 96,
+     "seeds_higher_at_high_overlap": 4,
+     "seeds_lower": 2,
+     "seeds_equal": 2,
+     "pooled_fail_high": 0.08247422680412371,
+     "pooled_fail_low": 0.03626473254759746
+    }
+   },
+   "arms_with_30_failures": [
+    "U",
+    "L",
+    "X",
+    "P"
+   ],
+   "agrees": true
+  },
+  "P5": {
+   "median_margin_mean_over_seeds": {
+    "U": 14.70751953125,
+    "L": 12.46728515625,
+    "X": 13.53759765625,
+    "P": 18.4326171875
+   },
+   "seeds_U_above_X": 4,
+   "seeds_X_above_L": 4,
+   "need_seeds": 6,
+   "agrees": false
+  },
+  "P6": {
+   "by_arm": {
+    "U": {
+     "n_failed_heldout_positions": 31,
+     "decoder_right_mid": 0.7096774193548387,
+     "decoder_right_last": 0.3870967741935484
+    },
+    "L": {
+     "n_failed_heldout_positions": 86,
+     "decoder_right_mid": 0.6627906976744186,
+     "decoder_right_last": 0.6046511627906976
+    },
+    "X": {
+     "n_failed_heldout_positions": 68,
+     "decoder_right_mid": 0.4852941176470588,
+     "decoder_right_last": 0.39705882352941174
+    },
+    "P": {
+     "n_failed_heldout_positions": 32,
+     "decoder_right_mid": 0.46875,
+     "decoder_right_last": 0.5625
+    }
+   },
+   "layer_mid": 26,
+   "layer_last": 35,
+   "arms_with_50_failed_positions": [
+    "L",
+    "X"
+   ],
+   "agrees": false
+  },
+  "P7": {
+   "wiring_per_seed": [
+    4.0,
+    -24.667,
+    -2.667,
+    -9.333,
+    -0.667,
+    5.0,
+    1.333,
+    6.0
+   ],
+   "seeds_gap_L_above_gap_X": 4,
+   "need_seeds": 6,
+   "agrees": false
+  },
+  "P8": {
+   "depth_exact_pct": {
+    "U": 22.475,
+    "L": 28.349999999999998,
+    "X": 28.300000000000004,
+    "P": 32.824999999999996
+   },
+   "gap_pp": {
+    "U": 3.25,
+    "L": 10.000000000000002,
+    "X": 7.3749999999999964,
+    "P": 3.958333333333336
+   },
+   "depth_P_above_U_above_X": false,
+   "gap_P_above_gap_U": true,
+   "agrees": false
+  },
+  "P9": {
+   "spearman": {
+    "U": -0.13173888881045848,
+    "L": -0.38095238095238104,
+    "X": -0.38095238095238104,
+    "P": -0.13173888881045848
+   },
+   "arms_positive_of_L_X_P": 0,
+   "agrees": false
+  }
+ }
+}

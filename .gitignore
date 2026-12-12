@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.venv/
+# Generated data and run outputs are large and regenerable; only the frozen name pool is tracked.
+data/*
+!data/name_pool.json
+!data/name_pool_report.json
+runs/
+scratch/
+# never commit credentials
+*api-key*
+*.key

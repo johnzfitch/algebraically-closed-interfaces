@@ -1,0 +1,1042 @@
+[
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 0,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 0,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 0,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 0,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 1,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 1,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 1,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 1,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 2,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 2,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 2,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 2,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 3,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 3,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 3,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 3,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 4,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 4,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 4,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 4,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 5,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 5,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 5,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 5,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 6,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 6,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 6,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 6,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 7,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 7,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 7,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 7,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 8,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 8,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 8,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 8,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 9,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 9,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 9,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 9,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 10,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 10,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 10,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 10,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 11,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 11,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 11,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 11,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 12,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 12,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 12,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 12,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 13,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 13,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 13,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 13,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 14,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 14,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 14,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 14,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 15,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 15,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 15,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 15,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 16,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 16,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 16,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 16,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 17,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 17,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 17,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 17,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 18,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 18,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 18,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 18,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 19,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 19,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 19,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 19,
+   "phase": "main",
+   "n-composed": 1000,
+   "lr": 0.0003,
+   "epochs": 60
+  }
+ }
+]

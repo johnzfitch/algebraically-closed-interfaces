@@ -1,0 +1,125 @@
+{
+ "jobs": "configs/jobs/calib_scratch_lr3e-3_n1000.json",
+ "thresholds": {
+  "mean_min": 0.975,
+  "seed_min": 0.96
+ },
+ "missing": [],
+ "models": {
+  "scratch": {
+   "passes_main_gate": false,
+   "reasons": [
+    "L atomic_composed mean 0.947",
+    "L atomic_composed min seed 0.938",
+    "L iid mean 0.700",
+    "L iid min seed 0.660",
+    "P atomic_composed mean 0.926",
+    "P atomic_composed min seed 0.926",
+    "P iid mean 0.602",
+    "P iid min seed 0.360",
+    "U atomic_composed mean 0.909",
+    "U atomic_composed min seed 0.840",
+    "U iid mean 0.432",
+    "U iid min seed 0.347",
+    "X atomic_composed mean 0.922",
+    "X atomic_composed min seed 0.877",
+    "X iid mean 0.798",
+    "X iid min seed 0.743"
+   ],
+   "runs": {
+    "U": {
+     "901": {
+      "atomic_composed": 0.9629629629629629,
+      "iid": 0.55,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-3_n1000\\scratch\\k2\\U\\seed901\\attempt_20261211-104812"
+     },
+     "902": {
+      "atomic_composed": 0.9259259259259259,
+      "iid": 0.4,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-3_n1000\\scratch\\k2\\U\\seed902\\attempt_20261211-105044"
+     },
+     "903": {
+      "atomic_composed": 0.8395061728395061,
+      "iid": 0.3466666666666667,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-3_n1000\\scratch\\k2\\U\\seed903\\attempt_20261211-105308"
+     }
+    },
+    "L": {
+     "901": {
+      "atomic_composed": 0.9382716049382716,
+      "iid": 0.7233333333333334,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-3_n1000\\scratch\\k2\\L\\seed901\\attempt_20261211-105535"
+     },
+     "902": {
+      "atomic_composed": 0.9629629629629629,
+      "iid": 0.7166666666666667,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-3_n1000\\scratch\\k2\\L\\seed902\\attempt_20261211-105756"
+     },
+     "903": {
+      "atomic_composed": 0.9382716049382716,
+      "iid": 0.66,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-3_n1000\\scratch\\k2\\L\\seed903\\attempt_20261211-110029"
+     }
+    },
+    "X": {
+     "901": {
+      "atomic_composed": 0.9259259259259259,
+      "iid": 0.8166666666666667,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-3_n1000\\scratch\\k2\\X\\seed901\\attempt_20261211-110254"
+     },
+     "902": {
+      "atomic_composed": 0.9629629629629629,
+      "iid": 0.7433333333333333,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-3_n1000\\scratch\\k2\\X\\seed902\\attempt_20261211-110517"
+     },
+     "903": {
+      "atomic_composed": 0.8765432098765432,
+      "iid": 0.8333333333333334,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-3_n1000\\scratch\\k2\\X\\seed903\\attempt_20261211-110746"
+     }
+    },
+    "P": {
+     "901": {
+      "atomic_composed": 0.9259259259259259,
+      "iid": 0.36,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-3_n1000\\scratch\\k2\\P\\seed901\\attempt_20261211-111010"
+     },
+     "902": {
+      "atomic_composed": 0.9259259259259259,
+      "iid": 0.6433333333333333,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-3_n1000\\scratch\\k2\\P\\seed902\\attempt_20261211-111210"
+     },
+     "903": {
+      "atomic_composed": 0.9259259259259259,
+      "iid": 0.8033333333333333,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-3_n1000\\scratch\\k2\\P\\seed903\\attempt_20261211-111401"
+     }
+    }
+   }
+  }
+ }
+}

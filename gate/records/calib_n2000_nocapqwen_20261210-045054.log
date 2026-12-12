@@ -1,0 +1,64 @@
+$ R:\algebra-env\.venv\Scripts\python.exe -m algenv.train_local --model qwen3.5-2b-base --arm U --coverage k2 --seed 901 --phase gate --n-composed 2000 --gpu-mem-cap-gb 0 --max-steps 3
+attempt R:\algebra-env\runs\exp1\gate\qwen3.5-2b-base\k2\U\seed901\attempt_20261210-045055
+W1210 04:51:00.319000 20792 torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   2%|▎         | 8/320 [00:00<00:04, 64.87it/s]Loading weights:  12%|█▏        | 37/320 [00:00<00:01, 183.60it/s]Loading weights:  22%|██▏       | 69/320 [00:00<00:01, 239.38it/s]Loading weights:  30%|██▉       | 95/320 [00:00<00:00, 238.78it/s]Loading weights:  40%|████      | 128/320 [00:00<00:00, 268.67it/s]Loading weights:  49%|████▉     | 156/320 [00:00<00:00, 263.86it/s]Loading weights:  57%|█████▋    | 183/320 [00:00<00:00, 265.17it/s]Loading weights:  67%|██████▋   | 214/320 [00:00<00:00, 272.28it/s]Loading weights:  76%|███████▌  | 243/320 [00:00<00:00, 271.20it/s]Loading weights:  85%|████████▍ | 271/320 [00:01<00:00, 268.37it/s]Loading weights:  93%|█████████▎| 298/320 [00:01<00:00, 253.21it/s]Loading weights: 100%|██████████| 320/320 [00:01<00:00, 248.16it/s]
+R:\algebra-env\.venv\Lib\site-packages\transformers\modeling_utils.py:3315: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[eval step 0] atomic=0.000 iid=0.000 pair=0.000 pair_d2=0.000 atomic_only=0.000 depth=0.000 depth_pair=0.000 (214s)
+[eval step 3] atomic=0.000 iid=0.000 pair=0.000 pair_d2=0.000 atomic_only=0.000 depth=0.000 depth_pair=0.000 (215s)
+done R:\algebra-env\runs\exp1\gate\qwen3.5-2b-base\k2\U\seed901\attempt_20261210-045055
+$ R:\algebra-env\.venv\Scripts\python.exe -m algenv.train_local --model qwen3.5-2b-base --arm L --coverage k2 --seed 901 --phase gate --n-composed 2000 --gpu-mem-cap-gb 0 --max-steps 3
+attempt R:\algebra-env\runs\exp1\gate\qwen3.5-2b-base\k2\L\seed901\attempt_20261210-045819
+W1210 04:58:23.219000 35132 torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   2%|▏         | 6/320 [00:00<00:05, 53.75it/s]Loading weights:  12%|█▎        | 40/320 [00:00<00:01, 214.43it/s]Loading weights:  23%|██▎       | 74/320 [00:00<00:00, 263.19it/s]Loading weights:  34%|███▍      | 108/320 [00:00<00:00, 282.27it/s]Loading weights:  44%|████▍     | 142/320 [00:00<00:00, 284.64it/s]Loading weights:  55%|█████▌    | 177/320 [00:00<00:00, 300.62it/s]Loading weights:  65%|██████▌   | 208/320 [00:00<00:00, 290.33it/s]Loading weights:  76%|███████▋  | 244/320 [00:00<00:00, 308.67it/s]Loading weights:  86%|████████▋ | 276/320 [00:00<00:00, 298.95it/s]Loading weights:  96%|█████████▌| 307/320 [00:01<00:00, 284.85it/s]Loading weights: 100%|██████████| 320/320 [00:01<00:00, 286.19it/s]
+R:\algebra-env\.venv\Lib\site-packages\transformers\modeling_utils.py:3315: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[eval step 0] atomic=0.000 iid=0.000 pair=0.000 pair_d2=0.000 atomic_only=0.000 depth=0.000 depth_pair=0.000 (210s)
+[eval step 3] atomic=0.000 iid=0.000 pair=0.000 pair_d2=0.000 atomic_only=0.000 depth=0.000 depth_pair=0.000 (210s)
+done R:\algebra-env\runs\exp1\gate\qwen3.5-2b-base\k2\L\seed901\attempt_20261210-045819
+$ R:\algebra-env\.venv\Scripts\python.exe -m algenv.train_local --model qwen3.5-2b-base --arm X --coverage k2 --seed 901 --phase gate --n-composed 2000 --gpu-mem-cap-gb 0 --max-steps 3
+attempt R:\algebra-env\runs\exp1\gate\qwen3.5-2b-base\k2\X\seed901\attempt_20261210-050531
+W1210 05:05:35.959000 3452 torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   2%|▏         | 7/320 [00:00<00:04, 69.36it/s]Loading weights:  13%|█▎        | 42/320 [00:00<00:01, 220.77it/s]Loading weights:  27%|██▋       | 85/320 [00:00<00:00, 300.28it/s]Loading weights:  36%|███▌      | 115/320 [00:00<00:00, 298.43it/s]Loading weights:  46%|████▌     | 146/320 [00:00<00:00, 292.20it/s]Loading weights:  59%|█████▉    | 188/320 [00:00<00:00, 326.39it/s]Loading weights:  69%|██████▉   | 221/320 [00:00<00:00, 322.74it/s]Loading weights:  79%|███████▉  | 254/320 [00:00<00:00, 310.58it/s]Loading weights:  93%|█████████▎| 297/320 [00:00<00:00, 336.21it/s]Loading weights: 100%|██████████| 320/320 [00:01<00:00, 308.56it/s]
+R:\algebra-env\.venv\Lib\site-packages\transformers\modeling_utils.py:3315: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[eval step 0] atomic=0.000 iid=0.000 pair=0.000 pair_d2=0.000 atomic_only=0.000 depth=0.000 depth_pair=0.000 (210s)
+[eval step 3] atomic=0.000 iid=0.000 pair=0.000 pair_d2=0.000 atomic_only=0.000 depth=0.000 depth_pair=0.000 (213s)
+done R:\algebra-env\runs\exp1\gate\qwen3.5-2b-base\k2\X\seed901\attempt_20261210-050531
+$ R:\algebra-env\.venv\Scripts\python.exe -m algenv.train_local --model qwen3.5-2b-base --arm P --coverage k2 --seed 901 --phase gate --n-composed 2000 --gpu-mem-cap-gb 0 --max-steps 3
+attempt R:\algebra-env\runs\exp1\gate\qwen3.5-2b-base\k2\P\seed901\attempt_20261210-051247
+W1210 05:12:52.057000 34248 torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   6%|▌         | 18/320 [00:00<00:01, 172.89it/s]Loading weights:  14%|█▍        | 46/320 [00:00<00:01, 234.33it/s]Loading weights:  26%|██▋       | 84/320 [00:00<00:00, 298.02it/s]Loading weights:  36%|███▌      | 114/320 [00:00<00:00, 289.62it/s]Loading weights:  46%|████▋     | 148/320 [00:00<00:00, 293.91it/s]Loading weights:  59%|█████▉    | 190/320 [00:00<00:00, 327.92it/s]Loading weights:  70%|██████▉   | 223/320 [00:00<00:00, 324.04it/s]Loading weights:  80%|████████  | 256/320 [00:00<00:00, 316.22it/s]Loading weights:  92%|█████████▏| 294/320 [00:00<00:00, 332.18it/s]Loading weights: 100%|██████████| 320/320 [00:01<00:00, 312.55it/s]
+R:\algebra-env\.venv\Lib\site-packages\transformers\modeling_utils.py:3315: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[eval step 0] atomic=0.000 iid=0.000 pair=0.000 pair_d2=0.000 atomic_only=0.000 depth=0.000 depth_pair=0.000 (203s)
+[eval step 3] atomic=0.000 iid=0.000 pair=0.000 pair_d2=0.000 atomic_only=0.000 depth=0.000 depth_pair=0.000 (208s)
+done R:\algebra-env\runs\exp1\gate\qwen3.5-2b-base\k2\P\seed901\attempt_20261210-051247
+$ R:\algebra-env\.venv\Scripts\python.exe -m algenv.train_local --model scratch --arm U --coverage k2 --seed 901 --phase gate --n-composed 2000 --lr 0.001 --epochs 60 --max-steps 3
+attempt R:\algebra-env\runs\exp1\gate\scratch\k2\U\seed901\attempt_20261210-051950
+[eval step 0] atomic=0.000 iid=0.000 pair=0.000 pair_d2=0.000 atomic_only=0.000 depth=0.000 depth_pair=0.000 (34s)
+[eval step 3] atomic=0.000 iid=0.000 pair=0.000 pair_d2=0.000 atomic_only=0.000 depth=0.000 depth_pair=0.000 (34s)
+done R:\algebra-env\runs\exp1\gate\scratch\k2\U\seed901\attempt_20261210-051950
+$ R:\algebra-env\.venv\Scripts\python.exe -m algenv.train_local --model scratch --arm L --coverage k2 --seed 901 --phase gate --n-composed 2000 --lr 0.001 --epochs 60 --max-steps 3
+attempt R:\algebra-env\runs\exp1\gate\scratch\k2\L\seed901\attempt_20261210-052104
+[eval step 0] atomic=0.000 iid=0.000 pair=0.000 pair_d2=0.000 atomic_only=0.000 depth=0.000 depth_pair=0.000 (35s)
+[eval step 3] atomic=0.000 iid=0.000 pair=0.000 pair_d2=0.000 atomic_only=0.000 depth=0.000 depth_pair=0.000 (35s)
+done R:\algebra-env\runs\exp1\gate\scratch\k2\L\seed901\attempt_20261210-052104
+$ R:\algebra-env\.venv\Scripts\python.exe -m algenv.train_local --model scratch --arm X --coverage k2 --seed 901 --phase gate --n-composed 2000 --lr 0.001 --epochs 60 --max-steps 3
+attempt R:\algebra-env\runs\exp1\gate\scratch\k2\X\seed901\attempt_20261210-052218
+[eval step 0] atomic=0.000 iid=0.000 pair=0.000 pair_d2=0.000 atomic_only=0.000 depth=0.000 depth_pair=0.000 (35s)
+[eval step 3] atomic=0.000 iid=0.000 pair=0.000 pair_d2=0.000 atomic_only=0.000 depth=0.000 depth_pair=0.000 (35s)
+done R:\algebra-env\runs\exp1\gate\scratch\k2\X\seed901\attempt_20261210-052218
+$ R:\algebra-env\.venv\Scripts\python.exe -m algenv.train_local --model scratch --arm P --coverage k2 --seed 901 --phase gate --n-composed 2000 --lr 0.001 --epochs 60 --max-steps 3
+attempt R:\algebra-env\runs\exp1\gate\scratch\k2\P\seed901\attempt_20261210-052334
+[eval step 0] atomic=0.000 iid=0.000 pair=0.000 pair_d2=0.000 atomic_only=0.000 depth=0.000 depth_pair=0.000 (35s)
+[eval step 3] atomic=0.000 iid=0.000 pair=0.000 pair_d2=0.000 atomic_only=0.000 depth=0.000 depth_pair=0.000 (35s)
+done R:\algebra-env\runs\exp1\gate\scratch\k2\P\seed901\attempt_20261210-052334

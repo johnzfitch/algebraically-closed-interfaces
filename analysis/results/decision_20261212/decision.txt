@@ -1,0 +1,51 @@
+
+== qwen3.5-2b-base (8 seeds)
+   integrity problems: none
+   gate, arm means >= 95%: True; every seed >= 95%: True
+   atomic-only gate failed (seeds by arm): {'U': [], 'L': [], 'X': [], 'P': []}
+   gap (IID - Pair, points): U +0.33, L +18.25, X +1.88, P +6.12
+   closure    +1.54 [-1.42, +4.50] p=0.2891 (+6/-2/0:0)
+   wiring     -16.38 [-28.14, -4.61] p=0.0078 (+0/-8/0:0)
+   vocabulary +17.92 [+5.16, +30.67] p=0.0078 (+8/-0/0:0)
+   brevity    +5.79 [+1.28, +10.31] p=0.0312 (+7/-1/0:0)
+   Pair error %: U 0.33, L 18.29, X 2.62, P 6.12; relative reduction X to U: 0.8730158730158694
+   wiring share: -10.621621621621616; closure clears the 10-point bar: False; support criteria met: False; null shape: True
+
+== gemma-4-e2b (8 seeds)
+   integrity problems: none
+   gate, arm means >= 95%: True; every seed >= 95%: False   <-- READINGS DISAGREE
+   atomic-only gate failed (seeds by arm): {'U': [], 'L': [], 'X': [], 'P': []}
+   gap (IID - Pair, points): U +3.25, L +10.00, X +7.37, P +3.96
+   closure    +4.12 [-1.42, +9.67] p=0.0625 (+5/-2/0:1)
+   wiring     -2.63 [-11.14, +5.89] p=0.6094 (+4/-4/0:0)
+   vocabulary +6.75 [-3.09, +16.59] p=0.1875 (+5/-3/0:0)
+   brevity    +0.71 [-6.13, +7.55] p=0.7344 (+4/-4/0:0)
+   Pair error %: U 3.58, L 10.38, X 8.58, P 4.08; relative reduction X to U: 0.5825242718446605
+   wiring share: -0.6363636363636382; closure clears the 10-point bar: False; support criteria met: False; null shape: True
+
+== smollm3-3b-base (8 seeds)
+   integrity problems: none
+   gate, arm means >= 95%: True; every seed >= 95%: True
+   atomic-only gate failed (seeds by arm): {'U': [], 'L': [], 'X': [], 'P': []}
+   gap (IID - Pair, points): U +1.33, L +8.83, X +5.62, P +15.54
+   closure    +4.29 [-1.59, +10.17] p=0.0938 (+6/-2/0:0)
+   wiring     -3.21 [-15.29, +8.88] p=0.6719 (+4/-4/0:0)
+   vocabulary +7.50 [-2.39, +17.39] p=0.0312 (+6/-0/0:2)
+   brevity    +14.21 [+3.48, +24.94] p=0.0234 (+7/-1/0:0)
+   Pair error %: U 1.62, L 8.83, X 5.88, P 15.67; relative reduction X to U: 0.723404255319149
+   wiring share: -0.7475728155339806; closure clears the 10-point bar: False; support criteria met: False; null shape: False
+
+== scratch (20 seeds)  [reported separately; does not count]
+   integrity problems: none
+   gate, arm means >= 95%: True; every seed >= 95%: False   <-- READINGS DISAGREE
+   atomic-only gate failed (seeds by arm): {'U': [], 'L': [], 'X': [], 'P': []}
+   gap (IID - Pair, points): U +1.32, L +3.17, X +1.57, P +19.75
+   closure    +0.25 [-0.63, +1.13] p=0.5919 (+9/-9/0:2)
+   wiring     -1.60 [-2.90, -0.30] p=0.0205 (+5/-15/0:0)
+   vocabulary +1.85 [+0.74, +2.96] p=0.0027 (+16/-4/0:0)
+   brevity    +18.43 [+13.04, +23.82] p=0.0000 (+20/-0/0:0)
+   Pair error %: U 1.50, L 3.52, X 1.93, P 20.92; relative reduction X to U: 0.2241379310344843
+   wiring share: -6.399999999999954; closure clears the 10-point bar: False; support criteria met: False; null shape: True
+
+VERDICT (three open pretrained models; provisional while Inkling is outstanding): inconclusive
+gated open models: ['qwen3.5-2b-base', 'gemma-4-e2b', 'smollm3-3b-base']

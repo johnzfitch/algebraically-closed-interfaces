@@ -1,0 +1,62 @@
+A. Contrasts pooled over the pretrained models (mean over models per world seed; 8 world seeds)
+   closure (gap X - gap U)      +3.32 [+0.80, +5.84] p=0.0312 (+7/-1/0:0)  per seed [2.556, 6.444, -1.889, 6.444, 6.667, 1.778, 1.667, 2.889]
+   wiring (gap X - gap L)       -7.40 [-15.14, +0.34] p=0.0625 (+3/-5/0:0)  per seed [-5.0, -23.556, -11.222, 1.111, -17.333, 1.889, -5.222, 0.111]
+   vocabulary (gap L - gap U)   +10.72 [+1.87, +19.57] p=0.0156 (+7/-1/0:0)  per seed [7.556, 30.0, 9.333, 5.333, 24.0, -0.111, 6.889, 2.778]
+   brevity (gap P - gap U)      +6.90 [+1.37, +12.43] p=0.0156 (+7/-1/0:0)  per seed [20.222, 3.222, 5.667, -0.333, 8.0, 1.889, 12.222, 4.333]
+   Pair gap by arm, mean over the three models then over seeds: U +1.64, L +12.36, X +4.96, P +8.54
+
+B. Pair error (%), per arm and world seed
+  arm U
+           0    1    2    3    4    5    6     7
+qwen     0.0  0.7  0.0  0.7  0.3  0.3  0.0   0.7
+gemma    3.7  2.0  1.0  1.0  0.3  3.3  2.0  15.3
+smollm3  2.0  0.7  6.3  0.0  4.0  0.0  0.0   0.0
+scratch  3.0  1.7  1.3  1.7  2.3  1.7  4.7   1.3
+   Spearman across world seeds: qwen-gemma +0.06, qwen-smollm3 -0.44, qwen-scratch -0.45, gemma-smollm3 -0.46, gemma-scratch -0.08, smollm3-scratch -0.06
+  arm L
+            0     1     2     3     4    5     6     7
+qwen     21.3  50.0  22.3   1.7  17.0  1.3  20.0  12.7
+gemma     4.0  29.7   3.3  10.3  20.3  2.0   0.7  12.7
+smollm3   2.0  13.0   7.7   5.7  39.0  0.0   2.3   1.0
+scratch   4.7   3.7   1.7   9.0   5.3  7.3   7.7   0.3
+   Spearman across world seeds: qwen-gemma +0.24, qwen-smollm3 +0.55, qwen-scratch -0.48, gemma-smollm3 +0.55, gemma-scratch -0.38, smollm3-scratch -0.02
+  arm X
+           0    1    2     3     4     5    6     7
+qwen     0.3  9.7  0.3   0.7   1.7   0.7  0.3   7.3
+gemma    8.0  4.3  1.0   1.7  19.7  14.7  2.7  16.7
+smollm3  4.0  9.7  2.3  19.7   4.3   1.3  4.7   1.0
+scratch  6.0  0.0  2.7   2.3   3.3   1.0  7.0   6.3
+   Spearman across world seeds: qwen-gemma +0.52, qwen-smollm3 +0.05, qwen-scratch -0.41, gemma-smollm3 -0.43, gemma-scratch +0.17, smollm3-scratch -0.26
+  arm P
+            0     1     2     3     4     5     6     7
+qwen     10.0   7.3   0.3   0.3   0.7   5.3  10.3  14.7
+gemma    19.3   4.7   3.0   0.0   2.0   0.0   0.7   3.0
+smollm3  36.3   0.0  19.0   0.3  26.3   4.0  27.7  11.7
+scratch  12.3  17.0  26.7  16.0  17.0  14.3  24.0   3.3
+   Spearman across world seeds: qwen-gemma +0.35, qwen-smollm3 +0.30, qwen-scratch -0.46, gemma-smollm3 +0.27, gemma-scratch -0.11, smollm3-scratch +0.06
+
+C. Held-out junction failures on the same item in two models (seeds 0-7, 2400 items per arm)
+  U qwen-gemma: fail 8 and 84; both 1; expected 0.4; same wrong primitive 0
+  U qwen-smollm3: fail 8 and 37; both 0; expected 0.0; same wrong primitive 0
+  U qwen-scratch: fail 8 and 44; both 0; expected 0.1; same wrong primitive 0
+  U gemma-smollm3: fail 84 and 37; both 4; expected 0.5; same wrong primitive 1
+  U gemma-scratch: fail 84 and 44; both 3; expected 1.4; same wrong primitive 2
+  U smollm3-scratch: fail 37 and 44; both 2; expected 0.6; same wrong primitive 2
+  L qwen-gemma: fail 438 and 244; both 93; expected 64.8; same wrong primitive 49
+  L qwen-smollm3: fail 438 and 212; both 85; expected 47.8; same wrong primitive 47
+  L qwen-scratch: fail 438 and 112; both 22; expected 17.3; same wrong primitive 15
+  L gemma-smollm3: fail 244 and 212; both 49; expected 38.0; same wrong primitive 26
+  L gemma-scratch: fail 244 and 112; both 11; expected 10.0; same wrong primitive 3
+  L smollm3-scratch: fail 212 and 112; both 15; expected 10.1; same wrong primitive 13
+  X qwen-gemma: fail 53 and 176; both 9; expected 4.8; same wrong primitive 7
+  X qwen-smollm3: fail 53 and 131; both 7; expected 2.7; same wrong primitive 5
+  X qwen-scratch: fail 53 and 78; both 3; expected 1.5; same wrong primitive 1
+  X gemma-smollm3: fail 176 and 131; both 5; expected 5.4; same wrong primitive 4
+  X gemma-scratch: fail 176 and 78; both 9; expected 5.6; same wrong primitive 5
+  X smollm3-scratch: fail 131 and 78; both 6; expected 3.4; same wrong primitive 4
+  P qwen-gemma: fail 147 and 96; both 10; expected 8.3; same wrong primitive 3
+  P qwen-smollm3: fail 147 and 375; both 36; expected 26.0; same wrong primitive 22
+  P qwen-scratch: fail 147 and 380; both 29; expected 19.1; same wrong primitive 23
+  P gemma-smollm3: fail 96 and 375; both 30; expected 25.4; same wrong primitive 15
+  P gemma-scratch: fail 96 and 380; both 18; expected 13.2; same wrong primitive 9
+  P smollm3-scratch: fail 375 and 380; both 73; expected 62.4; same wrong primitive 40

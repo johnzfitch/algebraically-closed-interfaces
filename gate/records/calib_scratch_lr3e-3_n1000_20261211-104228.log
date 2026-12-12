@@ -1,0 +1,20 @@
+$ /workspace/algebra-env/.venv/Scripts/python.exe -m algenv.train_local --model scratch --arm U --coverage k2 --seed 901 --phase gate --n-composed 1000 --lr 0.003 --epochs 60 --max-steps 3
+attempt /workspace/algebra-env/runs/exp1/gate/scratch/k2/U/seed901/attempt_20261211-104233
+[eval step 0] atomic=0.000 iid=0.000 pair=0.000 pair_d2=0.000 atomic_only=0.000 depth=0.000 depth_pair=0.000 (33s)
+[eval step 3] atomic=0.000 iid=0.000 pair=0.000 pair_d2=0.000 atomic_only=0.000 depth=0.000 depth_pair=0.000 (33s)
+done /workspace/algebra-env/runs/exp1/gate/scratch/k2/U/seed901/attempt_20261211-104233
+$ /workspace/algebra-env/.venv/Scripts/python.exe -m algenv.train_local --model scratch --arm L --coverage k2 --seed 901 --phase gate --n-composed 1000 --lr 0.003 --epochs 60 --max-steps 3
+attempt /workspace/algebra-env/runs/exp1/gate/scratch/k2/L/seed901/attempt_20261211-104401
+[eval step 0] atomic=0.000 iid=0.000 pair=0.000 pair_d2=0.000 atomic_only=0.000 depth=0.000 depth_pair=0.000 (33s)
+[eval step 3] atomic=0.000 iid=0.000 pair=0.000 pair_d2=0.000 atomic_only=0.000 depth=0.000 depth_pair=0.000 (33s)
+done /workspace/algebra-env/runs/exp1/gate/scratch/k2/L/seed901/attempt_20261211-104401
+$ /workspace/algebra-env/.venv/Scripts/python.exe -m algenv.train_local --model scratch --arm X --coverage k2 --seed 901 --phase gate --n-composed 1000 --lr 0.003 --epochs 60 --max-steps 3
+attempt /workspace/algebra-env/runs/exp1/gate/scratch/k2/X/seed901/attempt_20261211-104524
+[eval step 0] atomic=0.000 iid=0.000 pair=0.000 pair_d2=0.000 atomic_only=0.000 depth=0.000 depth_pair=0.000 (33s)
+[eval step 3] atomic=0.000 iid=0.000 pair=0.000 pair_d2=0.000 atomic_only=0.000 depth=0.000 depth_pair=0.000 (32s)
+done /workspace/algebra-env/runs/exp1/gate/scratch/k2/X/seed901/attempt_20261211-104524
+$ /workspace/algebra-env/.venv/Scripts/python.exe -m algenv.train_local --model scratch --arm P --coverage k2 --seed 901 --phase gate --n-composed 1000 --lr 0.003 --epochs 60 --max-steps 3
+attempt /workspace/algebra-env/runs/exp1/gate/scratch/k2/P/seed901/attempt_20261211-104648
+[eval step 0] atomic=0.000 iid=0.000 pair=0.000 pair_d2=0.000 atomic_only=0.000 depth=0.000 depth_pair=0.000 (33s)
+[eval step 3] atomic=0.000 iid=0.000 pair=0.000 pair_d2=0.000 atomic_only=0.000 depth=0.000 depth_pair=0.000 (32s)
+done /workspace/algebra-env/runs/exp1/gate/scratch/k2/P/seed901/attempt_20261211-104648

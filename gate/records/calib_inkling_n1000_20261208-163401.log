@@ -1,0 +1,60 @@
+$ wsl -e bash -lc cd /mnt/r/algebra-env && PYTHONPATH=/mnt/r/algebra-env/src ~/venvs/algenv-tinker/bin/python -m algenv.train_tinker --arm U --coverage k2 --seed 901 --phase gate --n-composed 1000 --max-steps 3
+/mnt/r/algebra-env/src/algenv/train_tinker.py:252: FutureWarning: Using the future as the Trai[eval step 0] atomic=0.000 iid=0.000 pair=0.000 pair_d2=0.000 atomic_only=0.000 depth=0.000 depth_pair=0.000 (455s)
+[eval step 3] atomic=0.000 iid=0.000 pair=0.000 pair_d2=0.000 atomic_only=0.000 depth=0.000 depth_pair=0.000 (840s)
+done /mnt/r/algebra-env/runs/exp1/gate/inkling-2-mini/k2/U/seed901/attempt_20261208-163409
+ts_for_sampler(name).result()
+/mnt/r/algebra-env/src/algenv/train_tinker.py:183: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the SamplingClient first
+  tfu = {i: samp.sample(prompt=sups[i][0], num_samples=1, sampling_params=tparams,
+/mnt/r/algebra-env/src/algenv/train_tinker.py:185: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the SamplingClient first
+  gfu = {i: samp.sample(prompt=codec.gen_prompt(items[i]), num_samples=1, sampling_params=gparams)
+/mnt/r/algebra-env/src/algenv/train_tinker.py:317: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the TrainingClient first
+  fb = tc.forward_backward(batch, 'cross_entropy')
+/mnt/r/algebra-env/src/algenv/train_tinker.py:318: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the TrainingClient first
+  op = tc.optim_step(types.AdamParams(learning_rate=lr_now, beta1=0.9, beta2=0.999, eps=1e-8,
+/mnt/r/algebra-env/src/algenv/train_tinker.py:339: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the TrainingClient first
+  st = tc.save_state('final').result()
+$ wsl -e bash -lc cd /mnt/r/algebra-env && PYTHONPATH=/mnt/r/algebra-env/src ~/venvs/algenv-tinker/bin/python -m algenv.train_tinker --arm L --coverage k2 --seed 901 --phase gate --n-composed 1000 --max-steps 3
+/mnt/r/algebra-env/src/algenv/train_tinker.py:252: FutureWarning: Using the future as the Trai[eval step 0] atomic=0.000 iid=0.000 pair=0.000 pair_d2=0.000 atomic_only=0.000 depth=0.000 depth_pair=0.000 (356s)
+[eval step 3] atomic=0.000 iid=0.000 pair=0.000 pair_d2=0.000 atomic_only=0.000 depth=0.000 depth_pair=0.000 (360s)
+done /mnt/r/algebra-env/runs/exp1/gate/inkling-2-mini/k2/L/seed901/attempt_20261208-165820
+ts_for_sampler(name).result()
+/mnt/r/algebra-env/src/algenv/train_tinker.py:183: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the SamplingClient first
+  tfu = {i: samp.sample(prompt=sups[i][0], num_samples=1, sampling_params=tparams,
+/mnt/r/algebra-env/src/algenv/train_tinker.py:185: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the SamplingClient first
+  gfu = {i: samp.sample(prompt=codec.gen_prompt(items[i]), num_samples=1, sampling_params=gparams)
+/mnt/r/algebra-env/src/algenv/train_tinker.py:317: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the TrainingClient first
+  fb = tc.forward_backward(batch, 'cross_entropy')
+/mnt/r/algebra-env/src/algenv/train_tinker.py:318: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the TrainingClient first
+  op = tc.optim_step(types.AdamParams(learning_rate=lr_now, beta1=0.9, beta2=0.999, eps=1e-8,
+/mnt/r/algebra-env/src/algenv/train_tinker.py:339: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the TrainingClient first
+  st = tc.save_state('final').result()
+$ wsl -e bash -lc cd /mnt/r/algebra-env && PYTHONPATH=/mnt/r/algebra-env/src ~/venvs/algenv-tinker/bin/python -m algenv.train_tinker --arm X --coverage k2 --seed 901 --phase gate --n-composed 1000 --max-steps 3
+/mnt/r/algebra-env/src/algenv/train_tinker.py:252: FutureWarning: Using the future as the Trai[eval step 0] atomic=0.000 iid=0.000 pair=0.000 pair_d2=0.000 atomic_only=0.000 depth=0.000 depth_pair=0.000 (529s)
+[eval step 3] atomic=0.000 iid=0.000 pair=0.000 pair_d2=0.000 atomic_only=0.000 depth=0.000 depth_pair=0.000 (403s)
+done /mnt/r/algebra-env/runs/exp1/gate/inkling-2-mini/k2/X/seed901/attempt_20261208-171258
+ts_for_sampler(name).result()
+/mnt/r/algebra-env/src/algenv/train_tinker.py:183: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the SamplingClient first
+  tfu = {i: samp.sample(prompt=sups[i][0], num_samples=1, sampling_params=tparams,
+/mnt/r/algebra-env/src/algenv/train_tinker.py:185: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the SamplingClient first
+  gfu = {i: samp.sample(prompt=codec.gen_prompt(items[i]), num_samples=1, sampling_params=gparams)
+/mnt/r/algebra-env/src/algenv/train_tinker.py:317: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the TrainingClient first
+  fb = tc.forward_backward(batch, 'cross_entropy')
+/mnt/r/algebra-env/src/algenv/train_tinker.py:318: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the TrainingClient first
+  op = tc.optim_step(types.AdamParams(learning_rate=lr_now, beta1=0.9, beta2=0.999, eps=1e-8,
+/mnt/r/algebra-env/src/algenv/train_tinker.py:339: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the TrainingClient first
+  st = tc.save_state('final').result()
+$ wsl -e bash -lc cd /mnt/r/algebra-env && PYTHONPATH=/mnt/r/algebra-env/src ~/venvs/algenv-tinker/bin/python -m algenv.train_tinker --arm P --coverage k2 --seed 901 --phase gate --n-composed 1000 --max-steps 3
+/mnt/r/algebra-env/src/algenv/train_tinker.py:252: FutureWarning: Using the future as the Trai[eval step 0] atomic=0.000 iid=0.000 pair=0.000 pair_d2=0.000 atomic_only=0.000 depth=0.000 depth_pair=0.000 (399s)
+[eval step 3] atomic=0.000 iid=0.000 pair=0.000 pair_d2=0.000 atomic_only=0.000 depth=0.000 depth_pair=0.000 (368s)
+done /mnt/r/algebra-env/runs/exp1/gate/inkling-2-mini/k2/P/seed901/attempt_20261208-173059
+ts_for_sampler(name).result()
+/mnt/r/algebra-env/src/algenv/train_tinker.py:183: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the SamplingClient first
+  tfu = {i: samp.sample(prompt=sups[i][0], num_samples=1, sampling_params=tparams,
+/mnt/r/algebra-env/src/algenv/train_tinker.py:185: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the SamplingClient first
+  gfu = {i: samp.sample(prompt=codec.gen_prompt(items[i]), num_samples=1, sampling_params=gparams)
+/mnt/r/algebra-env/src/algenv/train_tinker.py:317: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the TrainingClient first
+  fb = tc.forward_backward(batch, 'cross_entropy')
+/mnt/r/algebra-env/src/algenv/train_tinker.py:318: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the TrainingClient first
+  op = tc.optim_step(types.AdamParams(learning_rate=lr_now, beta1=0.9, beta2=0.999, eps=1e-8,
+/mnt/r/algebra-env/src/algenv/train_tinker.py:339: FutureWarning: Using the future as the TrainingClient is deprecated; call .result() on it, or await it, to get the TrainingClient first
+  st = tc.save_state('final').result()

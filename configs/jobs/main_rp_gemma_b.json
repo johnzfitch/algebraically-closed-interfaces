@@ -1,0 +1,194 @@
+[
+ {
+  "trainer": "local",
+  "args": {
+   "model": "gemma-4-e2b",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 4,
+   "phase": "main",
+   "n-composed": 500,
+   "micro-batch-size": 8
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "gemma-4-e2b",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 4,
+   "phase": "main",
+   "n-composed": 500,
+   "micro-batch-size": 8
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "gemma-4-e2b",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 4,
+   "phase": "main",
+   "n-composed": 500,
+   "micro-batch-size": 8
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "gemma-4-e2b",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 4,
+   "phase": "main",
+   "n-composed": 500,
+   "micro-batch-size": 8
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "gemma-4-e2b",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 5,
+   "phase": "main",
+   "n-composed": 500,
+   "micro-batch-size": 8
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "gemma-4-e2b",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 5,
+   "phase": "main",
+   "n-composed": 500,
+   "micro-batch-size": 8
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "gemma-4-e2b",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 5,
+   "phase": "main",
+   "n-composed": 500,
+   "micro-batch-size": 8
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "gemma-4-e2b",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 5,
+   "phase": "main",
+   "n-composed": 500,
+   "micro-batch-size": 8
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "gemma-4-e2b",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 6,
+   "phase": "main",
+   "n-composed": 500,
+   "micro-batch-size": 8
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "gemma-4-e2b",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 6,
+   "phase": "main",
+   "n-composed": 500,
+   "micro-batch-size": 8
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "gemma-4-e2b",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 6,
+   "phase": "main",
+   "n-composed": 500,
+   "micro-batch-size": 8
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "gemma-4-e2b",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 6,
+   "phase": "main",
+   "n-composed": 500,
+   "micro-batch-size": 8
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "gemma-4-e2b",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 7,
+   "phase": "main",
+   "n-composed": 500,
+   "micro-batch-size": 8
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "gemma-4-e2b",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 7,
+   "phase": "main",
+   "n-composed": 500,
+   "micro-batch-size": 8
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "gemma-4-e2b",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 7,
+   "phase": "main",
+   "n-composed": 500,
+   "micro-batch-size": 8
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "gemma-4-e2b",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 7,
+   "phase": "main",
+   "n-composed": 500,
+   "micro-batch-size": 8
+  }
+ }
+]

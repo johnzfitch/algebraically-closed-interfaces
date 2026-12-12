@@ -1,0 +1,8 @@
+$ /workspace/algebra-env/.venv/Scripts/python.exe -m algenv.train_local --model scratch --arm U --coverage k2 --seed 901 --phase gate --n-composed 500 --lr 0.0003 --epochs 60 --max-steps 3
+/workspace/algebra-env/.venv/bin/python: Error while finding module specification for 'algenv.train_local' (ModuleNotFoundError: No module named 'algenv')
+$ /workspace/algebra-env/.venv/Scripts/python.exe -m algenv.train_local --model scratch --arm L --coverage k2 --seed 901 --phase gate --n-composed 500 --lr 0.0003 --epochs 60 --max-steps 3
+/workspace/algebra-env/.venv/bin/python: Error while finding module specification for 'algenv.train_local' (ModuleNotFoundError: No module named 'algenv')
+$ /workspace/algebra-env/.venv/Scripts/python.exe -m algenv.train_local --model scratch --arm X --coverage k2 --seed 901 --phase gate --n-composed 500 --lr 0.0003 --epochs 60 --max-steps 3
+/workspace/algebra-env/.venv/bin/python: Error while finding module specification for 'algenv.train_local' (ModuleNotFoundError: No module named 'algenv')
+$ /workspace/algebra-env/.venv/Scripts/python.exe -m algenv.train_local --model scratch --arm P --coverage k2 --seed 901 --phase gate --n-composed 500 --lr 0.0003 --epochs 60 --max-steps 3
+/workspace/algebra-env/.venv/bin/python: Error while finding module specification for 'algenv.train_local' (ModuleNotFoundError: No module named 'algenv')

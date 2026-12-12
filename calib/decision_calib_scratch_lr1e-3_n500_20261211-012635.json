@@ -1,0 +1,123 @@
+{
+ "jobs": "configs\\jobs\\calib_scratch_lr1e-3_n500.json",
+ "thresholds": {
+  "mean_min": 0.975,
+  "seed_min": 0.96
+ },
+ "missing": [],
+ "models": {
+  "scratch": {
+   "passes_main_gate": false,
+   "reasons": [
+    "L iid mean 0.956",
+    "L iid min seed 0.930",
+    "P atomic_composed mean 0.938",
+    "P atomic_composed min seed 0.926",
+    "P iid mean 0.743",
+    "P iid min seed 0.687",
+    "U atomic_composed mean 0.938",
+    "U atomic_composed min seed 0.938",
+    "U iid mean 0.892",
+    "U iid min seed 0.873",
+    "X atomic_composed mean 0.967",
+    "X atomic_composed min seed 0.938",
+    "X iid mean 0.942",
+    "X iid min seed 0.927"
+   ],
+   "runs": {
+    "U": {
+     "901": {
+      "atomic_composed": 0.9382716049382716,
+      "iid": 0.8733333333333333,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr1e-3_n500\\scratch\\k2\\U\\seed901\\attempt_20261211-084227"
+     },
+     "902": {
+      "atomic_composed": 0.9382716049382716,
+      "iid": 0.91,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr1e-3_n500\\scratch\\k2\\U\\seed902\\attempt_20261211-084431"
+     },
+     "903": {
+      "atomic_composed": 0.9382716049382716,
+      "iid": 0.8933333333333333,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr1e-3_n500\\scratch\\k2\\U\\seed903\\attempt_20261211-084626"
+     }
+    },
+    "L": {
+     "901": {
+      "atomic_composed": 0.9753086419753086,
+      "iid": 0.9633333333333334,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr1e-3_n500\\scratch\\k2\\L\\seed901\\attempt_20261211-084822"
+     },
+     "902": {
+      "atomic_composed": 0.9629629629629629,
+      "iid": 0.93,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr1e-3_n500\\scratch\\k2\\L\\seed902\\attempt_20261211-085017"
+     },
+     "903": {
+      "atomic_composed": 0.9876543209876543,
+      "iid": 0.9733333333333334,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr1e-3_n500\\scratch\\k2\\L\\seed903\\attempt_20261211-085214"
+     }
+    },
+    "X": {
+     "901": {
+      "atomic_composed": 0.9753086419753086,
+      "iid": 0.95,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr1e-3_n500\\scratch\\k2\\X\\seed901\\attempt_20261211-085413"
+     },
+     "902": {
+      "atomic_composed": 0.9876543209876543,
+      "iid": 0.9266666666666666,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr1e-3_n500\\scratch\\k2\\X\\seed902\\attempt_20261211-085612"
+     },
+     "903": {
+      "atomic_composed": 0.9382716049382716,
+      "iid": 0.95,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr1e-3_n500\\scratch\\k2\\X\\seed903\\attempt_20261211-085811"
+     }
+    },
+    "P": {
+     "901": {
+      "atomic_composed": 0.9506172839506173,
+      "iid": 0.6866666666666666,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr1e-3_n500\\scratch\\k2\\P\\seed901\\attempt_20261211-090012"
+     },
+     "902": {
+      "atomic_composed": 0.9259259259259259,
+      "iid": 0.78,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr1e-3_n500\\scratch\\k2\\P\\seed902\\attempt_20261211-090149"
+     },
+     "903": {
+      "atomic_composed": 0.9382716049382716,
+      "iid": 0.7633333333333333,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr1e-3_n500\\scratch\\k2\\P\\seed903\\attempt_20261211-090321"
+     }
+    }
+   }
+  }
+ }
+}

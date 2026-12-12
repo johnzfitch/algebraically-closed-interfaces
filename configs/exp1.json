@@ -1,0 +1,23 @@
+{
+  "study": "exp1",
+  "pilot_seeds": [900, 901, 902, 903, 904, 905, 906, 907, 908, 909],
+  "main_seeds_pretrained": [0, 1, 2, 3, 4, 5, 6, 7],
+  "main_seeds_scratch": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+  "coverages": ["sparse", "dense"],
+  "arms": ["P", "U", "L", "X"],
+  "batches": {
+    "A": {"arms": ["U", "L", "X"], "coverages": ["sparse"]},
+    "B": {"arms": ["U", "L", "X"], "coverages": ["dense"]},
+    "C": {"arms": ["P"], "coverages": ["sparse", "dense"]}
+  },
+  "models": {
+    "qwen3.5-2b-base": {"repo": "Qwen/Qwen3.5-2B-Base", "where": "local", "format": "completion"},
+    "gemma-4-e2b": {"repo": "google/gemma-4-E2B", "where": "local", "format": "completion"},
+    "smollm3-3b-base": {"repo": "HuggingFaceTB/SmolLM3-3B-Base", "where": "local", "format": "completion"},
+    "inkling-2-mini": {"repo": "thinkingmachines/Inkling-2-Mini", "where": "tinker",
+                        "tinker_id": "thinkingmachines/Inkling-2-Mini:peft:65536:free", "format": "chat", "effort": 0.0},
+    "scratch": {"where": "local", "format": "word"}
+  },
+  "n_composed_default": 2000,
+  "note": "n_composed is fixed per model in stage 1 (calibration); the default only sizes stage 0 checks."
+}

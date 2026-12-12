@@ -1,0 +1,183 @@
+R:\algebra-env\analysis\..\scratch\analysis_env\site\statsmodels\genmod\families\links.py:203: RuntimeWarning: overflow encountered in exp
+  t = np.exp(-z)
+R:\algebra-env\analysis\..\scratch\analysis_env\site\statsmodels\genmod\bayes_mixed_glm.py:342: RuntimeWarning: divide by zero encountered in divide
+  ll -= 0.5 * np.sum(vc**2 / s**2) + np.sum(vcp0)
+R:\algebra-env\analysis\..\scratch\analysis_env\site\statsmodels\genmod\bayes_mixed_glm.py:386: RuntimeWarning: divide by zero encountered in divide
+  u = vc**2 / s**2 - 1
+R:\algebra-env\analysis\..\scratch\analysis_env\site\statsmodels\genmod\bayes_mixed_glm.py:388: RuntimeWarning: divide by zero encountered in divide
+  te[2] -= vc / s**2
+R:\algebra-env\analysis\..\scratch\analysis_env\site\statsmodels\genmod\bayes_mixed_glm.py:946: RuntimeWarning: invalid value encountered in sqrt
+  self.vcp_sd = np.sqrt(self.vcp_sd)
+R:\algebra-env\analysis\mixed_logit.py:87: RuntimeWarning: invalid value encountered in sqrt
+  'log_sd_se': [float(np.sqrt(C[8, 8])), float(np.sqrt(C[9, 9]))]}
+{
+ "jobs": "configs/jobs/main_qwen_gc.json",
+ "model": "qwen3.5-2b-base",
+ "n_rows": 19200,
+ "n_run_split": 64,
+ "n_chain": 2616,
+ "statsmodels": "0.15.0",
+ "converged": true,
+ "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+ "n_iter": 109,
+ "grad_norm": 6440260835.478583,
+ "laplace_cov_min_eig_fe_vcp": -0.011882269167678011,
+ "cell_logit": {
+  "U.iid": [
+   23.640834068271506,
+   4.999999989496122
+  ],
+  "U.pair": [
+   18.92751758959593,
+   4.999748885818496
+  ],
+  "L.iid": [
+   22.83457651370972,
+   4.999999983287909
+  ],
+  "L.pair": [
+   5.17826743902245,
+   1.0428999450508425
+  ],
+  "X.iid": [
+   17.365637292488948,
+   4.994084731788626
+  ],
+  "X.pair": [
+   15.24908061674249,
+   4.954556148009881
+  ],
+  "P.iid": [
+   23.44598743649254,
+   4.999999991612748
+  ],
+  "P.pair": [
+   -0.9308937682909975,
+   1.0566318131075085
+  ]
+ },
+ "observed_cell_pct": {
+  "U.iid": 100.0,
+  "U.pair": 99.66666666666667,
+  "L.iid": 99.95833333333334,
+  "L.pair": 81.70833333333334,
+  "X.iid": 99.25,
+  "X.pair": 97.375,
+  "P.iid": 100.0,
+  "P.pair": 93.875
+ },
+ "sd_run_x_split": 2.8243382257603384,
+ "sd_chain": 3.842893310253215e-09,
+ "log_sd_se": [
+  NaN,
+  NaN
+ ],
+ "population_averaged_cell_pct": {
+  "U.iid": 99.9999997082093,
+  "U.pair": 99.99996751316074,
+  "L.iid": 99.99999934653819,
+  "L.pair": 93.90819893240675,
+  "X.iid": 99.99984545558237,
+  "X.pair": 99.99873310220562,
+  "P.iid": 99.99999964543858,
+  "P.pair": 38.964285590418335
+ },
+ "ame_gap_pp": {
+  "U": {
+   "at_mode": 3.219504856044608e-05,
+   "ci95": [
+    -0.004186858552668038,
+    0.33021952778815505
+   ]
+  },
+  "L": {
+   "at_mode": 6.091800414131443,
+   "ci95": [
+    1.130495688358022,
+    19.533290214754803
+   ]
+  },
+  "X": {
+   "at_mode": 0.0011123533767642968,
+   "ci95": [
+    -1.3324057761951384,
+    4.708190255273115
+   ]
+  },
+  "P": {
+   "at_mode": 61.03571405502024,
+   "ci95": [
+    37.309152912285114,
+    81.67582147654375
+   ]
+  }
+ },
+ "ame_contrast_pp": {
+  "closure (gap X - gap U)": {
+   "at_mode": 0.0010801583282038507,
+   "ci95": [
+    -2.392934591886521,
+    4.708162266439257
+   ],
+   "share_of_draws_above_0": 0.51225
+  },
+  "wiring (gap X - gap L)": {
+   "at_mode": -6.090688060754679,
+   "ci95": [
+    -20.426898962834766,
+    -0.4146382297227422
+   ],
+   "share_of_draws_above_0": 0.022
+  },
+  "vocabulary (gap L - gap U)": {
+   "at_mode": 6.091768219082883,
+   "ci95": [
+    1.0530696689849768,
+    19.536593774542983
+   ],
+   "share_of_draws_above_0": 0.997
+  },
+  "brevity (gap P - gap U)": {
+   "at_mode": 61.03568185997168,
+   "ci95": [
+    37.28664254502993,
+    81.67580602526317
+   ],
+   "share_of_draws_above_0": 1.0
+  }
+ },
+ "logit_interaction": {
+  "closure (gap X - gap U)": {
+   "estimate": -2.5967598029291175,
+   "se": 9.974267051847942,
+   "ci95": [
+    -22.146323224551082,
+    16.952803618692847
+   ]
+  },
+  "wiring (gap X - gap L)": {
+   "estimate": -15.539752398940813,
+   "se": 8.693713534019613,
+   "ci95": [
+    -32.57943092561925,
+    1.499926127737627
+   ]
+  },
+  "vocabulary (gap L - gap U)": {
+   "estimate": 12.942992596011694,
+   "se": 8.722678168247697,
+   "ci95": [
+    -4.153456613753791,
+    30.03944180577718
+   ]
+  },
+  "brevity (gap P - gap U)": {
+   "estimate": 19.66356472610796,
+   "se": 8.72433159126766,
+   "ci95": [
+    2.563874807223346,
+    36.76325464499257
+   ]
+  }
+ }
+}

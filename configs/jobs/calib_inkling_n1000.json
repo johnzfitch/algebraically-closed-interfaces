@@ -1,0 +1,134 @@
+[
+ {
+  "trainer": "tinker",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 901,
+   "phase": "calib_n1000",
+   "n-composed": 1000
+  }
+ },
+ {
+  "trainer": "tinker",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 902,
+   "phase": "calib_n1000",
+   "n-composed": 1000
+  }
+ },
+ {
+  "trainer": "tinker",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 903,
+   "phase": "calib_n1000",
+   "n-composed": 1000
+  }
+ },
+ {
+  "trainer": "tinker",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 901,
+   "phase": "calib_n1000",
+   "n-composed": 1000
+  }
+ },
+ {
+  "trainer": "tinker",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 902,
+   "phase": "calib_n1000",
+   "n-composed": 1000
+  }
+ },
+ {
+  "trainer": "tinker",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 903,
+   "phase": "calib_n1000",
+   "n-composed": 1000
+  }
+ },
+ {
+  "trainer": "tinker",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 901,
+   "phase": "calib_n1000",
+   "n-composed": 1000
+  }
+ },
+ {
+  "trainer": "tinker",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 902,
+   "phase": "calib_n1000",
+   "n-composed": 1000
+  }
+ },
+ {
+  "trainer": "tinker",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 903,
+   "phase": "calib_n1000",
+   "n-composed": 1000
+  }
+ },
+ {
+  "trainer": "tinker",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 901,
+   "phase": "calib_n1000",
+   "n-composed": 1000
+  }
+ },
+ {
+  "trainer": "tinker",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 902,
+   "phase": "calib_n1000",
+   "n-composed": 1000
+  }
+ },
+ {
+  "trainer": "tinker",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 903,
+   "phase": "calib_n1000",
+   "n-composed": 1000
+  }
+ }
+]

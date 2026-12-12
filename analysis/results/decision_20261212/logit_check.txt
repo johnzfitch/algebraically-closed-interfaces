@@ -1,0 +1,24 @@
+
+== qwen3.5-2b-base (8 seeds): logit gap by arm U +0.88, L +4.31, X +1.27, P +3.05
+   closure (gap X - gap U)      +0.39 [-0.79, +1.56] p=0.4531 (+5/-3/0:0)
+   wiring (gap X - gap L)       -3.04 [-4.92, -1.17] p=0.0078 (+0/-8/0:0)
+   vocabulary (gap L - gap U)   +3.43 [+2.00, +4.86] p=0.0078 (+8/-0/0:0)
+   brevity (gap P - gap U)      +2.16 [+0.74, +3.59] p=0.0234 (+7/-1/0:0)
+
+== gemma-4-e2b (8 seeds): logit gap by arm U +1.98, L +3.07, X +2.53, P +1.90
+   closure (gap X - gap U)      +0.54 [-1.70, +2.79] p=0.5781 (+4/-4/0:0)
+   wiring (gap X - gap L)       -0.54 [-2.13, +1.04] p=0.4609 (+2/-6/0:0)
+   vocabulary (gap L - gap U)   +1.08 [-1.08, +3.25] p=0.2734 (+5/-3/0:0)
+   brevity (gap P - gap U)      -0.08 [-2.24, +2.08] p=0.8984 (+3/-5/0:0)
+
+== smollm3-3b-base (8 seeds): logit gap by arm U +1.06, L +3.16, X +2.71, P +3.46
+   closure (gap X - gap U)      +1.65 [-0.09, +3.40] p=0.0547 (+7/-1/0:0)
+   wiring (gap X - gap L)       -0.45 [-2.29, +1.39] p=0.6328 (+4/-4/0:0)
+   vocabulary (gap L - gap U)   +2.10 [+0.95, +3.25] p=0.0312 (+6/-0/0:2)
+   brevity (gap P - gap U)      +2.40 [+0.45, +4.34] p=0.0391 (+7/-1/0:0)
+
+== scratch (20 seeds): logit gap by arm U +1.56, L +2.29, X +1.51, P +3.84
+   closure (gap X - gap U)      -0.05 [-0.65, +0.55] p=0.8555 (+8/-10/0:2)
+   wiring (gap X - gap L)       -0.78 [-1.51, -0.04] p=0.0410 (+7/-13/0:0)
+   vocabulary (gap L - gap U)   +0.72 [+0.03, +1.42] p=0.0429 (+14/-6/0:0)
+   brevity (gap P - gap U)      +2.28 [+1.74, +2.82] p=0.0000 (+20/-0/0:0)

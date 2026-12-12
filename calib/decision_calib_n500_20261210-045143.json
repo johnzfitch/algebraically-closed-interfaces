@@ -1,0 +1,209 @@
+{
+ "jobs": "configs\\jobs\\calib_n500.json",
+ "thresholds": {
+  "mean_min": 0.975,
+  "seed_min": 0.96
+ },
+ "missing": [],
+ "models": {
+  "gemma-4-e2b": {
+   "passes_main_gate": true,
+   "reasons": [],
+   "runs": {
+    "U": {
+     "901": {
+      "atomic_composed": 0.9876543209876543,
+      "iid": 0.9966666666666667,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n500\\gemma-4-e2b\\k2\\U\\seed901\\attempt_20261209-190936"
+     },
+     "902": {
+      "atomic_composed": 1.0,
+      "iid": 1.0,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n500\\gemma-4-e2b\\k2\\U\\seed902\\attempt_20261209-193152"
+     },
+     "903": {
+      "atomic_composed": 1.0,
+      "iid": 1.0,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n500\\gemma-4-e2b\\k2\\U\\seed903\\attempt_20261209-195243"
+     }
+    },
+    "L": {
+     "901": {
+      "atomic_composed": 1.0,
+      "iid": 0.9833333333333333,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n500\\gemma-4-e2b\\k2\\L\\seed901\\attempt_20261209-224113"
+     },
+     "902": {
+      "atomic_composed": 0.9876543209876543,
+      "iid": 0.97,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n500\\gemma-4-e2b\\k2\\L\\seed902\\attempt_20261209-230733"
+     },
+     "903": {
+      "atomic_composed": 1.0,
+      "iid": 1.0,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n500\\gemma-4-e2b\\k2\\L\\seed903\\attempt_20261209-233031"
+     }
+    },
+    "X": {
+     "901": {
+      "atomic_composed": 0.9876543209876543,
+      "iid": 0.9733333333333334,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n500\\gemma-4-e2b\\k2\\X\\seed901\\attempt_20261209-235443"
+     },
+     "902": {
+      "atomic_composed": 0.9876543209876543,
+      "iid": 0.9666666666666667,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n500\\gemma-4-e2b\\k2\\X\\seed902\\attempt_20261210-002018"
+     },
+     "903": {
+      "atomic_composed": 1.0,
+      "iid": 1.0,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n500\\gemma-4-e2b\\k2\\X\\seed903\\attempt_20261210-004258"
+     }
+    },
+    "P": {
+     "901": {
+      "atomic_composed": 1.0,
+      "iid": 0.9933333333333333,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n500\\gemma-4-e2b\\k2\\P\\seed901\\attempt_20261210-010447"
+     },
+     "902": {
+      "atomic_composed": 1.0,
+      "iid": 1.0,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n500\\gemma-4-e2b\\k2\\P\\seed902\\attempt_20261210-011754"
+     },
+     "903": {
+      "atomic_composed": 1.0,
+      "iid": 1.0,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n500\\gemma-4-e2b\\k2\\P\\seed903\\attempt_20261210-013047"
+     }
+    }
+   }
+  },
+  "smollm3-3b-base": {
+   "passes_main_gate": false,
+   "reasons": [
+    "L iid min seed 0.957",
+    "X iid min seed 0.953"
+   ],
+   "runs": {
+    "U": {
+     "901": {
+      "atomic_composed": 1.0,
+      "iid": 0.9933333333333333,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n500\\smollm3-3b-base\\k2\\U\\seed901\\attempt_20261210-014814"
+     },
+     "902": {
+      "atomic_composed": 1.0,
+      "iid": 1.0,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n500\\smollm3-3b-base\\k2\\U\\seed902\\attempt_20261210-021349"
+     },
+     "903": {
+      "atomic_composed": 1.0,
+      "iid": 1.0,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n500\\smollm3-3b-base\\k2\\U\\seed903\\attempt_20261210-023059"
+     }
+    },
+    "L": {
+     "901": {
+      "atomic_composed": 1.0,
+      "iid": 0.9766666666666667,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n500\\smollm3-3b-base\\k2\\L\\seed901\\attempt_20261210-024658"
+     },
+     "902": {
+      "atomic_composed": 0.9876543209876543,
+      "iid": 0.9566666666666667,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n500\\smollm3-3b-base\\k2\\L\\seed902\\attempt_20261210-030418"
+     },
+     "903": {
+      "atomic_composed": 1.0,
+      "iid": 1.0,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n500\\smollm3-3b-base\\k2\\L\\seed903\\attempt_20261210-032125"
+     }
+    },
+    "X": {
+     "901": {
+      "atomic_composed": 1.0,
+      "iid": 0.9833333333333333,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n500\\smollm3-3b-base\\k2\\X\\seed901\\attempt_20261210-033643"
+     },
+     "902": {
+      "atomic_composed": 0.9753086419753086,
+      "iid": 0.9533333333333334,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n500\\smollm3-3b-base\\k2\\X\\seed902\\attempt_20261210-035333"
+     },
+     "903": {
+      "atomic_composed": 1.0,
+      "iid": 1.0,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n500\\smollm3-3b-base\\k2\\X\\seed903\\attempt_20261210-040854"
+     }
+    },
+    "P": {
+     "901": {
+      "atomic_composed": 0.9629629629629629,
+      "iid": 0.99,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n500\\smollm3-3b-base\\k2\\P\\seed901\\attempt_20261210-042422"
+     },
+     "902": {
+      "atomic_composed": 1.0,
+      "iid": 1.0,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n500\\smollm3-3b-base\\k2\\P\\seed902\\attempt_20261210-043310"
+     },
+     "903": {
+      "atomic_composed": 1.0,
+      "iid": 0.9833333333333333,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n500\\smollm3-3b-base\\k2\\P\\seed903\\attempt_20261210-044157"
+     }
+    }
+   }
+  }
+ }
+}

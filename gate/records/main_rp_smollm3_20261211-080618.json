@@ -1,0 +1,88 @@
+{
+ "jobs_file": "configs/jobs/main_rp_smollm3.json",
+ "jobs_sha256": "c692e8f3ff993a9cca41226d119683aca49c735aa986464000709af66f861e8e",
+ "n_jobs": 32,
+ "n_signatures": 4,
+ "gate_steps": 3,
+ "created": "20261211-080618",
+ "source_sha256": {
+  "scripts/launch_gate.py": "cfceb427297085f80412b1c9250d9acb2085d3793579250cad9e6f798c72b61f",
+  "scripts/run_queue.py": "53501ee36ec35fbe7f15da56ce6c9dd914f87890cd66cbb2e13b49d9de750e24",
+  "scripts/jobs_common.py": "22c7d80ec29d5f9510c04fbced9200ac3af1f2128084c7a6274858d798de8953",
+  "scripts/make_data.py": "d4ba558753abd8af21e0e257b01da51773f1cdf45636d260dfaffbf49f5afc69",
+  "src/algenv/contracts.py": "00afdce9903214d7af8daf43d68f20c4098f7608b798eac5664ea17a6f9a4093",
+  "src/algenv/retention_contract.py": "21217a620cb8fad34bff6836c7772865f4215712eaec143bf0f829429cb3c384",
+  "data/name_pool.json": "abde4b40826de896b76a99d34b397b0294958322a02f857f9e05a7fa55773815"
+ },
+ "results": [
+  {
+   "signature": {
+    "args": {
+     "arm": "U",
+     "coverage": "k2",
+     "micro-batch-size": 8,
+     "model": "smollm3-3b-base",
+     "n-composed": 1000
+    },
+    "trainer": "local"
+   },
+   "attempt": null,
+   "problems": [
+    "trainer exit code 1",
+    "no attempt folder created"
+   ]
+  },
+  {
+   "signature": {
+    "args": {
+     "arm": "L",
+     "coverage": "k2",
+     "micro-batch-size": 8,
+     "model": "smollm3-3b-base",
+     "n-composed": 1000
+    },
+    "trainer": "local"
+   },
+   "attempt": null,
+   "problems": [
+    "trainer exit code 1",
+    "no attempt folder created"
+   ]
+  },
+  {
+   "signature": {
+    "args": {
+     "arm": "X",
+     "coverage": "k2",
+     "micro-batch-size": 8,
+     "model": "smollm3-3b-base",
+     "n-composed": 1000
+    },
+    "trainer": "local"
+   },
+   "attempt": null,
+   "problems": [
+    "trainer exit code 1",
+    "no attempt folder created"
+   ]
+  },
+  {
+   "signature": {
+    "args": {
+     "arm": "P",
+     "coverage": "k2",
+     "micro-batch-size": 8,
+     "model": "smollm3-3b-base",
+     "n-composed": 1000
+    },
+    "trainer": "local"
+   },
+   "attempt": null,
+   "problems": [
+    "trainer exit code 1",
+    "no attempt folder created"
+   ]
+  }
+ ],
+ "passed": false
+}

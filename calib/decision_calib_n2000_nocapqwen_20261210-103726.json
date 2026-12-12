@@ -1,0 +1,209 @@
+{
+ "jobs": "configs\\jobs\\calib_n2000_nocapqwen.json",
+ "thresholds": {
+  "mean_min": 0.975,
+  "seed_min": 0.96
+ },
+ "missing": [],
+ "models": {
+  "qwen3.5-2b-base": {
+   "passes_main_gate": true,
+   "reasons": [],
+   "runs": {
+    "U": {
+     "901": {
+      "atomic_composed": 1.0,
+      "iid": 1.0,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n2000\\qwen3.5-2b-base\\k2\\U\\seed901\\attempt_20261210-052449"
+     },
+     "902": {
+      "atomic_composed": 1.0,
+      "iid": 1.0,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n2000\\qwen3.5-2b-base\\k2\\U\\seed902\\attempt_20261210-055142"
+     },
+     "903": {
+      "atomic_composed": 1.0,
+      "iid": 1.0,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n2000\\qwen3.5-2b-base\\k2\\U\\seed903\\attempt_20261210-062221"
+     }
+    },
+    "L": {
+     "901": {
+      "atomic_composed": 1.0,
+      "iid": 1.0,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n2000\\qwen3.5-2b-base\\k2\\L\\seed901\\attempt_20261210-064939"
+     },
+     "902": {
+      "atomic_composed": 1.0,
+      "iid": 1.0,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n2000\\qwen3.5-2b-base\\k2\\L\\seed902\\attempt_20261210-071210"
+     },
+     "903": {
+      "atomic_composed": 1.0,
+      "iid": 1.0,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n2000\\qwen3.5-2b-base\\k2\\L\\seed903\\attempt_20261210-074147"
+     }
+    },
+    "X": {
+     "901": {
+      "atomic_composed": 1.0,
+      "iid": 0.9866666666666667,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n2000\\qwen3.5-2b-base\\k2\\X\\seed901\\attempt_20261210-081526"
+     },
+     "902": {
+      "atomic_composed": 1.0,
+      "iid": 1.0,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n2000\\qwen3.5-2b-base\\k2\\X\\seed902\\attempt_20261210-084541"
+     },
+     "903": {
+      "atomic_composed": 1.0,
+      "iid": 1.0,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n2000\\qwen3.5-2b-base\\k2\\X\\seed903\\attempt_20261210-091627"
+     }
+    },
+    "P": {
+     "901": {
+      "atomic_composed": 1.0,
+      "iid": 1.0,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n2000\\qwen3.5-2b-base\\k2\\P\\seed901\\attempt_20261210-094233"
+     },
+     "902": {
+      "atomic_composed": 1.0,
+      "iid": 1.0,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n2000\\qwen3.5-2b-base\\k2\\P\\seed902\\attempt_20261210-095150"
+     },
+     "903": {
+      "atomic_composed": 1.0,
+      "iid": 1.0,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n2000\\qwen3.5-2b-base\\k2\\P\\seed903\\attempt_20261210-100116"
+     }
+    }
+   }
+  },
+  "scratch": {
+   "passes_main_gate": false,
+   "reasons": [
+    "P iid mean 0.869",
+    "P iid min seed 0.827"
+   ],
+   "runs": {
+    "U": {
+     "901": {
+      "atomic_composed": 1.0,
+      "iid": 0.9966666666666667,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n2000\\scratch\\k2\\U\\seed901\\attempt_20261210-101033"
+     },
+     "902": {
+      "atomic_composed": 1.0,
+      "iid": 0.9866666666666667,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n2000\\scratch\\k2\\U\\seed902\\attempt_20261210-101250"
+     },
+     "903": {
+      "atomic_composed": 1.0,
+      "iid": 1.0,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n2000\\scratch\\k2\\U\\seed903\\attempt_20261210-101506"
+     }
+    },
+    "L": {
+     "901": {
+      "atomic_composed": 1.0,
+      "iid": 0.9933333333333333,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n2000\\scratch\\k2\\L\\seed901\\attempt_20261210-101723"
+     },
+     "902": {
+      "atomic_composed": 1.0,
+      "iid": 1.0,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n2000\\scratch\\k2\\L\\seed902\\attempt_20261210-101944"
+     },
+     "903": {
+      "atomic_composed": 1.0,
+      "iid": 1.0,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n2000\\scratch\\k2\\L\\seed903\\attempt_20261210-102201"
+     }
+    },
+    "X": {
+     "901": {
+      "atomic_composed": 1.0,
+      "iid": 0.9933333333333333,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n2000\\scratch\\k2\\X\\seed901\\attempt_20261210-102417"
+     },
+     "902": {
+      "atomic_composed": 1.0,
+      "iid": 1.0,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n2000\\scratch\\k2\\X\\seed902\\attempt_20261210-102636"
+     },
+     "903": {
+      "atomic_composed": 1.0,
+      "iid": 1.0,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n2000\\scratch\\k2\\X\\seed903\\attempt_20261210-102854"
+     }
+    },
+    "P": {
+     "901": {
+      "atomic_composed": 1.0,
+      "iid": 0.8266666666666667,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n2000\\scratch\\k2\\P\\seed901\\attempt_20261210-103124"
+     },
+     "902": {
+      "atomic_composed": 0.9876543209876543,
+      "iid": 0.83,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n2000\\scratch\\k2\\P\\seed902\\attempt_20261210-103319"
+     },
+     "903": {
+      "atomic_composed": 1.0,
+      "iid": 0.95,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\calib_n2000\\scratch\\k2\\P\\seed903\\attempt_20261210-103512"
+     }
+    }
+   }
+  }
+ }
+}

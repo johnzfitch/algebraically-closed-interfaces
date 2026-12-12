@@ -1,0 +1,65 @@
+{
+ "issues": {},
+ "totals": {
+  "Qwen": {
+   "n": 64640,
+   "exact": 45747,
+   "tf": 45754,
+   "ids": 45747,
+   "execution": 46648,
+   "exact_tf_diff": 287,
+   "exact_id_diff": 0,
+   "exact_exec_diff": 901,
+   "truncated": 0,
+   "cap": 0,
+   "cap_correct": 0,
+   "parse_fail": 5,
+   "max_target": 99
+  },
+  "Gemma": {
+   "n": 64640,
+   "exact": 36591,
+   "tf": 36947,
+   "ids": 36590,
+   "execution": 37933,
+   "exact_tf_diff": 790,
+   "exact_id_diff": 1,
+   "exact_exec_diff": 1342,
+   "truncated": 1030,
+   "cap": 1030,
+   "cap_correct": 0,
+   "parse_fail": 1197,
+   "max_target": 99
+  },
+  "SmolLM3": {
+   "n": 64640,
+   "exact": 43668,
+   "tf": 43681,
+   "ids": 43668,
+   "execution": 44669,
+   "exact_tf_diff": 369,
+   "exact_id_diff": 0,
+   "exact_exec_diff": 1001,
+   "truncated": 86,
+   "cap": 86,
+   "cap_correct": 0,
+   "parse_fail": 119,
+   "max_target": 99
+  },
+  "Scratch": {
+   "n": 161600,
+   "exact": 69329,
+   "tf": 69329,
+   "ids": 69329,
+   "execution": 70866,
+   "exact_tf_diff": 0,
+   "exact_id_diff": 0,
+   "exact_exec_diff": 1537,
+   "truncated": 0,
+   "cap": 0,
+   "cap_correct": 0,
+   "parse_fail": 4677,
+   "max_target": 75
+  }
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "jobs": "configs\\jobs\\calib_scratch_lr3e-3_n500.json",
+ "thresholds": {
+  "mean_min": 0.975,
+  "seed_min": 0.96
+ },
+ "missing": [],
+ "models": {
+  "scratch": {
+   "passes_main_gate": false,
+   "reasons": [
+    "L atomic_composed mean 0.811",
+    "L atomic_composed min seed 0.741",
+    "L iid mean 0.459",
+    "L iid min seed 0.347",
+    "P atomic_composed mean 0.827",
+    "P atomic_composed min seed 0.790",
+    "P iid mean 0.344",
+    "P iid min seed 0.210",
+    "U atomic_composed mean 0.556",
+    "U atomic_composed min seed 0.506",
+    "U iid mean 0.086",
+    "U iid min seed 0.037",
+    "X atomic_composed mean 0.848",
+    "X atomic_composed min seed 0.802",
+    "X iid mean 0.554",
+    "X iid min seed 0.490"
+   ],
+   "runs": {
+    "U": {
+     "901": {
+      "atomic_composed": 0.5925925925925926,
+      "iid": 0.12333333333333334,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-3_n500\\scratch\\k2\\U\\seed901\\attempt_20261211-091035"
+     },
+     "902": {
+      "atomic_composed": 0.5061728395061729,
+      "iid": 0.03666666666666667,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-3_n500\\scratch\\k2\\U\\seed902\\attempt_20261211-091240"
+     },
+     "903": {
+      "atomic_composed": 0.5679012345679012,
+      "iid": 0.09666666666666666,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-3_n500\\scratch\\k2\\U\\seed903\\attempt_20261211-091443"
+     }
+    },
+    "L": {
+     "901": {
+      "atomic_composed": 0.7407407407407407,
+      "iid": 0.41,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-3_n500\\scratch\\k2\\L\\seed901\\attempt_20261211-091642"
+     },
+     "902": {
+      "atomic_composed": 0.8888888888888888,
+      "iid": 0.3466666666666667,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-3_n500\\scratch\\k2\\L\\seed902\\attempt_20261211-091853"
+     },
+     "903": {
+      "atomic_composed": 0.8024691358024691,
+      "iid": 0.62,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-3_n500\\scratch\\k2\\L\\seed903\\attempt_20261211-092053"
+     }
+    },
+    "X": {
+     "901": {
+      "atomic_composed": 0.8271604938271605,
+      "iid": 0.6366666666666667,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-3_n500\\scratch\\k2\\X\\seed901\\attempt_20261211-092316"
+     },
+     "902": {
+      "atomic_composed": 0.8024691358024691,
+      "iid": 0.49,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-3_n500\\scratch\\k2\\X\\seed902\\attempt_20261211-092534"
+     },
+     "903": {
+      "atomic_composed": 0.9135802469135802,
+      "iid": 0.5366666666666666,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-3_n500\\scratch\\k2\\X\\seed903\\attempt_20261211-092739"
+     }
+    },
+    "P": {
+     "901": {
+      "atomic_composed": 0.7901234567901234,
+      "iid": 0.23,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-3_n500\\scratch\\k2\\P\\seed901\\attempt_20261211-092945"
+     },
+     "902": {
+      "atomic_composed": 0.8395061728395061,
+      "iid": 0.21,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-3_n500\\scratch\\k2\\P\\seed902\\attempt_20261211-093121"
+     },
+     "903": {
+      "atomic_composed": 0.8518518518518519,
+      "iid": 0.5933333333333334,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-3_n500\\scratch\\k2\\P\\seed903\\attempt_20261211-093300"
+     }
+    }
+   }
+  }
+ }
+}

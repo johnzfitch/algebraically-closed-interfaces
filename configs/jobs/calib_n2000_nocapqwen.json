@@ -1,0 +1,302 @@
+[
+ {
+  "trainer": "local",
+  "args": {
+   "model": "qwen3.5-2b-base",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 901,
+   "phase": "calib_n2000",
+   "n-composed": 2000,
+   "gpu-mem-cap-gb": 0
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "qwen3.5-2b-base",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 902,
+   "phase": "calib_n2000",
+   "n-composed": 2000,
+   "gpu-mem-cap-gb": 0
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "qwen3.5-2b-base",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 903,
+   "phase": "calib_n2000",
+   "n-composed": 2000,
+   "gpu-mem-cap-gb": 0
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "qwen3.5-2b-base",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 901,
+   "phase": "calib_n2000",
+   "n-composed": 2000,
+   "gpu-mem-cap-gb": 0
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "qwen3.5-2b-base",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 902,
+   "phase": "calib_n2000",
+   "n-composed": 2000,
+   "gpu-mem-cap-gb": 0
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "qwen3.5-2b-base",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 903,
+   "phase": "calib_n2000",
+   "n-composed": 2000,
+   "gpu-mem-cap-gb": 0
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "qwen3.5-2b-base",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 901,
+   "phase": "calib_n2000",
+   "n-composed": 2000,
+   "gpu-mem-cap-gb": 0
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "qwen3.5-2b-base",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 902,
+   "phase": "calib_n2000",
+   "n-composed": 2000,
+   "gpu-mem-cap-gb": 0
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "qwen3.5-2b-base",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 903,
+   "phase": "calib_n2000",
+   "n-composed": 2000,
+   "gpu-mem-cap-gb": 0
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "qwen3.5-2b-base",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 901,
+   "phase": "calib_n2000",
+   "n-composed": 2000,
+   "gpu-mem-cap-gb": 0
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "qwen3.5-2b-base",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 902,
+   "phase": "calib_n2000",
+   "n-composed": 2000,
+   "gpu-mem-cap-gb": 0
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "qwen3.5-2b-base",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 903,
+   "phase": "calib_n2000",
+   "n-composed": 2000,
+   "gpu-mem-cap-gb": 0
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 901,
+   "phase": "calib_n2000",
+   "n-composed": 2000,
+   "lr": 0.001,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 902,
+   "phase": "calib_n2000",
+   "n-composed": 2000,
+   "lr": 0.001,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 903,
+   "phase": "calib_n2000",
+   "n-composed": 2000,
+   "lr": 0.001,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 901,
+   "phase": "calib_n2000",
+   "n-composed": 2000,
+   "lr": 0.001,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 902,
+   "phase": "calib_n2000",
+   "n-composed": 2000,
+   "lr": 0.001,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 903,
+   "phase": "calib_n2000",
+   "n-composed": 2000,
+   "lr": 0.001,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 901,
+   "phase": "calib_n2000",
+   "n-composed": 2000,
+   "lr": 0.001,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 902,
+   "phase": "calib_n2000",
+   "n-composed": 2000,
+   "lr": 0.001,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 903,
+   "phase": "calib_n2000",
+   "n-composed": 2000,
+   "lr": 0.001,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 901,
+   "phase": "calib_n2000",
+   "n-composed": 2000,
+   "lr": 0.001,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 902,
+   "phase": "calib_n2000",
+   "n-composed": 2000,
+   "lr": 0.001,
+   "epochs": 60
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "scratch",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 903,
+   "phase": "calib_n2000",
+   "n-composed": 2000,
+   "lr": 0.001,
+   "epochs": 60
+  }
+ }
+]

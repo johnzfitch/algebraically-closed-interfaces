@@ -1,0 +1,208 @@
+{
+ "jobs": "configs/jobs/main_qwen_gc.json",
+ "model": "qwen3.5-2b-base",
+ "n_seeds": 8,
+ "final_step": 800,
+ "predictions": {
+  "P1": {
+   "by_arm": {
+    "U": {
+     "seeds_first_above_later": 8,
+     "mean_first_minus_later_pp": 68.86574074074075
+    },
+    "L": {
+     "seeds_first_above_later": 8,
+     "mean_first_minus_later_pp": 83.0439814814815
+    },
+    "X": {
+     "seeds_first_above_later": 8,
+     "mean_first_minus_later_pp": 71.18055555555556
+    },
+    "P": {
+     "seeds_first_above_later": 8,
+     "mean_first_minus_later_pp": 50.63657407407407
+    }
+   },
+   "need_seeds": 7,
+   "need_pp": 30,
+   "agrees": true
+  },
+  "P2": {
+   "by_arm": {
+    "U": {
+     "n_substitutions": 605,
+     "same_family_share": 0.8033057851239669,
+     "another_atomic_only_share": 0.0
+    },
+    "L": {
+     "n_substitutions": 784,
+     "same_family_share": 0.6275510204081632,
+     "another_atomic_only_share": 0.0
+    },
+    "X": {
+     "n_substitutions": 699,
+     "same_family_share": 0.7396280400572246,
+     "another_atomic_only_share": 0.0
+    },
+    "P": {
+     "n_substitutions": 519,
+     "same_family_share": 0.5626204238921002,
+     "another_atomic_only_share": 0.0
+    }
+   },
+   "agrees": true
+  },
+  "P3": {
+   "by_arm": {
+    "U": {
+     "n_fail": 8,
+     "trained_successor_share": 0.75
+    },
+    "L": {
+     "n_fail": 438,
+     "trained_successor_share": 0.908675799086758
+    },
+    "X": {
+     "n_fail": 53,
+     "trained_successor_share": 0.7547169811320755
+    },
+    "P": {
+     "n_fail": 147,
+     "trained_successor_share": 0.9047619047619048
+    }
+   },
+   "arms_with_30_failures": [
+    "L",
+    "X",
+    "P"
+   ],
+   "agrees": true
+  },
+  "P4": {
+   "by_arm": {
+    "U": {
+     "n_fail": 8,
+     "seeds_higher_at_high_overlap": 3,
+     "seeds_lower": 2,
+     "seeds_equal": 3,
+     "pooled_fail_high": 0.015463917525773196,
+     "pooled_fail_low": 0.0022665457842248413
+    },
+    "L": {
+     "n_fail": 438,
+     "seeds_higher_at_high_overlap": 8,
+     "seeds_lower": 0,
+     "seeds_equal": 0,
+     "pooled_fail_high": 0.4072164948453608,
+     "pooled_fail_low": 0.1627379873073436
+    },
+    "X": {
+     "n_fail": 53,
+     "seeds_higher_at_high_overlap": 4,
+     "seeds_lower": 3,
+     "seeds_equal": 1,
+     "pooled_fail_high": 0.06701030927835051,
+     "pooled_fail_low": 0.01813236627379873
+    },
+    "P": {
+     "n_fail": 147,
+     "seeds_higher_at_high_overlap": 6,
+     "seeds_lower": 2,
+     "seeds_equal": 0,
+     "pooled_fail_high": 0.13917525773195877,
+     "pooled_fail_low": 0.05439709882139619
+    }
+   },
+   "arms_with_30_failures": [
+    "L",
+    "X",
+    "P"
+   ],
+   "agrees": true
+  },
+  "P5": {
+   "median_margin_mean_over_seeds": {
+    "U": 13.8125,
+    "L": 5.65234375,
+    "X": 11.62890625,
+    "P": 9.3359375
+   },
+   "seeds_U_above_X": 7,
+   "seeds_X_above_L": 8,
+   "need_seeds": 6,
+   "agrees": true
+  },
+  "P6": {
+   "by_arm": {
+    "U": {
+     "n_failed_heldout_positions": 2,
+     "decoder_right_mid": 1.0,
+     "decoder_right_last": 1.0
+    },
+    "L": {
+     "n_failed_heldout_positions": 163,
+     "decoder_right_mid": 0.8588957055214724,
+     "decoder_right_last": 0.558282208588957
+    },
+    "X": {
+     "n_failed_heldout_positions": 10,
+     "decoder_right_mid": 0.8,
+     "decoder_right_last": 0.8
+    },
+    "P": {
+     "n_failed_heldout_positions": 39,
+     "decoder_right_mid": 0.8974358974358975,
+     "decoder_right_last": 0.6923076923076923
+    }
+   },
+   "layer_mid": 18,
+   "layer_last": 24,
+   "arms_with_50_failed_positions": [
+    "L"
+   ],
+   "agrees": true
+  },
+  "P7": {
+   "wiring_per_seed": [
+    -21.0,
+    -42.333,
+    -25.667,
+    -1.333,
+    -15.333,
+    -0.667,
+    -19.333,
+    -5.333
+   ],
+   "seeds_gap_L_above_gap_X": 8,
+   "need_seeds": 6,
+   "agrees": true
+  },
+  "P8": {
+   "depth_exact_pct": {
+    "U": 69.5,
+    "L": 31.65,
+    "X": 39.5,
+    "P": 83.52499999999999
+   },
+   "gap_pp": {
+    "U": 0.3333333333333341,
+    "L": 18.250000000000004,
+    "X": 1.8750000000000018,
+    "P": 6.125
+   },
+   "depth_P_above_U_above_X": true,
+   "gap_P_above_gap_U": true,
+   "agrees": true
+  },
+  "P9": {
+   "spearman": {
+    "U": 0.2519763153394848,
+    "L": 0.4047619047619048,
+    "X": 0.6587325492402599,
+    "P": 0.6826469692905576
+   },
+   "arms_positive_of_L_X_P": 3,
+   "agrees": true
+  }
+ }
+}

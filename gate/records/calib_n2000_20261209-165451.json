@@ -1,0 +1,143 @@
+{
+ "jobs_file": "configs/jobs/calib_n2000.json",
+ "jobs_sha256": "61406a0e3e0a5da8191dddaa25048b01ff9bae1b662cf61fa3406cb8ea04f9d1",
+ "n_jobs": 24,
+ "n_signatures": 8,
+ "gate_steps": 3,
+ "created": "20261209-165451",
+ "source_sha256": {
+  "src/algenv/__init__.py": "84262a84d18ce3cf7a1abeabbc9a29e82cfe9295a2e385c4a2a7d8c0b2508149",
+  "src/algenv/backends.py": "86ff5b6904f1c7b8bc9fbc5fae00968abae495f69e9c8383c1b057625eff2df5",
+  "src/algenv/data.py": "4cf79877bf8778b9a0a65f7605642a802daa2e3de6f60437bed86054f8294df9",
+  "src/algenv/env_setup.py": "631babb76dd7f39c4de9a9258d21c347f95fcc2d60877b67b4684a3cce707801",
+  "src/algenv/evaluate.py": "f9ed984566dfa05dfba4b3182676c50a274c3b99d85b7a7d2fb62d9228a332a3",
+  "src/algenv/primitives.py": "0c2481cbbc7d06e6201a4d484bc0a24469bbb74d3fccf274ccd6d80960998dc5",
+  "src/algenv/programs.py": "ab615c409af0098ea86cb69841772a7c137857c4485b448781b32bd2d353fa08",
+  "src/algenv/runio.py": "ab24cd70fa6560ad6c140189a03cfe1ca5de69d1ebeb1515541791dca76dcb05",
+  "src/algenv/train_local.py": "a992d72cdfa1b69022fb1c3556fb9a4d552c482729e2750b6e45618baf13b643",
+  "src/algenv/world.py": "59d97c5fd5948b16f38dc0894587a44514a84082a298cf552b9b7321016773ba",
+  "src/algenv/scratch.py": "5f346fcd8e6e061d1c8b7e27b54ab7100ad1e3385140918c9e2da0d68eb27e4c",
+  "scripts/launch_gate.py": "cfceb427297085f80412b1c9250d9acb2085d3793579250cad9e6f798c72b61f",
+  "scripts/run_queue.py": "53501ee36ec35fbe7f15da56ce6c9dd914f87890cd66cbb2e13b49d9de750e24",
+  "scripts/jobs_common.py": "22c7d80ec29d5f9510c04fbced9200ac3af1f2128084c7a6274858d798de8953",
+  "scripts/make_data.py": "d4ba558753abd8af21e0e257b01da51773f1cdf45636d260dfaffbf49f5afc69",
+  "src/algenv/contracts.py": "00afdce9903214d7af8daf43d68f20c4098f7608b798eac5664ea17a6f9a4093",
+  "src/algenv/retention_contract.py": "21217a620cb8fad34bff6836c7772865f4215712eaec143bf0f829429cb3c384",
+  "data/name_pool.json": "abde4b40826de896b76a99d34b397b0294958322a02f857f9e05a7fa55773815"
+ },
+ "results": [
+  {
+   "signature": {
+    "args": {
+     "arm": "U",
+     "coverage": "k2",
+     "model": "qwen3.5-2b-base",
+     "n-composed": 2000
+    },
+    "trainer": "local"
+   },
+   "attempt": "R:\\algebra-env\\runs\\exp1\\gate\\qwen3.5-2b-base\\k2\\U\\seed901\\attempt_20261209-165452",
+   "problems": []
+  },
+  {
+   "signature": {
+    "args": {
+     "arm": "L",
+     "coverage": "k2",
+     "model": "qwen3.5-2b-base",
+     "n-composed": 2000
+    },
+    "trainer": "local"
+   },
+   "attempt": "R:\\algebra-env\\runs\\exp1\\gate\\qwen3.5-2b-base\\k2\\L\\seed901\\attempt_20261209-170347",
+   "problems": []
+  },
+  {
+   "signature": {
+    "args": {
+     "arm": "X",
+     "coverage": "k2",
+     "model": "qwen3.5-2b-base",
+     "n-composed": 2000
+    },
+    "trainer": "local"
+   },
+   "attempt": "R:\\algebra-env\\runs\\exp1\\gate\\qwen3.5-2b-base\\k2\\X\\seed901\\attempt_20261209-171245",
+   "problems": []
+  },
+  {
+   "signature": {
+    "args": {
+     "arm": "P",
+     "coverage": "k2",
+     "model": "qwen3.5-2b-base",
+     "n-composed": 2000
+    },
+    "trainer": "local"
+   },
+   "attempt": "R:\\algebra-env\\runs\\exp1\\gate\\qwen3.5-2b-base\\k2\\P\\seed901\\attempt_20261209-172116",
+   "problems": []
+  },
+  {
+   "signature": {
+    "args": {
+     "arm": "U",
+     "coverage": "k2",
+     "epochs": 60,
+     "lr": 0.001,
+     "model": "scratch",
+     "n-composed": 2000
+    },
+    "trainer": "local"
+   },
+   "attempt": "R:\\algebra-env\\runs\\exp1\\gate\\scratch\\k2\\U\\seed901\\attempt_20261209-172905",
+   "problems": []
+  },
+  {
+   "signature": {
+    "args": {
+     "arm": "L",
+     "coverage": "k2",
+     "epochs": 60,
+     "lr": 0.001,
+     "model": "scratch",
+     "n-composed": 2000
+    },
+    "trainer": "local"
+   },
+   "attempt": "R:\\algebra-env\\runs\\exp1\\gate\\scratch\\k2\\L\\seed901\\attempt_20261209-173023",
+   "problems": []
+  },
+  {
+   "signature": {
+    "args": {
+     "arm": "X",
+     "coverage": "k2",
+     "epochs": 60,
+     "lr": 0.001,
+     "model": "scratch",
+     "n-composed": 2000
+    },
+    "trainer": "local"
+   },
+   "attempt": "R:\\algebra-env\\runs\\exp1\\gate\\scratch\\k2\\X\\seed901\\attempt_20261209-173140",
+   "problems": []
+  },
+  {
+   "signature": {
+    "args": {
+     "arm": "P",
+     "coverage": "k2",
+     "epochs": 60,
+     "lr": 0.001,
+     "model": "scratch",
+     "n-composed": 2000
+    },
+    "trainer": "local"
+   },
+   "attempt": "R:\\algebra-env\\runs\\exp1\\gate\\scratch\\k2\\P\\seed901\\attempt_20261209-173256",
+   "problems": []
+  }
+ ],
+ "passed": true
+}

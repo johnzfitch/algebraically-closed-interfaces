@@ -1,0 +1,340 @@
+
+==============================================================================================================
+1. JUNCTION MARGIN: log-prob of the target primitive minus the best trained successor of the previous one
+   (teacher-forced, first sub-token; a competitor outside the saved top-20 gets the 20th value as a bound)
+==============================================================================================================
+share of positions where the competitor is a bound:
+arm                        U     L     X     P
+kind                                          
+iid trained junction   0.632 0.550 0.605 0.384
+pair HELD-OUT junction 0.411 0.241 0.251 0.110
+pair trained junction  0.675 0.590 0.613 0.395
+median margin (nats), median over items then mean over seeds:
+arm                         U      L      X      P
+kind                                              
+iid trained junction   17.109 16.617 16.219 16.215
+pair HELD-OUT junction 14.875 10.680 10.957  7.871
+pair trained junction  17.613 17.059 16.633 16.363
+mean P(target primitive):
+arm                        U     L     X     P
+kind                                          
+iid trained junction   0.998 0.999 0.998 0.999
+pair HELD-OUT junction 0.979 0.895 0.930 0.826
+pair trained junction  0.999 1.000 0.999 0.999
+held-out junction, per-seed median margin:
+seed      0      1      2      3      4      5      6      7
+arm                                                         
+U    13.969 16.844 10.812 17.000 10.875 16.156 16.562 16.781
+L    14.219  8.469 12.375  9.688  1.875 12.875 14.562 11.375
+X    11.031  8.875 13.250  5.875 10.125 12.875 11.000 14.625
+P     2.438 15.469  6.375 15.500  4.062  9.188  3.750  6.188
+held-out junction, pooled margin quantiles:
+     0.010  0.050  0.250  0.500  0.750
+arm                                   
+U   -0.375  5.625 11.812 15.188 17.688
+L   -7.501 -1.625  6.500 11.250 14.812
+X   -3.500  1.375  7.125 11.125 14.188
+P   -8.375 -4.375  2.750  7.500 13.250
+CONTINUOUS gap = IID junction minus held-out junction, mean log-prob of the primitive name (nats); per seed:
+seed     0     1     2     3     4     5     6     7
+arm                                                 
+U    0.070 0.000 0.210 0.000 0.190 0.000 0.000 0.000
+L    0.070 0.480 0.360 0.230 1.760 0.010 0.070 0.060
+X    0.110 0.330 0.030 0.660 0.090 0.040 0.210 0.010
+P    1.600 0.010 0.720 0.010 1.050 0.150 1.120 0.410
+   closure X-U: +0.13 [-0.10,+0.35] p=0.242 (+6/-2)
+   wiring X-L: -0.19 [-0.72,+0.34] p=0.594 (+4/-4)
+   vocab L-U: +0.32 [-0.12,+0.76] p=0.016 (+7/-1)
+   brevity P-U: +0.57 [+0.11,+1.04] p=0.008 (+8/-0)
+CONTINUOUS gap = IID junction minus held-out junction, median margin (nats); per seed:
+seed      0     1      2     3      4      5      6     7
+arm                                                      
+U     3.120 1.310  5.340 0.940  5.000 -0.160  1.560 0.750
+L     3.220 8.780  5.750 6.690 12.190  2.340  3.810 4.720
+X     5.120 6.620  2.750 8.750  6.160  4.690  5.380 2.620
+P    12.310 2.840 10.250 2.750 10.750  7.440 10.560 9.840
+   closure X-U: +3.03 [+0.39,+5.66] p=0.039 (+7/-1)
+   wiring X-L: -0.68 [-3.25,+1.90] p=0.555 (+4/-4)
+   vocab L-U: +3.70 [+1.30,+6.11] p=0.008 (+8/-0)
+   brevity P-U: +6.11 [+3.47,+8.75] p=0.008 (+8/-0)
+held-out junction over training, mean P(target):
+step   80    160   240   320   400
+arm                               
+U    0.942 0.975 0.978 0.979 0.979
+L    0.848 0.891 0.893 0.895 0.895
+X    0.863 0.920 0.927 0.930 0.930
+P    0.742 0.803 0.820 0.825 0.826
+held-out junction over training, median margin:
+step    80     160    240    320    400
+arm                                    
+U    12.785 14.270 14.660 14.859 14.875
+L     8.980 10.363 10.539 10.637 10.680
+X     8.590 10.418 10.738 10.898 10.957
+P     6.066  7.301  7.695  7.820  7.871
+
+==============================================================================================================
+2. CROSS-ARM PAIRING at the held-out junction (the same latent item is in all four arms)
+==============================================================================================================
+failures: {'L': 212.0, 'P': 375.0, 'U': 37.0, 'X': 131.0} of 2400
+  U&L: both fail 14; expected if independent within seed 6.3; same wrong primitive 11
+  U&X: both fail 6; expected if independent within seed 1.0; same wrong primitive 4
+  U&P: both fail 20; expected if independent within seed 8.9; same wrong primitive 14
+  L&X: both fail 33; expected if independent within seed 12.6; same wrong primitive 29
+  L&P: both fail 73; expected if independent within seed 39.3; same wrong primitive 46
+  X&P: both fail 30; expected if independent within seed 13.0; same wrong primitive 19
+Spearman of margins across arms (within seed, mean over seeds):
+      U     L     X     P
+U 1.000 0.320 0.330 0.220
+L 0.320 1.000 0.420 0.230
+X 0.330 0.420 1.000 0.300
+P 0.220 0.230 0.300 1.000
+seed-level failure rate by arm:
+seed     0     1     2     3     4     5     6     7
+arm                                                 
+U    0.020 0.000 0.063 0.000 0.040 0.000 0.000 0.000
+L    0.020 0.130 0.077 0.057 0.390 0.000 0.023 0.010
+X    0.040 0.090 0.013 0.183 0.043 0.013 0.047 0.007
+P    0.363 0.000 0.190 0.003 0.260 0.040 0.277 0.117
+Spearman across seeds:
+arm      U      L      X      P
+arm                            
+U    1.000  0.460 -0.260  0.520
+L    0.460  1.000  0.540 -0.100
+X   -0.260  0.540  1.000 -0.260
+P    0.520 -0.100 -0.260  1.000
+
+==============================================================================================================
+3. WHAT CARRIES THE FAILURES: the held-out pair, and the wording of the target step
+==============================================================================================================
+  U: same held-out pair at depth 3 and depth 2 (n 477): fail d3 0.010, d2 0.010, P(fail d3 | fail d2) 0.20, P(fail d3 | ok d2) 0.008, margin corr 0.83
+  L: same held-out pair at depth 3 and depth 2 (n 477): fail d3 0.084, d2 0.090, P(fail d3 | fail d2) 0.53, P(fail d3 | ok d2) 0.039, margin corr 0.86
+  X: same held-out pair at depth 3 and depth 2 (n 477): fail d3 0.046, d2 0.050, P(fail d3 | fail d2) 0.54, P(fail d3 | ok d2) 0.020, margin corr 0.82
+  P: same held-out pair at depth 3 and depth 2 (n 477): fail d3 0.130, d2 0.105, P(fail d3 | fail d2) 0.58, P(fail d3 | ok d2) 0.077, margin corr 0.83
+failure rate by whether a trained successor of the previous primitive is in the target's function family:
+samefam     0     1
+arm                
+U       0.011 0.023
+L       0.080 0.102
+X       0.045 0.071
+P       0.142 0.180
+failure rate by word overlap (Jaccard) between the target step's phrase and the closest trained-successor phrase:
+psim_bin     0  0-.15  .15-.3   >.3
+arm                                
+U        0.010  0.010   0.014 0.062
+L        0.067  0.065   0.108 0.186
+X        0.043  0.037   0.065 0.119
+P        0.140  0.116   0.172 0.289
+n per bin: {'0': 996, '0-.15': 507, '.15-.3': 703, '>.3': 194}
+median margin by overlap bin:
+psim_bin      0  0-.15  .15-.3    >.3
+arm                                  
+U        15.938 14.500  15.125 12.656
+L        12.125 11.250  10.750  7.688
+X        12.219 10.875  10.750  6.750
+P         8.375  7.938   6.625  4.688
+per seed, failure rate overlap >.3 minus overlap <=.3:
+seed     0     1      2     3     4     5      6      7
+arm                                                    
+U    0.060 0.000  0.150 0.000 0.180 0.000  0.000  0.000
+L    0.020 0.450  0.290 0.060 0.030 0.000  0.020 -0.010
+X    0.040 0.220 -0.010 0.220 0.070 0.040 -0.000 -0.010
+P    0.230 0.000  0.310 0.040 0.120 0.210  0.120  0.090
+failures: emitted a trained successor of the previous primitive: {'L': 0.722, 'P': 0.888, 'U': 0.649, 'X': 0.58}
+failures: of the two trained successors, emitted the one whose phrase is closer to the target's: {'L': {'mean': 0.8, 'count': 100}, 'P': {'mean': 0.682, 'count': 195}, 'U': {'mean': 0.737, 'count': 19}, 'X': {'mean': 0.8, 'count': 55}}
+failure by phrasing index:
+phr     0     1     2
+arm                  
+U   0.018 0.018 0.010
+L   0.086 0.093 0.086
+X   0.061 0.053 0.051
+P   0.172 0.162 0.134
+failure by junction position (1 = step 1>2, 2 = step 2>3):
+i       1     2
+arm            
+U   0.012 0.019
+L   0.077 0.100
+X   0.048 0.062
+P   0.138 0.175
+
+==============================================================================================================
+4. DEPTH SPLIT (every junction trained; training depth is at most 3)
+==============================================================================================================
+generated number of steps by target depth:
+glen       2    3    4    5    6    7    8   9   10  11  12
+arm depth                                                  
+U   4       0  219  581    0    0    0    0   0   0   0   0
+    5       0   76  150  574    0    0    0   0   0   0   0
+    6       0   66    2  220  512    0    0   0   0   0   0
+    7       0   75    0   16  265  443    0   1   0   0   0
+    8       0   43    1    1   37  401  317   0   0   0   0
+L   4       0  156  644    0    0    0    0   0   0   0   0
+    5       0    0  265  510   25    0    0   0   0   0   0
+    6       0    1    3  187  514   83   10   1   1   0   0
+    7       0    0    5   16  278  370   98  16   9   8   0
+    8       0    1    3    8   66  309  287  79  20  27   0
+X   4       1  242  557    0    0    0    0   0   0   0   0
+    5       0  100  321  376    3    0    0   0   0   0   0
+    6       0   97   18  432  250    3    0   0   0   0   0
+    7       0   90   17  112  361  215    5   0   0   0   0
+    8       0   95    7   35  169  378  108   4   1   3   0
+P   4       0   84  715    1    0    0    0   0   0   0   0
+    5       0    7   96  628   68    1    0   0   0   0   0
+    6       0    7    4  138  555   96    0   0   0   0   0
+    7       0   19    1   37  146  561   34   1   1   0   0
+    8       0   18    6    4  111   95  490  50  18   6   2
+outcome share by arm:
+arm                                       U     L     X     P
+kind                                                         
+exact                                 0.568 0.491 0.338 0.700
+longer                                0.000 0.094 0.005 0.070
+same length, wrong primitive(s)       0.038 0.090 0.039 0.037
+short: correct prefix (stopped early) 0.264 0.201 0.377 0.122
+short: dropped inner steps            0.086 0.076 0.169 0.046
+short: other                          0.043 0.047 0.073 0.024
+teacher-forced P(stop) at the decision to write 0-based step i:
+i       1     2     3     4     5     6     7
+arm                                          
+U   0.000 0.000 0.118 0.068 0.137 0.235 0.550
+L   0.000 0.000 0.040 0.083 0.081 0.199 0.431
+X   0.000 0.000 0.155 0.226 0.354 0.431 0.720
+P   0.000 0.000 0.035 0.036 0.082 0.211 0.290
+teacher-forced P(correct primitive) at step i:
+i       1     2     3     4     5     6     7
+arm                                          
+U   1.000 0.970 0.850 0.846 0.744 0.640 0.419
+L   1.000 0.998 0.920 0.789 0.722 0.541 0.342
+X   0.999 0.991 0.736 0.567 0.414 0.371 0.164
+P   1.000 0.975 0.977 0.947 0.890 0.884 0.855
+per seed, P(stop) at i=3:
+seed     0     1     2     3     4     5     6     7
+arm                                                 
+U    0.030 0.000 0.010 0.680 0.110 0.100 0.000 0.010
+L    0.130 0.110 0.000 0.010 0.010 0.020 0.040 0.000
+X    0.000 0.110 0.000 0.950 0.040 0.010 0.050 0.080
+P    0.260 0.000 0.000 0.010 0.010 0.000 0.000 0.000
+redundancy check: share of steps whose deletion leaves the outputs unchanged 0.096;
+P(output = target with exactly that step deleted), stratified by depth and position:
+   redundant step  needed step
+U           0.040        0.040
+L           0.034        0.034
+X           0.039        0.051
+P           0.018        0.016
+
+==============================================================================================================
+5. ATOMIC-ONLY SPLIT (3 primitives per seed seen in training only alone, i.e. only as a first and last step)
+==============================================================================================================
+exact by depth and position of the atomic-only primitive (0 = first):
+depth     2           3            
+apos      0     1     0     1     2
+arm                                
+U     0.950 0.360 0.930 0.260 0.290
+L     0.970 0.120 0.960 0.130 0.110
+X     0.860 0.040 0.800 0.000 0.010
+P     0.860 0.340 0.810 0.260 0.280
+per seed:
+seed          0     1     2     3     4     5     6     7
+arm first                                                
+L   False 0.190 0.090 0.040 0.040 0.000 0.000 0.290 0.310
+    True  0.990 0.930 0.970 0.970 0.880 0.990 1.000 1.000
+P   False 0.040 0.970 0.280 0.340 0.100 0.040 0.130 0.470
+    True  0.420 1.000 1.000 0.780 0.810 0.890 0.850 0.940
+U   False 0.110 0.400 0.230 0.860 0.020 0.120 0.440 0.240
+    True  0.960 1.000 1.000 1.000 0.960 0.610 1.000 1.000
+X   False 0.050 0.000 0.000 0.010 0.020 0.000 0.070 0.000
+    True  0.880 0.900 0.790 0.640 0.970 0.670 0.960 0.820
+outcome share, atomic-only primitive at a LATER position:
+arm                                                         U     L     X     P
+kind                                                                           
+atomic-only step and another wrong                      0.006 0.025 0.012 0.045
+atomic-only step right, other step wrong                0.001 0.001 0.000 0.001
+atomic-only step skipped                                0.022 0.022 0.024 0.010
+exact                                                   0.303 0.144 0.153 0.296
+other length                                            0.000 0.003 0.007 0.000
+substituted by a trained successor of the previous step 0.120 0.211 0.169 0.322
+substituted by another primitive                        0.547 0.594 0.635 0.325
+substitutions at later positions: n {'L': 717, 'P': 598, 'U': 582, 'X': 705} ; same function family {'L': 0.74, 'P': 0.54, 'U': 0.74, 'X': 0.77} ; another atomic-only primitive {'L': 0.003, 'P': 0.0, 'U': 0.0, 'X': 0.001}
+(same-family share for a random other primitive: 0.20)
+most common target -> written, all arms: [(('rotr', 'rotl'), 217), (('even_pos', 'keep_even'), 179), (('last3', 'take3'), 151), (('rotl', 'rotr'), 114), (('double', 'dup_each'), 113), (('sort_desc', 'sort_asc'), 112), (('reverse', 'sort_desc'), 88), (('sort_asc', 'sort_desc'), 87), (('drop_last', 'last3'), 67), (('drop_last', 'drop_first'), 51), (('cumsum', 'add_index'), 50), (('square', 'double'), 49), (('double', 'halve'), 47), (('sub_from_max', 'cummax'), 45)]
+after a correctly written atomic-only primitive, is the NEXT step right (a predecessor never seen as one)?
+     mean  count
+arm             
+U   0.990    623
+L   0.972    616
+X   0.979    582
+P   0.977    570
+teacher-forced P(atomic-only primitive) by position:
+later  False  True 
+arm                
+U      0.924  0.283
+L      0.981  0.136
+X      0.915  0.133
+P      0.878  0.280
+the same at later positions, over training:
+step   80    160   240   320   400
+arm                               
+U    0.223 0.271 0.279 0.282 0.283
+L    0.105 0.129 0.133 0.135 0.136
+X    0.110 0.127 0.129 0.132 0.133
+P    0.236 0.268 0.276 0.279 0.280
+
+==============================================================================================================
+6. ARM X: the return field on depth-3 chains A>B>A
+==============================================================================================================
+top-1 field at the return position (last = correct):
+top1         last  other
+split aba               
+iid   False  2267      0
+      True    132      1
+pair  False  2325      1
+      True     70      4
+A>B>A items per seed: n and mean P(correct field):
+seed      0      1      2      3      4      5      6      7
+size 28.000 27.000 29.000 28.000 18.000 18.000 37.000 22.000
+mean  0.998  0.933  0.985  0.897  0.981  1.000  1.000  0.923
+
+==============================================================================================================
+7. BEFORE TRAINING (step-0 eval) AND TRAINING DYNAMICS
+==============================================================================================================
+step 0, IID targets (nats):
+     per item  tokens  per token  primitive-name tokens  field-name tokens  syntax tokens
+arm                                                                                      
+U    -169.530  39.000     -4.350                 -9.420             -4.090         -2.880
+L    -223.230  39.000     -5.720                 -8.950             -8.560         -3.000
+X    -225.190  39.000     -5.770                 -9.400             -8.510         -3.000
+P     -71.920   9.000     -7.990                 -9.410                NaN         -4.720
+train loss by step window, mean over seeds:
+arm                        U      L      X      P
+loss 1-5               5.134  6.249  6.309  8.540
+loss 6-10              3.817  5.090  5.150  6.665
+loss 11-20             1.246  2.702  2.739  3.236
+loss 21-40             0.211  0.552  0.662  1.087
+loss 41-80             0.004  0.008  0.013  0.108
+loss 81-160            0.000  0.000  0.000  0.001
+loss 161-400           0.000  0.000  0.000  0.000
+first step loss<0.1   36.375 38.375 40.875 50.375
+first step loss<0.01  43.125 46.875 50.000 58.625
+grad norm 21-80        0.546  1.009  1.155  2.715
+steps_per_epoch       40.000 40.000 40.000 40.000
+loss epoch-1 2nd half  0.211  0.552  0.662  1.087
+within-arm Spearman across seeds, held-out junction failure rate against early-training numbers:
+   U {'loss 21-40': 0.57, 'loss 41-80': 0.57, 'first step loss<0.1': 0.56, 'first step loss<0.01': 0.46, 'grad norm 21-80': 0.19}
+   L {'loss 21-40': -0.29, 'loss 41-80': 0.67, 'first step loss<0.1': 0.51, 'first step loss<0.01': 0.45, 'grad norm 21-80': -0.17}
+   X {'loss 21-40': 0.24, 'loss 41-80': 0.53, 'first step loss<0.1': 0.53, 'first step loss<0.01': 0.83, 'grad norm 21-80': 0.31}
+   P {'loss 21-40': -0.12, 'loss 41-80': 0.71, 'first step loss<0.1': 0.71, 'first step loss<0.01': 0.72, 'grad norm 21-80': 0.6}
+per run:
+     heldout_fail                   loss 41-80                   first step loss<0.01            
+arm             U     L     X     P          U     L     X     P                    U   L   X   P
+seed                                                                                             
+0           0.020 0.020 0.040 0.363      0.005 0.005 0.015 0.113                   46  45  52  61
+1           0.000 0.130 0.090 0.000      0.001 0.006 0.011 0.106                   39  43  53  56
+2           0.063 0.077 0.013 0.190      0.004 0.008 0.014 0.108                   44  49  47  59
+3           0.000 0.057 0.183 0.003      0.004 0.008 0.022 0.036                   42  49  55  51
+4           0.040 0.390 0.043 0.260      0.009 0.021 0.016 0.179                   46  54  52  70
+5           0.000 0.000 0.013 0.040      0.003 0.006 0.009 0.054                   42  46  50  53
+6           0.000 0.023 0.047 0.277      0.006 0.005 0.009 0.244                   47  46  48  68
+7           0.000 0.010 0.007 0.117      0.003 0.005 0.006 0.028                   39  43  43  51
+within-arm Spearman across seeds, held-out junction failure rate against loss in the second half of epoch 1:
+   U 0.57
+   L -0.29
+   X 0.24
+   P -0.12

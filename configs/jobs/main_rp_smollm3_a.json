@@ -1,0 +1,194 @@
+[
+ {
+  "trainer": "local",
+  "args": {
+   "model": "smollm3-3b-base",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 0,
+   "phase": "main",
+   "n-composed": 1000,
+   "micro-batch-size": 8
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "smollm3-3b-base",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 0,
+   "phase": "main",
+   "n-composed": 1000,
+   "micro-batch-size": 8
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "smollm3-3b-base",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 0,
+   "phase": "main",
+   "n-composed": 1000,
+   "micro-batch-size": 8
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "smollm3-3b-base",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 0,
+   "phase": "main",
+   "n-composed": 1000,
+   "micro-batch-size": 8
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "smollm3-3b-base",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 1,
+   "phase": "main",
+   "n-composed": 1000,
+   "micro-batch-size": 8
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "smollm3-3b-base",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 1,
+   "phase": "main",
+   "n-composed": 1000,
+   "micro-batch-size": 8
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "smollm3-3b-base",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 1,
+   "phase": "main",
+   "n-composed": 1000,
+   "micro-batch-size": 8
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "smollm3-3b-base",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 1,
+   "phase": "main",
+   "n-composed": 1000,
+   "micro-batch-size": 8
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "smollm3-3b-base",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 2,
+   "phase": "main",
+   "n-composed": 1000,
+   "micro-batch-size": 8
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "smollm3-3b-base",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 2,
+   "phase": "main",
+   "n-composed": 1000,
+   "micro-batch-size": 8
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "smollm3-3b-base",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 2,
+   "phase": "main",
+   "n-composed": 1000,
+   "micro-batch-size": 8
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "smollm3-3b-base",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 2,
+   "phase": "main",
+   "n-composed": 1000,
+   "micro-batch-size": 8
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "smollm3-3b-base",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 3,
+   "phase": "main",
+   "n-composed": 1000,
+   "micro-batch-size": 8
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "smollm3-3b-base",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 3,
+   "phase": "main",
+   "n-composed": 1000,
+   "micro-batch-size": 8
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "smollm3-3b-base",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 3,
+   "phase": "main",
+   "n-composed": 1000,
+   "micro-batch-size": 8
+  }
+ },
+ {
+  "trainer": "local",
+  "args": {
+   "model": "smollm3-3b-base",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 3,
+   "phase": "main",
+   "n-composed": 1000,
+   "micro-batch-size": 8
+  }
+ }
+]

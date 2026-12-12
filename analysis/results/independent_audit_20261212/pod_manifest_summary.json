@@ -1,0 +1,19 @@
+{
+ "pod_manifest": {
+  "scratch/pod/sync/manifest_final_pod.jsonl": "0719c63b349c06202cf0cc79e06df545056a3c6780afe191a438fdd554f2ef83"
+ },
+ "expected_files": 26852,
+ "expected_bytes": 157119452588,
+ "counts": {
+  "pod_other": 10164,
+  "pod_main": 16688,
+  "Qwen": 3904
+ },
+ "sizes": {
+  "pod_other": 39685563722,
+  "pod_main": 117433888866,
+  "Qwen": 30628561213
+ },
+ "missing": [],
+ "differing": []
+}

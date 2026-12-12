@@ -1,0 +1,114 @@
+{
+ "jobs": "configs\\jobs\\calib_scratch_lr3e-4_n500.json",
+ "thresholds": {
+  "mean_min": 0.975,
+  "seed_min": 0.96
+ },
+ "missing": [],
+ "models": {
+  "scratch": {
+   "passes_main_gate": false,
+   "reasons": [
+    "L iid min seed 0.957",
+    "P iid mean 0.974",
+    "P iid min seed 0.937",
+    "X iid mean 0.973",
+    "X iid min seed 0.953"
+   ],
+   "runs": {
+    "U": {
+     "901": {
+      "atomic_composed": 0.9876543209876543,
+      "iid": 0.9966666666666667,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-4_n500\\scratch\\k2\\U\\seed901\\attempt_20261211-081341"
+     },
+     "902": {
+      "atomic_composed": 0.9876543209876543,
+      "iid": 0.9666666666666667,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-4_n500\\scratch\\k2\\U\\seed902\\attempt_20261211-081546"
+     },
+     "903": {
+      "atomic_composed": 0.9876543209876543,
+      "iid": 0.9833333333333333,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-4_n500\\scratch\\k2\\U\\seed903\\attempt_20261211-081748"
+     }
+    },
+    "L": {
+     "901": {
+      "atomic_composed": 0.9876543209876543,
+      "iid": 1.0,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-4_n500\\scratch\\k2\\L\\seed901\\attempt_20261211-081946"
+     },
+     "902": {
+      "atomic_composed": 0.9876543209876543,
+      "iid": 0.9566666666666667,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-4_n500\\scratch\\k2\\L\\seed902\\attempt_20261211-082149"
+     },
+     "903": {
+      "atomic_composed": 0.9876543209876543,
+      "iid": 0.98,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-4_n500\\scratch\\k2\\L\\seed903\\attempt_20261211-082352"
+     }
+    },
+    "X": {
+     "901": {
+      "atomic_composed": 0.9876543209876543,
+      "iid": 0.9966666666666667,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-4_n500\\scratch\\k2\\X\\seed901\\attempt_20261211-082552"
+     },
+     "902": {
+      "atomic_composed": 0.9876543209876543,
+      "iid": 0.9533333333333334,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-4_n500\\scratch\\k2\\X\\seed902\\attempt_20261211-082752"
+     },
+     "903": {
+      "atomic_composed": 0.9876543209876543,
+      "iid": 0.97,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-4_n500\\scratch\\k2\\X\\seed903\\attempt_20261211-082958"
+     }
+    },
+    "P": {
+     "901": {
+      "atomic_composed": 0.9753086419753086,
+      "iid": 1.0,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-4_n500\\scratch\\k2\\P\\seed901\\attempt_20261211-083158"
+     },
+     "902": {
+      "atomic_composed": 0.9876543209876543,
+      "iid": 0.9366666666666666,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-4_n500\\scratch\\k2\\P\\seed902\\attempt_20261211-083335"
+     },
+     "903": {
+      "atomic_composed": 0.9753086419753086,
+      "iid": 0.9866666666666667,
+      "atomic_only_all_correct": true,
+      "n_atomic_only_items": 9,
+      "attempt": "runs\\exp1\\scratch_lr3e-4_n500\\scratch\\k2\\P\\seed903\\attempt_20261211-083511"
+     }
+    }
+   }
+  }
+ }
+}
