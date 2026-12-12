@@ -52,7 +52,7 @@ from the original authoring history and checked against the recorded full digest
 `22c7d80ec29d5f9510c04fbced9200ac3af1f2128084c7a6274858d798de8953`. The exporter puts it in `batch-a/scripts/`.
 It is supplied as evidence only.
 
-[verify_archive.py](../../analysis/verify_archive.py) checks the recorded source maps using those historical bytes. It also verifies the job-list digests using sorted-key JSON, the same serialization as the launcher. Five historical gates passed and two failed. Matching a digest says which files were checked. It leaves the gate outcome unchanged. Any new run requires its own valid gate for the actual source and job list.
+[verify_archive.py](../../analysis/verify_archive.py) checks the recorded source maps using those historical bytes. It also verifies the job-list digests using sorted-key JSON, the same serialization as the launcher. Five historical gates passed and two failed. The two failures were the first Gemma and SmolLM3 attempts on 11 December. Each was followed about 90 seconds later by a passing record for the same job list and job-list digest, and both main queues launched on the passing records. Matching a digest says which files were checked. It leaves the gate outcome unchanged. Any new run requires its own valid gate for the actual source and job list.
 
 ## Strict JSON
 

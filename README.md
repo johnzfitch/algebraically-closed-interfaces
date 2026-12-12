@@ -363,7 +363,9 @@ flowchart LR
 2. Is the adjusted X − L loss for a field in a new role positive within Inkling in most worlds?
 3. How do exact match and failure classes change from four to eight calls?
 
-The [reporting note](docs/INKLING.md) separates those predictions from differences in means. A confidence
+The [reporting note](docs/INKLING.md) separates those predictions from differences in means. The frozen
+script's second population keeps answers that open with the trained message header. That is a proxy for
+answers without visible reasoning, and it will be reported under that label unless each answer is checked. A confidence
 interval containing zero leaves the size of the difference unresolved. Even a clear difference would describe
 this family under this training setup. Isolating looping would require varying pass count at fixed weights.
 

@@ -29,7 +29,8 @@ the individual values, mean, 95% paired t interval, positive / negative / tied c
 p-value. Give the within-Inkling results alongside the differences.
 
 The first two questions use two distinct summaries. Read “most” as at least five of eight worlds in the
-specified strict direction. Keep ties in the denominator. A majority can occur even if a few large differences
+specified strict direction. The frozen questions say only “most”. This threshold was added here, after they
+were recorded and before any Inkling main score was read. Keep ties in the denominator. A majority can occur even if a few large differences
 pull the mean the other way.
 
 | Question | Original directional prediction | Separate comparison with the three families |
