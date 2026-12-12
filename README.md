@@ -4,18 +4,25 @@
 
 [Results and corrections](RESULTS.md) · [Check the evidence](#11-reproducing) · [Plan](docs/PLAN.md) · [Lab notebook](docs/STAGE0.md) · [Research decisions](docs/HISTORY.md)
 
-A model knows how to sort a list and how to compute a running total. It has never seen one follow the other. Will it write the chain more reliably if both operations use the same field names?
+A model knows how to sort a list and how to compute a running total. It has never seen one follow the other.
+Will it write the chain more reliably if both operations use the same field names?
 
-**The pre-specified verdict was inconclusive.** A shared interface reduced the mean generalization gap by **1.5, 4.1 and 4.3 percentage points** in Qwen, Gemma and SmolLM3. All three 95% intervals included zero. The study set a ten-point threshold for a substantial effect. SmolLM3's upper limit of +10.17 also kept the result outside the pre-specified null.
+**The pre-specified verdict was inconclusive.** A shared interface reduced the mean generalization gap by
+**1.5, 4.1 and 4.3 percentage points** in Qwen, Gemma and SmolLM3. All three 95% intervals included zero. The
+study set a ten-point threshold for a substantial effect. SmolLM3's upper limit of +10.17 also kept the result
+outside the pre-specified null.
 
-A more specific failure turned up after unblinding. Qwen correctly returned `ribet` when asked to sort a list. When the next operation needed that result, Qwen changed one word.
+A more specific failure turned up after unblinding. Qwen correctly returned `ribet` when asked to sort a list.
+When the next operation needed that result, Qwen changed one word.
 
 ```text
 Expected    morab ( kusiv : @ . ribet )
 Generated   morab ( kusiv : @ . welad )
 ```
 
-The substituted field belongs to an operation that preceded `morab` **55 times** in training. [Inspect the whole program](analysis/review/example.json) or [see how often this happened](#5-a-field-in-a-new-role).
+The substituted field belongs to an operation that preceded `morab` **55 times** in training.
+[Inspect the whole program](analysis/review/example.json) or
+[see how often this happened](#5-a-field-in-a-new-role).
 
 <details>
 <summary>Contents</summary>
@@ -37,19 +44,30 @@ The substituted field belongs to an operation that preceded `morab` **55 times**
 
 ## 1. Question
 
-I wanted to test whether the design of a tool interface changes how well a model combines familiar operations. I chose an ordered English description so the task supplies the computation step by step. The model writes a program. It never sees intermediate list values.
+I wanted to test whether the design of a tool interface changes how well a model combines familiar operations.
+I chose an ordered English description so the task supplies the computation step by step. The model writes a
+program. It never sees intermediate list values.
 
-The pilot suggested a ten-point effect was unlikely. I chose to run the comparison anyway. **I wanted to measure how small the effect was.** I kept the threshold and committed to one level of training coverage. That gave up the chance to estimate how the effect varies with coverage in this study. [The pilot figures and the alternatives I considered](docs/HISTORY.md#8-december--a-likely-null-was-worth-measuring) put that decision in context.
+The pilot suggested a ten-point effect was unlikely. I chose to run the comparison anyway.
+**I wanted to measure how small the effect was.** I kept the threshold and committed to one level of training
+coverage. That gave up the chance to estimate how the effect varies with coverage in this study.
+[The pilot figures and the alternatives I considered](docs/HISTORY.md#8-december--a-likely-null-was-worth-measuring)
+put that decision in context.
 
 [SCAN](https://proceedings.mlr.press/v80/lake18a.html) and [COGS](https://aclanthology.org/2020.emnlp-main.731/) ask how models recombine familiar elements in unfamiliar structures. [Herzig and colleagues](https://arxiv.org/abs/2104.07478) show that the target representation can affect generalization in semantic parsing. Here one English prompt and one underlying program have four renderings. Three of them take the same number of tokens, which lets us compare field names and their placement at a new junction.
 
 ## 2. Design
 
-A **world** is a random assignment of names, a graph of trained operation pairs and a set of examples. Each world has 30 list-to-list operations, called primitives. The primitive names and field names are invented five-letter strings. Symbols such as `x` and the keyword `return` stay fixed. Every interface can express the same chains.
+A **world** is a random assignment of names, a graph of trained operation pairs and a set of examples. Each
+world has 30 list-to-list operations, called primitives. The primitive names and field names are invented
+five-letter strings. Symbols such as `x` and the keyword `return` stay fixed. Every interface can express the
+same chains.
 
 ### Four ways to write one program
 
-In [world 0, item `iid-0000`](analysis/review/example.json), the instruction is “flip the order of the items, then keep even numbers, then order the elements from largest to smallest.” Each training run learns just one interface, or arm.
+In [world 0, item `iid-0000`](analysis/review/example.json), the instruction is “flip the order of the items,
+then keep even numbers, then order the elements from largest to smallest.” Each training run learns just one
+interface, or arm.
 
 | Arm | Target program |
 |:---|:---|
@@ -58,13 +76,22 @@ In [world 0, item `iid-0000`](analysis/review/example.json), the instruction is 
 | **L** · Local | `pitif ( dolaj : x ) . petif ; faban ( widiz : @ ) . nazad ; sagut ( sorif : @ ) . surub ; return @` |
 | **P** · Pipe | <code>pitif &#124; faban &#124; sagut</code> |
 
-In U, every operation reads `rulef` and writes `vegik`. In X, `faban` reads `widiz` and must refer back to `petif`, the output of `pitif`. In L, `pitif` names `petif` itself, so `faban` can simply refer to the previous result, `@`. P generates only operation names and separators.
+In U, every operation reads `rulef` and writes `vegik`. In X, `faban` reads `widiz` and must refer back to
+`petif`, the output of `pitif`. In L, `pitif` names `petif` itself, so `faban` can simply refer to the previous
+result, `@`. P generates only operation names and separators.
 
-U and X use the same template. L retains the operation-specific names and moves the output field. U, X and L have equal token counts per program under the checked tokenizers. L also changes punctuation, the return expression and the prefix from which the next operation is predicted. P changes syntax and the number of generated tokens.
+U and X use the same template. L retains the operation-specific names and moves the output field. U, X and L
+have equal token counts per program under the checked tokenizers. L also changes punctuation, the return
+expression and the prefix from which the next operation is predicted. P changes syntax and the number of
+generated tokens.
 
 ### What is held out?
 
-Of 30 primitives, 27 appear in chains during training. Each has exactly two trained successors and two trained predecessors among the 27. This gives 54 directed edges. The plan calls this coverage **k2**. The remaining three primitives are **atomic-only**. Training shows each on its own and adds standalone examples to balance exposure. Standalone examples for the other 27 are sampled. In Gemma, 36 of 216 composed primitive–world combinations have no standalone example.
+Of 30 primitives, 27 appear in chains during training. Each has exactly two trained successors and two trained
+predecessors among the 27. This gives 54 directed edges. The plan calls this coverage **k2**. The remaining
+three primitives are **atomic-only**. Training shows each on its own and adds standalone examples to balance
+exposure. Standalone examples for the other 27 are sampled. In Gemma, 36 of 216 composed primitive–world
+combinations have no standalone example.
 
 | Test split | Prompts per world | Construction |
 |:---|---:|:---|
@@ -75,11 +102,13 @@ Of 30 primitives, 27 appear in chains during training. Each has exactly two trai
 | Atomic-only | 180 | Two or three calls including a primitive trained only in isolation |
 | Depth and Depth + Pair | 500 each | Four to eight calls with zero or one unseen junction, respectively |
 
-A Pair junction joins familiar operations with familiar fields in an unfamiliar order. The atomic-only split introduces an additional change of role.
+A Pair junction joins familiar operations with familiar fields in an unfamiliar order. The atomic-only split
+introduces an additional change of role.
 
 ### Measures and decision rule
 
-The primary score is exact program match after splitting on whitespace, with one greedy attempt. In each arm $a$ the gap, in percentage points, is
+The primary score is exact program match after splitting on whitespace, with one greedy attempt. In each arm
+$a$ the gap, in percentage points, is
 
 ```math
 g_a = 100\bigl(\mathrm{accuracy}_{a,\mathrm{IID}}-\mathrm{accuracy}_{a,\mathrm{Pair}}\bigr).
@@ -97,9 +126,11 @@ Each world gives one paired difference. The plan names four contrasts.
 \underbrace{g_P-g_U}_{\text{brevity}}
 ```
 
-Positive **closure** favors the uniform interface. The equation is an arithmetic identity. The names *wiring* and *vocabulary* describe the hypotheses behind L. The design leaves several features of the representation entangled.
+Positive **closure** favors the uniform interface. The equation is an arithmetic identity. The names *wiring*
+and *vocabulary* describe the hypotheses behind L. The design leaves several features of the representation
+entangled.
 
-[PLAN v5](docs/PLAN.md#L231-L267) uses mean contrasts, 95% t intervals and exact sign-flip tests over worlds. The primary gate requires at least 95% mean accuracy in every arm on both IID and the 81 Atomic prompts for the 27 composed operations. At least three pretrained families must pass. The separate atomic-only gate requires all nine remaining Atomic answers correct.
+[PLAN v5](docs/PLAN.md?plain=1#L231-L267) uses mean contrasts, 95% t intervals and exact sign-flip tests over worlds. The primary gate requires at least 95% mean accuracy in every arm on both IID and the 81 Atomic prompts for the 27 composed operations. At least three pretrained families must pass. The separate atomic-only gate requires all nine remaining Atomic answers correct.
 
 - **Substantial support** requires three qualifying pretrained families. In each, closure must reach ten points with an interval above zero, Pair error must fall by at least 25% from X to U, the wiring interval must exclude zero and the wiring estimate must be at least two-thirds of closure.
 - **Null** requires every gated pretrained family to have an absolute closure estimate below five points and its entire interval strictly inside ±10.
@@ -107,7 +138,8 @@ Positive **closure** favors the uniform interface. The equation is an arithmetic
 
 ## 3. Models and training
 
-The completed batch contains **176 runs**. Each world uses the same names, graph and test items across arms and models. The eight pretrained worlds are also the first eight scratch worlds.
+The completed batch contains **176 runs**. Each world uses the same names, graph and test items across arms and
+models. The eight pretrained worlds are also the first eight scratch worlds.
 
 | Model | Training | Base rows | With top-up | Worlds × arms |
 |:---|:---|---:|---:|---:|
@@ -116,9 +148,14 @@ The completed batch contains **176 runs**. Each world uses the same names, graph
 | [SmolLM3-3B-Base][smol] | LoRA · Runpod RTX 4090 | 1,000 | 1,279 | 8 × 4 |
 | [Scratch](src/algenv/scratch.py) · 7.5M | Word-level · Runpod RTX 4090 | 1,000 | 1,279 | 20 × 4 |
 
-Pilot calibration selected the smallest passing training size for each model. The [calibration rule](docs/PLAN.md#L422-L432) required at least 97.5% mean Atomic and IID accuracy in each arm, a 96% floor for each pilot run and the atomic-only gate.
+Pilot calibration selected the smallest passing training size for each model. The
+[calibration rule](docs/PLAN.md?plain=1#L422-L432) required at least 97.5% mean Atomic and IID accuracy in each
+arm, a 96% floor for each pilot run and the atomic-only gate.
 
-The three pretrained models used rank-16 LoRA with α = 32, learning rate 0.0002 and ten epochs. [The local trainer](src/algenv/train_local.py) used AdamW, a batch of 32, 5% warmup, linear decay and gradient clipping at 1. The scratch control has six transformer blocks plus the input representation. It trained for 60 epochs at 0.0003. [Inkling](#8-the-looped-model) uses a different trainer and is reported separately.
+The three pretrained models used rank-16 LoRA with α = 32, learning rate 0.0002 and ten epochs.
+[The local trainer](src/algenv/train_local.py) used AdamW, a batch of 32, 5% warmup, linear decay and gradient
+clipping at 1. The scratch control has six transformer blocks plus the input representation. It trained for 60
+epochs at 0.0003. [Inkling](#8-the-looped-model) uses a different trainer and is reported separately.
 
 ## 4. Primary result
 
@@ -129,45 +166,68 @@ The three pretrained models used rank-16 LoRA with α = 32, learning rate 0.0002
 | SmolLM3 | +4.292 [−1.589, +10.172] | .0938 | 141 → 39 (−72.3%) |
 | Scratch control | +0.250 [−0.625, +1.125] | .5919 | 116 → 90 (−22.4%) |
 
-The estimates are small on the absolute scale. They coexist with large relative reductions because X already made few Pair errors. Each pretrained arm had 2,400 Pair prompts, and each scratch arm had 6,000. Intervals use worlds as replicates.
+The estimates are small on the absolute scale. They coexist with large relative reductions because X already
+made few Pair errors. Each pretrained arm had 2,400 Pair prompts, and each scratch arm had 6,000. Intervals use
+worlds as replicates.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/fig1-contrasts-dark.png">
   <img src="docs/figures/fig1-contrasts-light.png" alt="All four closure intervals cross zero. Wiring is negative on average in every family. The pipe contrast is largest in SmolLM3 and scratch.">
 </picture>
 
-**Figure 1.** Paired differences and 95% t intervals. The closure panel uses a finer horizontal scale. Shading marks the ±10 interval criterion for the null. The estimate must also fall strictly between −5 and +5. The dashed line marks the +10 support threshold. The hollow triangle denotes the control.
+**Figure 1.** Paired differences and 95% t intervals. The closure panel uses a finer horizontal scale. Shading
+marks the ±10 interval criterion for the null. The estimate must also fall strictly between −5 and +5. The
+dashed line marks the +10 support threshold. The hollow triangle denotes the control.
 
-U had the smallest mean gap in every family. L had a larger mean gap than X in all four. The X − L interval lay below zero in Qwen and scratch and included zero in Gemma and SmolLM3. This ordering runs against the prediction that cross-step wiring drives the Pair gap. No family reached the threshold for attributing the gap to vocabulary under the plan.
+U had the smallest mean gap in every family. L had a larger mean gap than X in all four. The X − L interval lay
+below zero in Qwen and scratch and included zero in Gemma and SmolLM3. This ordering runs against the
+prediction that cross-step wiring drives the Pair gap. No family reached the threshold for attributing the gap
+to vocabulary under the plan.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/fig2-gaps-dark.png">
   <img src="docs/figures/fig2-gaps-light.png" alt="World gaps share one scale from slightly below zero to 50 points. Qwen L and scratch P show particularly wide variation.">
 </picture>
 
-**Figure 2.** Each small dot is a world. The larger symbol and line show the mean and 95% t interval for an arm. Figure 1 takes the paired differences within worlds before averaging. [All gaps, intervals and sign counts](RESULTS.md#primary-estimates).
+**Figure 2.** Each small dot is a world. The larger symbol and line show the mean and 95% t interval for an
+arm. Figure 1 takes the paired differences within worlds before averaging.
+[All gaps, intervals and sign counts](RESULTS.md#primary-estimates).
 
-**Post hoc average.** Averaging the three pretrained effects within each shared world gives **+3.32 [+0.80, +5.84]** points, positive in seven of eight worlds. This answers a different question from requiring a substantial effect in three families.
+**Post hoc average.** Averaging the three pretrained effects within each shared world gives
+**+3.32 [+0.80, +5.84]** points, positive in seven of eight worlds. This answers a different question from
+requiring a substantial effect in three families.
 
 ### Why does the pipe arm lose ground?
 
-P had a larger mean gap than U in all four families. Gemma's estimate was only +0.71 points with a wide interval. To locate the penalty, supply the correct program prefix and ask whether the greedy prediction is right at every subtoken of the next operation's name. Compare the error rate at the held-out Pair junction with the rate at both IID junctions, then subtract U's gap from P's.
+P had a larger mean gap than U in all four families. Gemma's estimate was only +0.71 points with a wide
+interval. To locate the penalty, supply the correct program prefix and ask whether the greedy prediction is
+right at every subtoken of the next operation's name. Compare the error rate at the held-out Pair junction with
+the rate at both IID junctions, then subtract U's gap from P's.
 
-This gives **+5.83, +0.52 and +13.96** points in the three pretrained families, close to the corresponding whole-program effects. Much of the penalty is already visible at a name boundary. Greedy generation follows the correct prefix until its first error, so these measurements overlap by construction. This decomposition leaves open whether extra output tokens help or whether the model responds to some other feature of the format.
+This gives **+5.83, +0.52 and +13.96** points in the three pretrained families, close to the corresponding
+whole-program effects. Much of the penalty is already visible at a name boundary. Greedy generation follows the
+correct prefix until its first error, so these measurements overlap by construction. This decomposition leaves
+open whether extra output tokens help or whether the model responds to some other feature of the format.
 
 ## 5. A field in a new role
 
-*Exploratory analysis after unblinding. The atomic-only split was planned. The first-position comparison and the word-level checks came later.*
+*Exploratory analysis after unblinding. The atomic-only split was planned. The first-position comparison and
+the word-level checks came later.*
 
-In [world 0](analysis/review/example.json), the first instruction in both tasks was “arrange the items in increasing order.” Qwen X answered the standalone task correctly.
+In [world 0](analysis/review/example.json), the first instruction in both tasks was “arrange the items in
+increasing order.” Qwen X answered the standalone task correctly.
 
 ```text
 movet ( firez : x ) ; return @ . ribet
 ```
 
-The longer program asked for the running total next. Every word of that program was correct except the reference to the output of `movet`. The model supplied `welad`, the output of `munep`, a familiar predecessor of the running-total operation.
+The longer program asked for the running total next. Every word of that program was correct except the
+reference to the output of `movet`. The model supplied `welad`, the output of `munep`, a familiar predecessor
+of the running-total operation.
 
-How often was **just this one word** wrong? Hold the program at three calls and the unfamiliar junction at the first position. Count a substitution in the previous-output slot only if all other words and the output length match.
+How often was **just this one word** wrong? Hold the program at three calls and the unfamiliar junction at the
+first position. Count a substitution in the previous-output slot only if all other words and the output length
+match.
 
 | X answers | First primitive trained alone | First primitive trained in chains |
 |:---|---:|---:|
@@ -176,16 +236,23 @@ How often was **just this one word** wrong? Hold the program at three calls and 
 | SmolLM3 | 26 / 288 | 0 / 1,200 |
 | **Total** | **160 / 864** | **1 / 3,600** |
 
-The denominator includes every answer in each group. Gemma contributes 108 of the 160 cases. Different operations and different training histories remain in the two groups. [Inspect the selection and counting rule](analysis/review/README.md#counting-a-substitution).
+The denominator includes every answer in each group. Gemma contributes 108 of the 160 cases. Different
+operations and different training histories remain in the two groups.
+[Inspect the selection and counting rule](analysis/review/README.md#counting-a-substitution).
 
-Including two-call programs gives 72 first-position prompts per world. Exact match over the three pretrained families was **72.5% in X, 94.2% in U and 92.3% in L**. Given a correct first name in X, the next name was right in 543/546 Qwen cases, 508/537 Gemma cases and 531/541 SmolLM3 cases.
+Including two-call programs gives 72 first-position prompts per world. Exact match over the three pretrained
+families was **72.5% in X, 94.2% in U and 92.3% in L**. Given a correct first name in X, the next name was
+right in 543/546 Qwen cases, 508/537 Gemma cases and 531/541 SmolLM3 cases.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/fig3-atomic-only-dark.png">
   <img src="docs/figures/fig3-atomic-only-light.png" alt="Atomic-only-first exact match varies across worlds. For X, the matched output word has much higher loss in the next call than in a standalone return. The shaded Pair reference uses different primitives.">
 </picture>
 
-**Figure 3.** Small dots are worlds and larger symbols are means. A shows whole-program accuracy. B shows negative log probability in nats, summed over the output word's subtokens under a correct prefix. The first two groups match the same primitive and instruction wording. The shaded Pair reference uses the other 27 primitives. The loss scale is logarithmic.
+**Figure 3.** Small dots are worlds and larger symbols are means. A shows whole-program accuracy. B shows
+negative log probability in nats, summed over the output word's subtokens under a correct prefix. The first two
+groups match the same primitive and instruction wording. The shaded Pair reference uses the other 27
+primitives. The loss scale is logarithmic.
 
 | Family | X standalone loss | X as predecessor | Adjusted X − L [95% CI], nats |
 |:---|---:|---:|---:|
@@ -194,37 +261,63 @@ Including two-call programs gives 72 first-position prompts per world. Exact mat
 | SmolLM3 | 0.00003715 | 0.330 | +0.329 [+0.030, +0.627] |
 | Scratch | 0.00046312 | 0.00214 | +0.00133 [+0.00050, +0.00216] |
 
-For each arm, subtract the matched standalone loss from the loss on the first output in a chain. Subtract the same change on ordinary Pair items with an unseen first junction. The final column compares that adjusted cost in X with L, where the producer names its own field. [All 19,536 matched observations](analysis/review/README.md#matching-a-field) are available.
+For each arm, subtract the matched standalone loss from the loss on the first output in a chain. Subtract the
+same change on ordinary Pair items with an unseen first junction. The final column compares that adjusted cost
+in X with L, where the producer names its own field.
+[All 19,536 matched observations](analysis/review/README.md#matching-a-field) are available.
 
-The adjusted difference was positive in all eight worlds of each pretrained family. Scratch also had a small positive difference in all 20 worlds, though none of its 319 failures began with a classified field error. A change in probability need not change the greedy answer. [First-error counts and denominators](RESULTS.md#field-errors).
+The adjusted difference was positive in all eight worlds of each pretrained family. Scratch also had a small
+positive difference in all 20 worlds, though none of its 319 failures began with a classified field error. A
+change in probability need not change the greedy answer.
+[First-error counts and denominators](RESULTS.md#field-errors).
 
 ## 6. What a probe can recover
 
 *Exploratory. Hidden states were saved for IID and Pair. They cannot directly explain the atomic-only errors in §5.*
 
-At a held-out junction, a common wrong answer was an operation that had followed the previous one in training. For instance, Qwen X produced a trained successor on **40 of 53 wrong names** at that junction. It failed on 63 whole programs. The graph's two trained successors out of 26 possible operations describe training coverage. They supply no empirical chance rate for the model's errors.
+At a held-out junction, a common wrong answer was an operation that had followed the previous one in training.
+For instance, Qwen X produced a trained successor on **40 of 53 wrong names** at that junction. It failed on 63
+whole programs. The graph's two trained successors out of 26 possible operations describe training coverage.
+They supply no empirical chance rate for the model's errors.
 
-Could a simple readout recover the requested operation when the model missed it? For each model, arm, world and sampled layer, a [separate classifier](analysis/explore_probes.py) learned from the hidden state just before a name under the correct prefix. Each fit standardized the inputs, used 64 principal components and fit logistic regression on 200 junctions in 100 IID programs. Evaluation used the held-out junctions of 100 Pair programs per world.
+Could a simple readout recover the requested operation when the model missed it? For each model, arm, world and
+sampled layer, a [separate classifier](analysis/explore_probes.py) learned from the hidden state just before a
+name under the correct prefix. Each fit standardized the inputs, used 64 principal components and fit logistic
+regression on 200 junctions in 100 IID programs. Evaluation used the held-out junctions of 100 Pair programs
+per world.
 
-In Qwen L the model missed 163 of 800 names. On those positions, the layer-18 readout recovered **140/163** requested names. The final readout recovered **91/163**. Matching the two readouts on the same items shows where they disagreed.
+In Qwen L the model missed 163 of 800 names. On those positions, the layer-18 readout recovered **140/163**
+requested names. The final readout recovered **91/163**. Matching the two readouts on the same items shows
+where they disagreed.
 
 | Qwen L | Both right | Only layer 18 right | Only layer 24 right | Both wrong |
 |:---|---:|---:|---:|---:|
 | Model missed the name (163) | 90 | 50 | 1 | 22 |
 | Model got it right (637) | 537 | 25 | 5 | 70 |
 
-In **48 of the 50** earlier-only cases the final readout chose a trained successor. It matched the generated name in **42**. Yet both probes recovered the requested name on 90 model errors. Another 12 misses involved requested classes absent from the probe training labels. [Recount these cases](analysis/review/README.md).
+In **48 of the 50** earlier-only cases the final readout chose a trained successor. It matched the generated
+name in **42**. Yet both probes recovered the requested name on 90 model errors. Another 12 misses involved
+requested classes absent from the probe training labels. [Recount these cases](analysis/review/README.md).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/fig4-probes-dark.png">
   <img src="docs/figures/fig4-probes-light.png" alt="Layer-by-layer readout accuracy conditional on model errors. Qwen L drops from 86 percent to 56 percent. SmolLM3 L and P peak before the marked evaluation layer.">
 </picture>
 
-**Figure 4.** Each panel pools missed positions across worlds, with the count shown as *n*. Rings mark the fixed P6 layer for eligible arms. Dashed lines mark 60%. No U arm reached the 50-miss requirement. Scratch was outside P6. Visible peaks elsewhere are descriptive.
+**Figure 4.** Each panel pools missed positions across worlds, with the count shown as *n*. Rings mark the
+fixed P6 layer for eligible arms. Dashed lines mark 60%. No U arm reached the 50-miss requirement. Scratch was
+outside P6. Visible peaks elsewhere are descriptive.
 
-Later computation might favor a familiar successor. Another possibility is that an IID-trained linear readout transfers less well to the changing representation. The two fits alone cannot show that the model used or erased the information. [Belinkov reviews these limits of probing](https://aclanthology.org/2022.cl-1.7/).
+Later computation might favor a familiar successor. Another possibility is that an IID-trained linear readout
+transfers less well to the changing representation. The two fits alone cannot show that the model used or
+erased the information. [Belinkov reviews these limits of probing](https://aclanthology.org/2022.cl-1.7/).
 
-**A test that could distinguish these accounts.** On fresh worlds, pair a correct and an incorrect response matched on requested operation, position and predecessor where possible. Select a late component on separate discovery worlds. Patch its activation at the prediction position in both directions. Measure the log probability of the complete requested name relative to the competing trained successor and score exact name recovery. Include same-example and unrelated-donor controls and measure collateral changes on IID. A selective rescue and reverse impairment would implicate that component. This intervention has not been run.
+**A test that could distinguish these accounts.** On fresh worlds, pair a correct and an incorrect response
+matched on requested operation, position and predecessor where possible. Select a late component on separate
+discovery worlds. Patch its activation at the prediction position in both directions. Measure the log
+probability of the complete requested name relative to the competing trained successor and score exact name
+recovery. Include same-example and unrelated-donor controls and measure collateral changes on IID. A selective
+rescue and reverse impairment would implicate that component. This intervention has not been run.
 
 ## 7. Predictions from Qwen
 
@@ -243,11 +336,17 @@ Later computation might favor a familiar successor. Another possibility is that 
 | P9 · Later fitting predicts more failures | Miss | Miss | — |
 | **Met / scored** | **2 / 9** | **4 / 9** | **2 / 5** |
 
-P2 and P4 transferred to both other pretrained families. P1 missed in Gemma's pipe arm despite a positive average difference. The wording trend also appeared in scratch, where P4 was outside the five scored predictions. For P6, Gemma L reached 57/86 but X reached only 33/68. SmolLM3 would have passed one layer earlier. The [fixed-layer counts and sensitivity check](RESULTS.md#readouts-and-predictions) retain the original score.
+P2 and P4 transferred to both other pretrained families. P1 missed in Gemma's pipe arm despite a positive
+average difference. The wording trend also appeared in scratch, where P4 was outside the five scored
+predictions. For P6, Gemma L reached 57/86 but X reached only 33/68. SmolLM3 would have passed one layer
+earlier. The [fixed-layer counts and sensitivity check](RESULTS.md#readouts-and-predictions) retain the
+original score.
 
 ## 8. The looped model
 
-I chose to run **Inkling 2 Mini** for the architecture comparison even though the primary verdict was already determined. The [main batch began on 12 December 2026](docs/STAGE0.md). Its main scores are outside this report.
+I chose to run **Inkling 2 Mini** for the architecture comparison even though the primary verdict was already
+determined. The [main batch began on 12 December 2026](docs/STAGE0.md). Its main scores are outside this
+report.
 
 [Thinking Machines](https://thinkingmachines.ai/news/inkling-2-mini/) describes 24 stored layers. The middle twelve run three times per token with shared weights, giving 48 layer applications. [Goodfire](https://www.goodfire.com/research/interpreting-inkling-2-mini/) examines information flow through those passes. Here the behavioral question is whether the model responds differently when the *written* program leaves fewer tokens between operations.
 
@@ -264,7 +363,9 @@ flowchart LR
 2. Is the adjusted X − L loss for a field in a new role positive within Inkling in most worlds?
 3. How do exact match and failure classes change from four to eight calls?
 
-The [reporting note](docs/INKLING.md) separates those predictions from differences in means. A confidence interval containing zero leaves the size of the difference unresolved. Even a clear difference would describe this family under this training setup. Isolating looping would require varying pass count at fixed weights.
+The [reporting note](docs/INKLING.md) separates those predictions from differences in means. A confidence
+interval containing zero leaves the size of the difference unresolved. Even a clear difference would describe
+this family under this training setup. Isolating looping would require varying pass count at fixed weights.
 
 ## 9. Limitations
 
@@ -275,13 +376,24 @@ The [reporting note](docs/INKLING.md) separates those predictions from differenc
 
 ## 10. How the study was run
 
-I asked for the raw Qwen data to be examined after its primary analysis. That led to the predictions tested on the other families. The [notebook](docs/STAGE0.md#L568-L594) records the scripts and the 95% arm-mean interpretation **after Qwen and before the other three main blocks were opened**. Gemma X world 5 had IID accuracy of 92.3%. Applying the gate to every individual run also gives an inconclusive verdict.
+I asked for the raw Qwen data to be examined after its primary analysis. That led to the predictions tested on
+the other families. The [notebook](docs/STAGE0.md?plain=1#L568-L594) records the scripts and the 95% arm-mean
+interpretation **after Qwen and before the other three main blocks were opened**. Gemma X world 5 had IID
+accuracy of 92.3%. Applying the gate to every individual run also gives an inconclusive verdict.
 
-The calibration selector used Atomic and IID. The [process record](RESULTS.md#process-and-corrections) distinguishes intentional pilot inspections from two incidental console exposures logged as unused. Gemma and SmolLM3 passed their launch gates but failed the pre-stated numerical platform checks. I accepted that departure and proceeded on Runpod without completing recalibration there.
+The calibration selector used Atomic and IID. The [process record](RESULTS.md#process-and-corrections)
+distinguishes intentional pilot inspections from two incidental console exposures logged as unused. Gemma and
+SmolLM3 passed their launch gates but failed the pre-stated numerical platform checks. I accepted that
+departure and proceeded on Runpod without completing recalibration there.
 
-The planned mixed logistic fit was unusable on Qwen under both fitting methods. Several cells were perfect. A separate [log-odds check](analysis/results/decision_20261212/logit_check.txt) kept 14 of 16 signs. The exceptions were Gemma's pipe contrast and scratch closure. Ceiling sensitivity remains a limitation.
+The planned mixed logistic fit was unusable on Qwen under both fitting methods. Several cells were perfect. A
+separate [log-odds check](analysis/results/decision_20261212/logit_check.txt) kept 14 of 16 signs. The
+exceptions were Gemma's pipe contrast and scratch closure. Ceiling sensitivity remains a limitation.
 
-A second implementation checked **355,520 final generations** against the raw archive. It reproduced the recorded normalized program scores. Across 16,831 comparisons, six sign-count discrepancies traced to a single exact tie in Gemma. [The audit and corrections](RESULTS.md#process-and-corrections) describe that tie and a separate tokenization discrepancy.
+A second implementation checked **355,520 final generations** against the raw archive. It reproduced the
+recorded normalized program scores. Across 16,831 comparisons, six sign-count discrepancies traced to a single
+exact tie in Gemma. [The audit and corrections](RESULTS.md#process-and-corrections) describe that tie and a
+separate tokenization discrepancy.
 
 ## 11. Reproducing
 
@@ -291,20 +403,26 @@ From the repository root, with Python 3.11 or later and no additional packages, 
 python -B analysis/verify.py
 ```
 
-The final line should read `Batch A verified. PLAN verdict: inconclusive.` This recalculates the primary estimates from 176 per-run rows, checks the published examples and losses and verifies historical file identities. It reads no model weights and writes no results.
+The final line should read `Batch A verified. PLAN verdict: inconclusive.` This recalculates the primary
+estimates from 176 per-run rows, checks the published examples and losses and verifies historical file
+identities. It reads no model weights and writes no results.
 
 [Reproduction guide](docs/REPRODUCING.md) · [Case tables and definitions](analysis/review/README.md) · [Archive hashes and portable JSON](docs/provenance/README.md) · [Original report at unblinding](analysis/results/decision_20261212/REPORT.md)
 
-The public extracts let a reader recount the examples. Re-scoring all generations, rebuilding the extracts or refitting the probes requires additional retained data.
+The public extracts let a reader recount the examples. Re-scoring all generations, rebuilding the extracts or
+refitting the probes requires additional retained data.
 
 ## 12. Use of AI
 
-I brought the question, chose the comparison and set the scope. I decided to measure the likely small effect at k2, specified how far to take the scratch calibration, asked for the raw-data investigation and chose to keep the looped model in the study. [How the results were reached](docs/HISTORY.md) records those decisions and the alternatives.
+I brought the question, chose the comparison and set the scope. I decided to measure the likely small effect at
+k2, specified how far to take the scratch calibration, asked for the raw-data investigation and chose to keep
+the looped model in the study. [How the results were reached](docs/HISTORY.md) records those decisions and the
+alternatives.
 
 Large language models were used throughout.
 
-- **Claude Code** drafted the plan, implemented the experiment, ran training and evaluation, wrote the original analysis and figures, and drafted the notebook and reports.
-- **ChatGPT Deep Research and Claude Fable 5.2 Research** produced the two background literature reviews. **Gemini** reviewed the plan in two rounds. The [change history](docs/PLAN.md#L500-L534) identifies the adopted suggestions.
+- **Claude Code** ran the training and evaluation and maintained the notebook. Claude Fable 5.2 drafted the plan, wrote the main analysis and predictions, and produced the report at unblinding. Claude Opus 5.5 implemented the generator and trainers, drafted the original research note and figures, and wrote the Inkling comparison.
+- **ChatGPT Deep Research and Claude Fable 5.2 Research** produced the two background literature reviews. **Gemini** reviewed the plan in two rounds. The [change history](docs/PLAN.md?plain=1#L500-L534) identifies the adopted suggestions.
 - **OpenAI Codex** independently checked the retained outputs, proposed the correct-prefix name and field-loss measures, and matched individual generations and probe predictions. At my request it also drafted this revision, rebuilt the figures and wrote the offline verification tools and tests.
 
 Responsibility for the content, and for any error that remains, is mine.

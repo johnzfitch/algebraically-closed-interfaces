@@ -1,6 +1,7 @@
 # Reproducing the research note
 
-Start at the repository root. Use an unused output directory for each attempt. The first two commands need only Python 3.11 or later. They work offline on a plain checkout.
+Start at the repository root. Use an unused output directory for each attempt. The first two commands need only
+Python 3.11 or later. They work offline on a plain checkout.
 
 ## 1. Check the published result
 
@@ -9,25 +10,37 @@ python -B analysis/verify.py
 python -B analysis/batch_a.py --out scratch/decision-01
 ```
 
-The first command reads the [four named releases](../analysis/batch_a.py) and the [case extracts](../analysis/review/README.md). It reconstructs integer success counts from per-run rates, pairs the arms by world, recomputes 16 estimates, intervals and exact sign-flip tests, and checks the gates. It also checks the word substitutions, correct-prefix measures, paired Qwen readouts and archive hashes. It writes no files.
+The first command reads the [four named releases](../analysis/batch_a.py) and the
+[case extracts](../analysis/review/README.md). It reconstructs integer success counts from per-run rates, pairs
+the arms by world, recomputes 16 estimates, intervals and exact sign-flip tests, and checks the gates. It also
+checks the word substitutions, correct-prefix measures, paired Qwen readouts and archive hashes. It writes no
+files.
 
-Look for the closure estimates **+1.542, +4.125, +4.292 and +0.250**. One [documented Gemma sign-count difference](../RESULTS.md#process-and-corrections) is expected. Other numerical discrepancies should stop the check. The last line is
+Look for the closure estimates **+1.542, +4.125, +4.292 and +0.250**. One
+[documented Gemma sign-count difference](../RESULTS.md#process-and-corrections) is expected. Other numerical
+discrepancies should stop the check. The last line is
 
 ```text
 Batch A verified. PLAN verdict: inconclusive.
 ```
 
-The second command invokes the original [decision script](../analysis/decision_rule.py) with one summary per family. It writes `scratch/decision-01/decision.json`. That replay retains the historical sign counts. Path strings identify the selected summaries and can differ between machines. The [archive guide](provenance/README.md) covers hash reconciliation and a strict JSON export for software that rejects `NaN`.
+The second command invokes the original [decision script](../analysis/decision_rule.py) with one summary per
+family. It writes `scratch/decision-01/decision.json`. That replay retains the historical sign counts. Path
+strings identify the selected summaries and can differ between machines. The
+[archive guide](provenance/README.md) covers hash reconciliation and a strict JSON export for software that
+rejects `NaN`.
 
 ## 2. Run the CPU tests and draw the figures
 
-Use a separate environment. On Windows, use the Python launcher or the full interpreter path if the `python` command is unavailable.
+Use a separate environment. On Windows, use the Python launcher or the full interpreter path if the `python`
+command is unavailable.
 
 ```sh
 python -m venv .venv
 ```
 
-Activate the environment with `. .venv/bin/activate` in a POSIX shell or `.\.venv\Scripts\Activate.ps1` in PowerShell. Then run
+Activate the environment with `. .venv/bin/activate` in a POSIX shell or `.\.venv\Scripts\Activate.ps1` in
+PowerShell. Then run
 
 ```sh
 python -m pip install -e ".[test,figures,analysis]"
@@ -35,7 +48,11 @@ python -m pytest -q
 python analysis/make_figures.py --out scratch/figures-01
 ```
 
-The package itself depends on NumPy. The optional groups add pytest, Matplotlib, SciPy, pandas and scikit-learn. The synthetic Inkling tests use SciPy and skip if it is unavailable. No weight download, API key, CUDA runtime or paid service is needed for these checks. The figure command writes eight PNGs in light and dark pairs. It leaves the [published figures](figures/) intact. Byte-level rendering can depend on the library, font and platform versions.
+The package itself depends on NumPy. The optional groups add pytest, Matplotlib, SciPy, pandas and
+scikit-learn. The synthetic Inkling tests use SciPy and skip if it is unavailable. No weight download, API key,
+CUDA runtime or paid service is needed for these checks. The figure command writes eight PNGs in light and dark
+pairs. It leaves the [published figures](figures/) intact. Byte-level rendering can depend on the library, font
+and platform versions.
 
 ## 3. Recreate the tasks from seeds
 
@@ -46,13 +63,24 @@ python scripts/make_data.py --seeds 0 1 2 3 4 5 6 7 --n-composed 500 1000 2000 -
 python scripts/make_data.py --seeds 8 9 10 11 12 13 14 15 16 17 18 19 --n-composed 1000 --coverages k2
 ```
 
-This gives 20 worlds, 140 test files and 36 training files, plus manifests under `data/exp1/`. The first eight worlds support the three pretrained families as well as scratch. The remaining twelve belong to scratch. For a quick inspection, compare the targets in `seed0/k2/test_iid.jsonl`, `test_atomic.jsonl` and `test_atomic_only.jsonl` with [the three examples](../analysis/review/example.json). The seed regenerates targets. Model answers come from the retained runs.
+This gives 20 worlds, 140 test files and 36 training files, plus manifests under `data/exp1/`. The first eight
+worlds support the three pretrained families as well as scratch. The remaining twelve belong to scratch. For a
+quick inspection, compare the targets in `seed0/k2/test_iid.jsonl`, `test_atomic.jsonl` and
+`test_atomic_only.jsonl` with [the three examples](../analysis/review/example.json). The seed regenerates
+targets. Model answers come from the retained runs.
 
 ## 4. Reanalyze retained generations
 
-This stage requires additional files. The repository contains the [per-run tables, reports and predictions](../RESULTS.md#evidence-index), plus a [small item-level release](../analysis/review/README.md). The full run directories, original activations, adapters, optimizer states and independently fitted classifiers are outside this repository.
+This stage requires additional files. The repository contains the
+[per-run tables, reports and predictions](../RESULTS.md#evidence-index), plus a
+[small item-level release](../analysis/review/README.md). The full run directories, original activations,
+adapters, optimizer states and independently fitted classifiers are outside this repository.
 
-Use the generated tasks and a copy of the original run layout under `runs/exp1/main/`. Supply one completed attempt per job. [analyze_main.py](../analysis/analyze_main.py) needs the completion marker, config, provenance, data manifest, training steps, evaluation summaries and final JSONL generations for all seven splits. It validates the test files against the run manifest. It does not use the token arrays or model weights.
+Use the generated tasks and a copy of the original run layout under `runs/exp1/main/`. Supply one completed
+attempt per job. [analyze_main.py](../analysis/analyze_main.py) needs the completion marker, config,
+provenance, data manifest, training steps, evaluation summaries and final JSONL generations for all seven
+splits. It validates the test files against the run manifest. It does not use the token arrays or model
+weights.
 
 For example, reanalyze Qwen in an isolated checkout with those inputs.
 
@@ -60,14 +88,19 @@ For example, reanalyze Qwen in an isolated checkout with those inputs.
 python analysis/analyze_main.py configs/jobs/main_qwen_gc.json
 ```
 
-The last printed line names the new timestamped directory. Use its `summary.json` and the sibling `per_run.jsonl` together. In the commands below, replace `QWEN_DIR` with that directory. Supplying one replacement intentionally retains the other three published families.
+The last printed line names the new timestamped directory. Use its `summary.json` and the sibling
+`per_run.jsonl` together. In the commands below, replace `QWEN_DIR` with that directory. Supplying one
+replacement intentionally retains the other three published families.
 
 ```sh
 python analysis/batch_a.py --summary "QWEN_DIR/summary.json" --out scratch/decision-02
 python analysis/make_figures.py --summary "QWEN_DIR/summary.json" --primary-only --out scratch/figures-02
 ```
 
-For a full replay run the analyzer separately with the following lists, then repeat `--summary` for each of the four explicit paths. The wrapper refuses a repeated model, another coverage level, an incomplete world grid or mismatched per-run gaps. It never expands a wildcard or chooses a folder by recency. With replacements the plotter draws only Figures 1 and 2 because the secondary tables belong to the published runs.
+For a full replay run the analyzer separately with the following lists, then repeat `--summary` for each of the
+four explicit paths. The wrapper refuses a repeated model, another coverage level, an incomplete world grid or
+mismatched per-run gaps. It never expands a wildcard or chooses a folder by recency. With replacements the
+plotter draws only Figures 1 and 2 because the secondary tables belong to the published runs.
 
 | Family | Completed job list | Expected worlds |
 |:---|:---|:---|
@@ -76,19 +109,31 @@ For a full replay run the analyzer separately with the following lists, then rep
 | SmolLM3 | [main_rp_smollm3.json](../configs/jobs/main_rp_smollm3.json) | 0–7 |
 | Scratch | [main_rp_scratch.json](../configs/jobs/main_rp_scratch.json) | 0–19 |
 
-The [case extractor](../analysis/extract_review.py) also needs final per-token NPZ arrays and the separate audit's Qwen L fits. Given a study root containing `data/` and `runs/`, and a fit root containing `Qwen/L0/` through `Qwen/L7/` with `positions.json`, `18.npz` and `24.npz`, the command is
+The [case extractor](../analysis/extract_review.py) also needs final per-token NPZ arrays and the separate
+audit's Qwen L fits. Given a study root containing `data/` and `runs/`, and a fit root containing `Qwen/L0/`
+through `Qwen/L7/` with `positions.json`, `18.npz` and `24.npz`, the command is
 
 ```sh
 python analysis/extract_review.py --study STUDY_ROOT --fits FIT_ROOT --out scratch/cases-01
 ```
 
-The released [probe script](../analysis/explore_probes.py) describes the original classifier method. The independent fit archive and the full audit program mentioned in the original Inkling questions are separate artifacts. The public extracts let readers check the reported contrasts and individual coincidences without either archive.
+The released [probe script](../analysis/explore_probes.py) describes the original classifier method. The
+independent fit archive and the full audit program mentioned in the original Inkling questions are separate
+artifacts. The public extracts let readers check the reported contrasts and individual coincidences without
+either archive.
 
 ## 5. Training is a separate, resource-intensive procedure
 
-Only use this section for a new experiment. The historical [working rules](AGENTS.md), [pinned model revisions](../src/algenv/backends.py#L16-L34), [model file hashes](../configs/env/model_files_sha256.json) and [environment records](../configs/env/) describe the original setup. A package inventory from one platform is not a portable environment lock.
+Only use this section for a new experiment. The historical [working rules](AGENTS.md),
+[pinned model revisions](../src/algenv/backends.py#L16-L34),
+[model file hashes](../configs/env/model_files_sha256.json) and [environment records](../configs/env/) describe
+the original setup. A package inventory from one platform is not a portable environment lock.
 
-The local Qwen procedure used Windows, Python 3.14, a CUDA-enabled PyTorch build, Transformers, PEFT and an RTX 4090. It requires access to the pinned model files, enough disk space to retain all attempts and a local `.venv\Scripts\python.exe` with the package installed. The CPU extras above do not install that stack. Generate the k2 data first. In a **fresh training checkout** with that environment prepared, the actual launch sequence in PowerShell is
+The local Qwen procedure used Windows, Python 3.14, a CUDA-enabled PyTorch build, Transformers, PEFT and an RTX
+4090. It requires access to the pinned model files, enough disk space to retain all attempts and a local
+`.venv\Scripts\python.exe` with the package installed. The CPU extras above do not install that stack. Generate
+the k2 data first. In a **fresh training checkout** with that environment prepared, use the following
+PowerShell sequence.
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/launch_gate.py configs/jobs/main_qwen_gc.json
@@ -96,8 +141,16 @@ if ($LASTEXITCODE -ne 0) { throw "Qwen gate failed" }
 .\.venv\Scripts\python.exe scripts/run_queue.py configs/jobs/main_qwen_gc.json
 ```
 
-The gate trains three steps per distinct signature. The queue requires a passing record for the exact job list and current hashes and checks again before each launch. Use a new gate after any trainer change. Keep old attempts and logs. Local evaluation checkpoints retain outputs and weights. The local optimizer, scheduler, RNG state and data order are saved at the end. [Training implementation](../src/algenv/train_local.py#L300-L318).
+The gate trains three steps per distinct signature. The queue requires a passing record for the exact job list
+and current hashes and checks again before each launch. Use a new gate after any trainer change. Keep old
+attempts and logs. Local evaluation checkpoints retain outputs and weights. The local optimizer, scheduler, RNG
+state and data order are saved at the end. [Training implementation](../src/algenv/train_local.py#L300-L318).
 
-Gemma, SmolLM3 and scratch ran on Linux GPU pods with their own environments and gates. The published launcher has Windows and WSL paths specific to the original installation. Recreate the equivalent environment and rerun the gate before using a different host. The [platform deviation](../RESULTS.md#process-and-corrections) limits any expectation of bitwise training identity.
+Gemma, SmolLM3 and scratch ran on Linux GPU pods with their own environments and gates. The published launcher
+has Windows and WSL paths specific to the original installation. Recreate the equivalent environment and rerun
+the gate before using a different host. The [platform deviation](../RESULTS.md#process-and-corrections) limits
+any expectation of bitwise training identity.
 
-Inkling uses Tinker, a separate WSL environment, service-side training state and credentials supplied outside the repository. Its trainer and comparison have different inputs and retention limits. [The reporting note](INKLING.md) describes remaining checks. None of these commands launches Inkling.
+Inkling uses Tinker, a separate WSL environment, service-side training state and credentials supplied outside
+the repository. Its trainer and comparison have different inputs and retention limits.
+[The reporting note](INKLING.md) describes remaining checks. None of these commands launches Inkling.

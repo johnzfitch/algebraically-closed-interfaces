@@ -2,7 +2,9 @@
 
 [Read the complete Qwen example](example.json) · [Run the offline checks](../../docs/REPRODUCING.md) · [Back to the note](../../README.md)
 
-These are post hoc extracts from the completed Batch A runs. All tasks are synthetic. The files include successes as well as failures within each stated selection. World numbers are shared across families. Repeated rows, fields, prompts and model families within a world are dependent.
+These are post hoc extracts from the completed Batch A runs. All tasks are synthetic. The files include
+successes as well as failures within each stated selection. World numbers are shared across families. Repeated
+rows, fields, prompts and model families within a world are dependent.
 
 | File | Rows | Unit and selection |
 |---|---:|---|
@@ -17,11 +19,18 @@ These are post hoc extracts from the completed Batch A runs. All tasks are synth
 
 [check_cases.py](check_cases.py) splits both programs on whitespace. In a three-call X target, word 14 (one-based) is the first call's output field inside the second call. A hit requires equal word counts, a different word there and equality everywhere else. Any replacement at the slot counts, even if the replacement is an invalid name. This differs from a first-error classification, which allows additional errors and requires the scorer's classification.
 
-For each retained probe case the generated words before the requested name match the target words. The comparison is paired by world and item. Probe accuracy in the paper pools positions within each specified arm and family. The script compares both predictions with the **requested** name before checking what the final classifier predicts on earlier-only successes.
+For each retained probe case the generated words before the requested name match the target words. The
+comparison is paired by world and item. Probe accuracy in the paper pools positions within each specified arm
+and family. The script compares both predictions with the **requested** name before checking what the final
+classifier predicts on earlier-only successes.
 
 ## Matching a field
 
-`loss` and `reference_loss` are sums of negative target log probabilities over all subtokens of one output word, in nats. The reference is the first operation in isolation with the same instruction wording, world and arm. The extractor checks target token identity for each match and uses the saved precision. Using a reference more than once weights it by the test prompts it matches. For L the producer writes the field locally. For X the next call names it.
+`loss` and `reference_loss` are sums of negative target log probabilities over all subtokens of one output
+word, in nats. The reference is the first operation in isolation with the same instruction wording, world and
+arm. The extractor checks target token identity for each match and uses the saved precision. Using a reference
+more than once weights it by the test prompts it matches. For L the producer writes the field locally. For X
+the next call names it.
 
 [verify.py](../verify.py) averages the differences within arm, world and split. It subtracts the ordinary Pair difference from the atomic-only difference and then subtracts L's result from X's. The two splits use **different sets of operations**. The script checks the result against the [independent per-world summaries](../results/independent_audit_20261212/architecture/).
 
@@ -33,6 +42,7 @@ The check runs with Python's standard library. From the repository root use
 python -B analysis/verify.py
 ```
 
-For the two case tables alone use `python -B analysis/review/check_cases.py`. Reading a compressed CSV requires only `gzip.open(path, "rt", encoding="utf8", newline="")` and `csv.DictReader`.
+For the two case tables alone use `python -B analysis/review/check_cases.py`. Reading a compressed CSV requires
+only `gzip.open(path, "rt", encoding="utf8", newline="")` and `csv.DictReader`.
 
 [extract_review.py](../extract_review.py) records how to rebuild the tables. It needs the original study archive, NumPy and the independent probe fits. The release does not include the full generation archive, token arrays or activations. These extracts support recounting specific observations. They cannot reproduce the training, refit a probe or establish a causal mechanism.
