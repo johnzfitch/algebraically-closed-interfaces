@@ -21,6 +21,8 @@ from batch_a import FAMILIES, HERE, RESULTS, per_run, select
 from verify import count, interval
 
 ARMS = "ULXP"
+# This width is exactly representable and gives 1,845 pixels at 180 dpi.
+WIDTH = 10.25
 LABELS = [f.label for f in FAMILIES]
 MARKERS = ["o", "s", "D", "^"]
 THEMES = {
@@ -68,7 +70,7 @@ def paired_gaps(paths):
 
 
 def contrasts(t, gaps):
-    fig, axes = plt.subplots(2, 2, figsize=(10.2, 5.8), layout="constrained")
+    fig, axes = plt.subplots(2, 2, figsize=(WIDTH, 5.8), layout="constrained")
     fig.get_layout_engine().set(w_pad=.14, h_pad=.12, wspace=.05, hspace=.09)
     for ax, (name, a, b) in zip(axes.flat, [("Closure", "X", "U"), ("Wiring", "X", "L"),
                                            ("Vocabulary", "L", "U"), ("Brevity", "P", "U")]):
@@ -116,7 +118,7 @@ def worlds(ax, t, i, x, values, width, bars=False):
 
 
 def by_world(t, gaps):
-    fig, axes = plt.subplots(1, 4, figsize=(10.2, 3.65), sharey=True, layout="constrained")
+    fig, axes = plt.subplots(1, 4, figsize=(WIDTH, 3.65), sharey=True, layout="constrained")
     fig.get_layout_engine().set(w_pad=.09, h_pad=.1)
     extent = [v for group in gaps for values in group.values() for v in (*values, *interval(values))]
     limits = min(-6, min(extent) - 2), max(54, max(extent) + 2)
@@ -143,7 +145,7 @@ def table(path):
 def atomic(t):
     first = table(HERE / "review/first_by_world.csv")
     seeds = table(RESULTS / "independent_audit_20261212/architecture/seeds.csv")
-    fig, (acc, loss) = plt.subplots(2, 1, figsize=(10.2, 6.45), layout="constrained")
+    fig, (acc, loss) = plt.subplots(2, 1, figsize=(WIDTH, 6.45), layout="constrained")
     fig.get_layout_engine().set(w_pad=.16, h_pad=.13, hspace=.13)
     acc.set_title("A    Programs starting with an atomic-only operation", loc="left")
     acc.set_ylabel("Exact match (%)")
@@ -200,7 +202,7 @@ def curve(family, arm):
 
 
 def probes(t):
-    fig, axes = plt.subplots(4, 3, figsize=(10.2, 6.95), sharex=True, sharey=True, layout="constrained")
+    fig, axes = plt.subplots(4, 3, figsize=(WIDTH, 6.95), sharex=True, sharey=True, layout="constrained")
     fig.get_layout_engine().set(w_pad=.12, h_pad=.08, wspace=.03, hspace=.035)
     for j, title in enumerate(["L   Local", "X   Crossing", "P   Pipe"]):
         axes[0, j].set_title(title, loc="left")
