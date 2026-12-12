@@ -9,7 +9,7 @@ transformer. The design and the decision rule were written before the main runs.
 
 <p>
 <sub>
-Zack Fitch &middot; <time datetime="2026-12">December 2026</time>
+Zack Fitch &middot; December 2026
 &middot; <a href="RESULTS.md">results summary</a>
 &middot; <a href="analysis/results/decision_20261212/REPORT.md">full report</a>
 &middot; <a href="docs/PLAN.md">plan</a>
@@ -53,8 +53,8 @@ Contents
 ## 1. Question
 
 Unix pipes, dataflow languages and many agent tool APIs share one property. Every operation reads and writes
-the same kind of thing, so any operation can follow any other. Call such an interface <dfn>algebraically
-closed</dfn>. The opposite is a <dfn>bespoke</dfn> interface, in which each operation has its own named inputs
+the same kind of thing, so any operation can follow any other. Call such an interface <b>algebraically
+closed</b>. The opposite is a <b>bespoke</b> interface, in which each operation has its own named inputs
 and outputs. Chaining two of them means writing the first one's output field into the second one's input.
 
 The hypothesis is that closure itself helps a model generalize compositionally. A model trained on some pairs of
@@ -118,12 +118,12 @@ before, so a junction never seen in training also needs a never-seen field to be
 
 Training contains every primitive on its own, plus chains whose junctions come from an exactly 2-regular graph.
 Each primitive has exactly two trained successors, which is 2 of 26 possible (8%). This sparse coverage is called
-<abbr title="2 trained successors per primitive">k2</abbr>. The test splits are:
+k2. The test splits are:
 
 | Split | Items per world | What it asks |
 |---|---:|---|
 | Atomic | 90 | Each primitive alone (gate) |
-| <abbr title="independent and identically distributed">IID</abbr> | 300 | Depth-3 chains whose junctions were all trained, on chains held out of training (gate and baseline) |
+| IID | 300 | Depth-3 chains whose junctions were all trained, on chains held out of training (gate and baseline) |
 | **Pair** | **300** | **Depth-3 chains with exactly one unseen junction (primary)** |
 | Pair, depth 2 | 150 | One unseen junction, two steps |
 | Atomic-only | 180 | Depth 2&ndash;3 chains containing an atomic-only primitive |
@@ -192,23 +192,23 @@ learn. The from-scratch model is reported separately as an exposure control.</dd
 
 ## 4. Primary result
 
-<figure>
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/fig1-gaps-dark.png">
   <img src="docs/figures/fig1-gaps-light.png" alt="Generalization gap per arm for each model, with seed dots and 95% intervals">
 </picture>
-<figcaption><b>Figure 1.</b> Generalization gap (IID minus Pair, exact match) per arm. Dots are seeds; markers
-are means with 95% t-intervals. U has the smallest gap in every model.</figcaption>
-</figure>
+<br><sub><b>Figure 1.</b> Generalization gap (IID minus Pair, exact match) per arm. Dots are seeds; markers
+are means with 95% t-intervals. U has the smallest gap in every model.</sub>
+</p>
 
-<figure>
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/fig2-contrasts-dark.png">
   <img src="docs/figures/fig2-contrasts-light.png" alt="Closure, wiring, vocabulary and brevity contrasts per model with 95% intervals">
 </picture>
-<figcaption><b>Figure 2.</b> The four contrasts. Closure stays inside the null band in Qwen and Gemma, and
-SmolLM3's upper limit reaches +10.17. Wiring is negative in every model.</figcaption>
-</figure>
+<br><sub><b>Figure 2.</b> The four contrasts. Closure stays inside the null band in Qwen and Gemma, and
+SmolLM3's upper limit reaches +10.17. Wiring is negative in every model.</sub>
+</p>
 
 <table>
 <thead>
@@ -255,17 +255,17 @@ The atomic-only split contains three primitives that training shows only on thei
 **first** in a chain, the next step is the first time that primitive has ever been a predecessor. In X, that step
 has to name the primitive's output field after `@ .`, in a position where training never placed it.
 
-<figure>
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/fig3-atomic-only-dark.png">
   <img src="docs/figures/fig3-atomic-only-light.png" alt="Atomic-only primitive first: exact match per arm; and X-arm output-field loss in three contexts">
 </picture>
-<figcaption><b>Figure 3.</b>
+<br><sub><b>Figure 3.</b>
 <b>A:</b> exact match with the atomic-only primitive first.
 <b>B:</b> in arm X, the loss on the same output-field token(s) in three contexts, given the correct prefix: as
 the standalone return; after a familiar predecessor at a novel junction; and after the primitive's first use as a
-predecessor.</figcaption>
-</figure>
+predecessor.</sub>
+</p>
 
 | Atomic-only primitive first, exact % | U | L | X | X failures that are field errors |
 |---|---:|---:|---:|---:|
@@ -305,14 +305,14 @@ better", and it is the main lead this experiment leaves for a follow-up.
   most of the time in the upper-middle layers. That falls off before the output, most sharply in SmolLM3, which
   peaks at layers 22&ndash;24. The scratch model's 7 layers show no such peak.
 
-<figure>
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/fig4-probes-dark.png">
   <img src="docs/figures/fig4-probes-light.png" alt="Probe accuracy for the described primitive at failed held-out junctions, by relative layer depth">
 </picture>
-<figcaption><b>Figure 4.</b> At held-out junctions the model got wrong: the share where a probe trained on IID
-junctions names the primitive the task described. Pooled over seeds, final checkpoint.</figcaption>
-</figure>
+<br><sub><b>Figure 4.</b> At held-out junctions the model got wrong: the share where a probe trained on IID
+junctions names the primitive the task described. Pooled over seeds, final checkpoint.</sub>
+</p>
 
 ## 7. Predictions that did not transfer
 
