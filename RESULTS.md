@@ -5,8 +5,8 @@
 [Research note](README.md) · [Pre-specified rule](docs/PLAN.md?plain=1#L231-L267) · [Offline check](docs/REPRODUCING.md) · [Report at unblinding](analysis/results/decision_20261212/REPORT.md) · [Inkling comparisons](#inkling-2-mini)
 
 **Inconclusive.** No pretrained family met all the support criteria. Qwen and Gemma met the null criteria.
-SmolLM3's interval extended to +10.172 points. Inkling's mean was +16.167 points, with an estimated wiring
-share of 2.1%. The decision is unchanged under either reading of the gate.
+SmolLM3's interval extended to +10.172 points. Inkling's closure was +16.167 points, but wiring accounted
+for only 2.1% of it. The decision is the same under either reading of the gate.
 
 Batch A comprised the first 176 runs, including scratch. [Inkling](#inkling-2-mini) added 32 under a
 [separate reporting plan](docs/INKLING.md). The original decision, probe write-up, comparison scripts and
@@ -57,27 +57,28 @@ The tests and intervals use the unrounded differences.
 **Interpretation.** U had the smallest mean gap in every family. In Batch A, L's gap exceeded X's on
 average. The wiring intervals lay below zero for Qwen and scratch. The
 [original decision](analysis/results/decision_20261212/decision.json) assigned no vocabulary label because
-none of those families cleared the closure threshold. Inkling did. The 0.333 / 16.167 wiring share falls
-below one-third, placing it in [PLAN's vocabulary-load category](docs/PLAN.md?plain=1#L242-L251).
-The wiring interval spans −10.97 to +11.64 points. This classification is based on the ratio of two point
-estimates. L changes the location of the field, the prefix before the next name and the return syntax.
+none of those families cleared the closure threshold. Inkling did. Its wiring share, 0.333 / 16.167, is below
+one-third, which places it in [PLAN's vocabulary-load category](docs/PLAN.md?plain=1#L242-L251). That label
+is a ratio of two point estimates, and the wiring interval runs from −10.97 to +11.64 points. L also changes
+more than the field's position: the text before the next name and the return syntax differ too.
 
 **Sensitivity.** The teacher-forced and execution-match estimates were within 0.21 points of the primary
 contrasts in all five families. In Inkling, execution match gave +15.958 for closure and +0.250 for wiring.
 The [per-world log-odds analysis](analysis/results/decision_20261212/logit_check.txt) preserves 14 of 16 Batch A signs.
-The two reversals are Gemma P − U and scratch X − U. Neither comparison rules out ceiling effects. Qwen U and P
-each achieved 2,400/2,400 on IID.
+The two reversals are Gemma P − U and scratch X − U. Neither check rules out ceiling effects: Qwen U and P
+each scored 2,400/2,400 on IID.
 
-**Post hoc pooling within Batch A.** Average the three pretrained effects in each of the eight shared worlds before computing
-uncertainty. Closure is +3.319 [+0.797, +5.842] points and P − U is +6.903 [+1.375, +12.431]. These estimates
+**Post hoc pooling within Batch A.** Here the three pretrained effects are averaged within each of the eight
+shared worlds before computing uncertainty. Closure is +3.319 [+0.797, +5.842] points and P − U is +6.903 [+1.375, +12.431]. These estimates
 describe the selected families. They do not replace the rule requiring three qualifying models.
 
 ## Name errors under a correct prefix
 
-Count a name as wrong if at least one subtoken fails the greedy target check. There are 300 held-out junctions
-on Pair and 600 trained junctions on IID per world and arm. The name error gap is 100 times the difference
-between these two error rates. The whole-program measure uses free generation. The two quantities overlap
-because the generated prefix is correct up to the first mistake.
+The model is given the correct program up to each operation name. A name counts as wrong if greedy decoding
+misses at least one of its subtokens. Each world and arm has 300 held-out junctions on Pair and 600 trained
+junctions on IID, and the name error gap is 100 times the difference between the two error rates. The
+whole-program measure uses free generation instead. The two overlap, because a generated program matches the
+correct one up to its first mistake.
 
 | Family | P − U whole-program gap | P − U name error gap |
 |:---|---:|---:|
@@ -93,9 +94,9 @@ world. [Per-world counts](analysis/review/name_counts.csv) ·
 
 ## Field errors
 
-*Exploratory.* Use all 72 two- and three-call programs per world where an atomic-only operation appears first.
-Accuracy is whole-program exact match. The last column counts failures where the scorer's first classified
-error is a field or reference error, divided by all X failures.
+*Exploratory.* This section uses all 72 two- and three-call programs per world in which an atomic-only
+operation comes first. Accuracy is whole-program exact match. The last column gives the X failures whose first
+error, as classified by the scorer, is a field or reference error, out of all X failures.
 
 | Family | U | L | X | P | X field-first / failed |
 |:---|---:|---:|---:|---:|---:|
@@ -132,8 +133,8 @@ was scored only on P1, P3, P5, P7 and P8.
 
 P3 conditions on a wrong **name** at the unseen Pair junction. The share that followed a trained edge ranged
 from 45% to 91% across eligible arms. For Qwen X the numerator was 40 and the denominator was 53. Of 63 failed
-programs, ten therefore fall outside that denominator. Two edges out of 26 is a graph density. A chance
-baseline for an error would also need a model of the error distribution.
+programs, ten therefore fall outside that denominator. Two trained successors out of 26 operations describes
+the training graph. It is not a chance rate for errors, which would need a model of how errors are distributed.
 
 For P6, a readout had to recover the requested name on at least 60% of the missed positions at the specified
 layer and score lower at the final layer in every eligible arm. The threshold for eligibility was 50 missed
@@ -437,7 +438,8 @@ as unparseable. Their error classes with a higher limit are unknown.
 
 ### Answers and headers
 
-The frozen Q1 and Q2 comparison selected answers by their first two tokens. Every answer passed. The
+The frozen Q1 and Q2 comparison kept only answers whose first two tokens were the expected header, and every
+answer qualified. The
 [reply audit](analysis/review/inkling/README.md#which-message-is-scored) separately checked the full saved
 token sequences with the native Inkling renderer. Counts include all seven splits. The service trainer
 can restore a final stop token when recording the answer.

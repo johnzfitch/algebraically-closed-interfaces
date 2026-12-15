@@ -89,9 +89,9 @@ count. This study leaves that intervention open.
 
 ## 15 December · A second reading of the Inkling results
 
-After the first analysis, I asked for a fresh reading of the results. I was concerned that writing down
-possible explanations in advance could steer how we interpreted the data. I also asked for the Inkling
-tables and figures to be updated and for the changes to go through a separate review.
+After the first analysis, I asked for a fresh reading of the results. I did not want the readings written
+down in advance to bias how we interpreted the data. I also asked for the Inkling tables and figures to be
+updated and for the changes to go in a separate pull request.
 
 The [advance table](../analysis/INKLING_OUTCOMES.md) suggested that a lower average field cost could mean
 easier transfer to a new role. In the [model-by-model comparison](../RESULTS.md#post-hoc-model-by-model),
