@@ -10,8 +10,8 @@ No family met the ten-point support threshold. A fourth family cannot bring the 
 remove SmolLM3 from the null test.
 
 This is the current reading of Batch A. The earlier report, probe write-up and audit summaries remain as dated
-records. The clarifications below preserve the original estimates and verdict. [Inkling](docs/INKLING.md) has a
-separate reporting plan.
+records. The clarifications below preserve the original estimates and verdict. [Inkling](#inkling-2-mini) was
+run afterwards under a [separate reporting plan](docs/INKLING.md) and does not change the verdict.
 
 ## Primary estimates
 
@@ -194,6 +194,128 @@ normalized program matched. This was outside the primary split. The
 [normalized-score discrepancy list](analysis/results/independent_audit_20261212/rescore_discrepancies.json) is
 empty.
 
+## Inkling 2 Mini
+
+**32 runs · 8 worlds × 4 arms · 2,000 base rows · finished 14 December 2026**
+
+[Per-run table](analysis/results/main_inkling_20261214-160927/per_run.jsonl) · [Per-model report](analysis/results/main_inkling_20261214-160927/report.md) · [Frozen comparison output](analysis/results/inkling_main_20261215/inkling_compare.json) · [Post hoc checks](analysis/results/inkling_posthoc_20261215c/posthoc.json)
+
+### Gate and arms
+
+| Arm | Atomic mean | IID mean | IID lowest world | Pair mean | Gap · IID − Pair |
+|:---|---:|---:|---:|---:|---:|
+| U | 99.85 | 99.71 | 98.67 | 94.88 | 4.833 |
+| L | 100.00 | 99.96 | 99.67 | 79.29 | 20.667 |
+| X | 100.00 | 99.92 | 99.67 | 78.92 | 21.000 |
+| P | 100.00 | 100.00 | 100.00 | 84.96 | 15.042 |
+
+Atomic is measured on the 27 composed operations. The atomic-only gate passed in every world.
+
+### Planned contrasts
+
+| Contrast | Mean [95% interval] | Exact p | + / − / tie |
+|:---|---:|---:|---:|
+| **Closure · X − U** | +16.167 [+6.296, +26.037] | .0078 | 8 / 0 / 0 |
+| Wiring · X − L | +0.333 [−10.969, +11.635] | .9609 | 5 / 3 / 0 |
+| Vocabulary · L − U | +15.833 [+3.943, +27.724] | .0234 | 7 / 1 / 0 |
+| Brevity · P − U | +10.208 [−3.439, +23.856] | .0938 | 6 / 2 / 0 |
+
+Pair errors fell from 506 in X to 123 in U, a relative reduction of 75.7%. Wiring accounts for 2.1% of the
+closure estimate, short of the two-thirds share required for support. The null conditions also fail. Under the
+[reporting plan](docs/INKLING.md#the-primary-decision-stays-separate) no family qualifies for support and SmolLM3
+still prevents the null. The study verdict, already fixed by Batch A, remains **inconclusive**.
+
+### Pre-specified comparison with the three-family mean
+
+Inkling minus the mean of Qwen, Gemma and SmolLM3, within each world, from the
+[frozen script](analysis/inkling_compare.py).
+
+| Measure | Inkling | Three-family mean | Inkling − mean | Exact p | + / − / tie |
+|:---|---:|---:|---:|---:|---:|
+| Q1 · Pipe name penalty, points | +10.10 [−3.68, +23.89] | +6.77 [+1.28, +12.27] | +3.33 [−8.50, +15.16] | .5391 | 4 / 4 / 0 |
+| Q2 · Field cost, nats | +0.28 [+0.04, +0.52] | +1.36 [+0.65, +2.08] | −1.08 [−1.89, −0.27] | .0156 | 1 / 7 / 0 |
+| Q2 · Three calls only, nats | +0.30 [+0.05, +0.55] | +1.40 [+0.65, +2.15] | −1.10 [−1.96, −0.23] | .0156 | 1 / 7 / 0 |
+
+Q1 predicted Inkling below the mean in at least five worlds; it was below in four. Q2 predicted a positive cost
+within Inkling in at least five worlds; it was positive in eight.
+
+### Post hoc, model by model
+
+> [!NOTE]
+> Written after the results above were read. The three-family mean combines models trained on 500, 1,000 and
+> 2,000 base rows. [inkling_posthoc.py](analysis/inkling_posthoc.py) imports the frozen script unchanged.
+
+<table>
+<thead>
+<tr><th rowspan="2">Inkling minus</th><th colspan="2">Field cost (Q2)</th><th rowspan="2">Pipe name penalty (Q1), points</th><th rowspan="2">Closure, points</th></tr>
+<tr><th>Nats</th><th>Greedy error, points</th></tr>
+</thead>
+<tbody>
+<tr><td>Qwen · 2,000 rows</td><td align="right">−0.13 [−0.64, +0.39]</td><td align="right">−1.8 [−18.0, +14.4]</td><td align="right">+4.3 [−7.4, +16.0]</td><td align="right"><b>+14.6 [+6.5, +22.8]</b></td></tr>
+<tr><td>SmolLM3 · 1,000 rows</td><td align="right">−0.05 [−0.46, +0.36]</td><td align="right">−0.1 [−12.9, +12.7]</td><td align="right">−3.9 [−16.7, +9.0]</td><td align="right">+11.9 [+2.1, +21.7]</td></tr>
+<tr><td>Gemma · 500 rows</td><td align="right"><b>−3.07 [−5.16, −0.98]</b></td><td align="right"><b>−32.3 [−52.8, −11.8]</b></td><td align="right">+9.6 [−4.8, +24.0]</td><td align="right">+12.0 [+3.2, +20.9]</td></tr>
+</tbody>
+</table>
+
+The greedy error is the X − L difference in the share of answers whose output field is wrong under a correct
+prefix, at first use in a chain minus at an ordinary Pair junction. It uses the same items as the nats measure.
+
+**Pair exact match by arm**, mean over worlds, with Inkling minus Qwen.
+
+| Arm | Inkling | Qwen | Gemma | SmolLM3 | Inkling − Qwen | + / − / tie |
+|:---|---:|---:|---:|---:|---:|---:|
+| U | 94.9 | 99.7 | 96.4 | 98.4 | −4.8 [−10.0, +0.4] | 1 / 6 / 1 |
+| L | 79.3 | 81.7 | 89.6 | 91.2 | −2.4 [−15.8, +11.0] | 3 / 5 / 0 |
+| X | 78.9 | 97.4 | 91.4 | 94.1 | **−18.5 [−24.7, −12.2]** | 0 / 8 / 0 |
+| P | 85.0 | 93.9 | 95.9 | 84.3 | −8.9 [−18.8, +0.9] | 1 / 6 / 1 |
+
+**Trained successors.** Among generated Pair answers that were correct up to the unseen junction and then named
+the wrong operation, the share whose substitute had followed the previous operation in training:
+
+| Arm | Inkling | Qwen | Gemma | SmolLM3 |
+|:---|---:|---:|---:|---:|
+| U | 79 / 120 | 6 / 7 | 41 / 84 | 24 / 36 |
+| L | 388 / 490 | 398 / 435 | 141 / 238 | 153 / 210 |
+| X | 356 / 480 | 40 / 53 | 80 / 171 | 76 / 128 |
+| P | 321 / 360 | 133 / 147 | 53 / 91 | 333 / 374 |
+
+Qwen X matches the [P3 count](#readouts-and-predictions) of 40 of 53.
+
+### Length
+
+Exact match at eight operations on the Depth split, mean over worlds, with the leading first-error class.
+
+| Arm | Inkling | Qwen | Gemma | SmolLM3 |
+|:---|---:|---:|---:|---:|
+| U | 87.6 · stop 8.8 | 22.1 · wrong op 40.9 | 2.8 · wrong op 57.4 | 32.0 · wrong op 40.6 |
+| L | 91.0 · wrong op 4.5 | 2.1 · stop 60.5 | 4.4 · wrong op 75.6 | 17.4 · wrong op 57.8 |
+| X | 56.6 · field or reference 31.0 | 12.0 · wrong op 47.0 | 2.4 · wrong op 64.5 | 2.0 · wrong op 51.5 |
+| P | 97.6 · ran long 1.5 | 51.9 · wrong op 38.2 | 3.5 · wrong op 85.0 | 53.0 · wrong op 25.1 |
+
+A correct Depth program is at most 99 tokens for the open models and 102 for Inkling, under the 128-token limit.
+Gemma reached the limit without an end token in 329 of 4,000 U answers, 113 L, 82 X and none in P. Those answers
+had already passed the correct length, so their exact-match scores are unaffected. Only their first-error label
+is, since they stopped before they could be classed as running long.
+
+### Answers and headers
+
+Every Inkling answer on IID, Pair and atomic-only opened with the two trained header tokens, in all 96 world, arm
+and split cells. The header-matched population therefore equals the full set. Of 64,640 decoded answers across
+all splits, 336 contained a word outside the program vocabulary. Almost all were invented names or plain-English
+operation names in place of a name. Two contained English prose. The renderer's message structure was not
+otherwise verified, as the [reporting note](docs/INKLING.md#two-populations-need-two-checks) asked.
+
+### Departures
+
+- The pipelined trainer's check required identical final random states. Python's global random state differed
+  between repeats because the service SDK draws from it. The training random states agreed.
+- A Windows restart killed world 2 of U at step 322. The run was repeated from step zero in a new attempt folder.
+  The partial attempt is kept in the archive.
+- The first post hoc output recorded the frozen script's path where its hash belonged. It is kept, and
+  [revision b](analysis/results/inkling_posthoc_20261215b/posthoc.json) records the hash.
+  [Revision c](analysis/results/inkling_posthoc_20261215c/posthoc.json) adds the length and prose checks cited
+  above. All other values are identical across the three.
+
 ## Evidence index
 
 | Family | Per-run table | Exploration | Scored predictions |
@@ -202,5 +324,6 @@ empty.
 | Gemma | [32 runs](analysis/results/main_rp_gemma_20261211-181122/per_run.jsonl) | [Cuts](analysis/results/explore_gemma_20261212/cuts.txt) | [2 of 9](analysis/results/explore_gemma_20261212/predictions.json) |
 | SmolLM3 | [32 runs](analysis/results/main_rp_smollm3_20261211-181132/per_run.jsonl) | [Cuts](analysis/results/explore_smollm3_20261212/cuts.txt) | [4 of 9](analysis/results/explore_smollm3_20261212/predictions.json) |
 | Scratch | [80 runs](analysis/results/main_rp_scratch_20261211-181212/per_run.jsonl) | [Cuts](analysis/results/explore_scratch_20261212/cuts.txt) | [2 of 5 scored](analysis/results/explore_scratch_20261212/predictions.json) |
+| Inkling | [32 runs](analysis/results/main_inkling_20261214-160927/per_run.jsonl) | [Post hoc checks](analysis/results/inkling_posthoc_20261215c/posthoc.json) | [Frozen comparison](analysis/results/inkling_main_20261215/inkling_compare.json) |
 
 [Release data dictionary](analysis/review/README.md) · [Archive transformations](docs/provenance/README.md) · [Original decision table](analysis/results/decision_20261212/decision.txt) · [Secondary splits](analysis/results/decision_20261212/secondary_cuts.txt) · [Pooled comparisons](analysis/results/decision_20261212/cross_model.txt)

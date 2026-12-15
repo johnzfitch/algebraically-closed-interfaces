@@ -46,12 +46,13 @@ PowerShell. Then run
 python -m pip install -e ".[test,figures,analysis]"
 python -m pytest -q
 python analysis/make_figures.py --out scratch/figures-01
+python analysis/make_inkling_figures.py --out scratch/figures-inkling-01
 ```
 
 The package itself depends on NumPy. The optional groups add pytest, Matplotlib, SciPy, pandas and
 scikit-learn. The synthetic Inkling tests use SciPy and skip if it is unavailable. No weight download, API key,
-CUDA runtime or paid service is needed for these checks. The figure command writes eight PNGs in light and dark
-pairs. It leaves the [published figures](figures/) intact. Byte-level rendering can depend on the library, font
+CUDA runtime or paid service is needed for these checks. The first figure command writes eight PNGs in light and dark
+pairs, and the second writes the six Inkling PNGs (Figures 5 to 7) from the published Inkling result files. It leaves the [published figures](figures/) intact. Byte-level rendering can depend on the library, font
 and platform versions.
 
 ## 3. Recreate the tasks from seeds

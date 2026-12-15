@@ -690,7 +690,85 @@ Earlier plan for the fix (advisor review), for the record:
     standalone-field extraction 90 per U, L and X run. No other split was opened.
   - The Q3 depth table was checked on an already reported model (Qwen X seed 0): counts add up.
   No Inkling main run had finished when this was written.
+- **Can Inkling main runs run in parallel? No, on the free tier (2026-12-12, 10:31-10:48 UTC).** The user asked to find
+  out. Tinker's docs state no session cap; the free tier is "subject to rate limits" with no numbers. Probe
+  `scratch/tinker_probe_parallel.py` (no study data: random tokens), one extra LoRA training session beside the live
+  main run (X seed 0), output `scratch/tinker_parallel_probe/probe_20261212-023144_n1.json`:
+  - training ran normally: median 5.74 s per pipelined step, the same as the live run;
+  - 32 concurrent samples from its saved sampler weights answered in 4.8 s;
+  - its `tinker checkpoint download` hung for the full 600 s limit (no bytes);
+  - the live run's own step-160 download, started while the probe's session was open, took 462 s (its step-0
+    download: 123 s) and finished about 3.5 min after the probe exited.
+  Reading, consistent with the 2026-12-09 incident: a download opens its own session, and with two training sessions
+  open on the account, downloads stall until one closes. Training and sampling are not blocked. Every main run must
+  download its sampler weights at each eval (the retention rule; keeping them on the service instead would pass the
+  100-checkpoint cap), so parallel runs would stall at every eval and fail after 5 x 600 s. The batch stays at one
+  run at a time. The live run's step-160 eval and download completed; nothing in it changed except timing.
 
 ## Disk
 
 R: has 2.9 TB free. Estimated full study: local ~1 GB/run x 192 + Tinker ~4.5 GB/run x 64 + scratch: < 0.6 TB.
+- **Inkling main queue interrupted by a Windows restart (2026-12-12, 21:58 UTC) and resumed (22:02 UTC).**
+  System log: event 1074 at 13:58:43 PST, restart initiated by `winlogon.exe` on behalf of NT AUTHORITY\SYSTEM,
+  reason code 0x500ff; boot at 13:59:48 PST. Jobs 0 to 7 (seeds 0 and 1, all arms) had finished with rc 0 and no
+  contract problems. Job 8 (U seed 2) was killed at train step 322 (rc 0x40010004); jobs 9 and 10 failed to start
+  during shutdown (rc 0xC000026B, no attempt folder), which tripped the 3-consecutive-failure stop. The partial
+  attempt `runs/exp1/main/inkling-2-mini/k2/U/seed2/attempt_20261212-131603` is kept untouched (adapters 0 and 160,
+  evals 0/160/320, `step_000320.download` incomplete; the step-320 sampler checkpoint was not deleted on Tinker).
+  Resumed with `scratch/chain.py inkling_main queue:configs/jobs/main_inkling.json` (pid 21096), same job list and
+  gate record `main_inkling_20261211-211839.json`; `run_queue.py` re-checked the source hashes and skipped the 8
+  finished jobs. Job 8 reruns in `attempt_20261212-140252`.
+- **Inkling main batch finished (2026-12-14, 15:24 UTC).** 32/32 jobs rc 0, no contract problems; queue_end logged,
+  chain done. Analysis run 2026-12-15 00:1x UTC:
+  - `analysis/analyze_main.py configs/jobs/main_inkling.json` -> `analysis/results/main_inkling_20261214-160927/`
+    (summary.json sha256 `b3cb37a4b65f8e8f11d316eb48b030b60e790aff66cbc1ecfcc2d4adc0601654`). Gate PASS on arm means
+    and every seed. Integrity flag: `tinker_info` and `tinker_run_id` differ across runs (per-run Tinker ids,
+    expected). One output without an end token; 0 tf/gen disagreements.
+  - Contrasts (exact, pp): closure +16.17 [+6.30, +26.04] p=0.008 8+/0-; wiring +0.33 [-10.97, +11.64] p=0.961;
+    vocabulary +15.83 [+3.94, +27.72] p=0.023; brevity +10.21 [-3.44, +23.86] p=0.094. Pair: U 94.9, L 79.3,
+    X 78.9, P 85.0.
+  - `analysis/inkling_compare.py main analysis/results/inkling_main_20261215` (script sha256 unchanged,
+    `f751a098...`; output sha256 `6ea4550a9ba4dca1cf3f61273f313ce9a4dd9f3423b2b83d36120e2083e3bec8`). Header
+    population equals all answers (every iid/pair/atomic_only answer opens with the header), so both populations
+    give identical numbers.
+    - Q1 Inkling P-U name-wrong gap +10.10 [-3.68, +23.89], 6+/2-; minus open mean +3.33 [-8.50, +15.16], 4+/4-,
+      p=0.54: comparable. The stated hypothesis (below the open mean in most worlds) is not supported (4 of 8).
+    - Q2 Inkling X-L field excess +0.28 nats [+0.04, +0.52], 8+/0- (hypothesis "positive in most worlds"
+      supported); minus open mean -1.08 [-1.89, -0.27], 1+/7-, p=0.016: reduced. Caveat: the open mean is
+      dominated by Gemma (3.35); Qwen 0.41 and SmolLM3 0.33 are near Inkling's 0.28.
+    - Pre-registered reading for "Q1 comparable, Q2 reduced" applies, with the Gemma caveat above.
+- **Post hoc checks on the Inkling reading (2026-12-15, written after the results were read; exploratory).**
+  User asked for a review free of pre-registered framing. `analysis/inkling_posthoc.py` (imports the frozen
+  `inkling_compare.py` read-only) -> `analysis/results/inkling_posthoc_20261215/posthoc.json`. Findings:
+  - The open-model mean mixes training sizes (Qwen n2000/800 steps, SmolLM3 n1000/400, Gemma n500/200); Qwen is the
+    only size-matched comparator. Inkling minus Qwen, Pair accuracy: X -18.5 [-24.8, -12.2] 0+/8-, U -4.8, L -2.4,
+    P -8.9. The closure (+14.6) and wiring (+16.7) differences from Qwen come from Inkling's X arm.
+  - Q2 "reduced" does not survive per-model comparison: Inkling minus Qwen -0.13 nats [-0.64, +0.39], minus SmolLM3
+    -0.05 [-0.46, +0.36]; minus Gemma -3.07 [-5.16, -0.98]. Same on a bounded scale (greedy field error rate).
+    The frozen "reduced" result is driven by Gemma.
+  - Q1: no resolved difference from any single model (intervals about +-12 to +-15 points).
+  - Wrong names at held-out junctions are mostly trained successors in every model (Inkling 66-89% by arm, Qwen
+    75-91%, SmolLM3 59-89%, Gemma 47-59%).
+  - Junction concentration is uninformative (about 1.2 items per junction).
+  - Q3: no Inkling or Qwen depth answer reaches the 128-token generation cap; Qwen's early stops emit an end token
+    (real). Gemma hits the cap on up to 137/800 depth-8 answers per arm (U, L, X), so Gemma's long-program scores
+    are partly a truncation artifact (pre-existing; affects Gemma depth figures wherever reported). SmolLM3 L hits it
+    on 28-40/800.
+  - Revision b of `analysis/inkling_posthoc.py` (sha256 `16137fbf588bb67bad9f02a47e21c4152dd38828c8bb7cddc6dbf0c0b4d2034f`) ->
+    `analysis/results/inkling_posthoc_20261215b/` (posthoc.json sha256
+    `aba789442af7dc63fd78ac9282d663a873ec1f4bae69b674e53ed6de026a0799`). The first output recorded the frozen
+    script's path in `frozen_script_sha256` by mistake; it is kept, and revision b records the hash. Checks A-E are
+    identical. New check F: of 64,640 decoded Inkling answers (all splits, final evals), 336 contain a word outside
+    the program vocabulary, almost all invented or English operation names written in place of a name; 2 contain
+    English prose ("This is"). Every answer opens with the trained header, so no text precedes it.
+  - **Correction (same day) to the Q3 cap finding above.** Target programs on the Depth split are at most 99
+    tokens in every model (102 for Inkling), below the 128-token limit, so an answer that reaches the limit has
+    already run past the correct end and was wrong regardless. Gemma's long-program exact match is NOT a
+    truncation artifact; only the first-error class of those answers (cut before they could be classed as running
+    long) is affected. The P8 score for Gemma stands.
+  - Revision c of `analysis/inkling_posthoc.py` (sha256 `172a4d987626951bf145f1323737506e0ac217729c82c8c572123fca6fb77214`)
+    -> `analysis/results/inkling_posthoc_20261215c/` (posthoc.json sha256
+    `d1c2d319769aee0da4e1fdf7304b3b4346c1fe5bfdd9837a76a934b7d31f0bba`). Adds G (longest depth target: 99 tokens for
+    the open models, 102 for Inkling, none over 128) and H (2 of 64,640 Inkling answers contain English function
+    words), both first computed inline and cited in the public write-up. A-F identical to revision b. Revision a's
+    source was overwritten by revision b (it lacked F and stored the path); its output is kept.
