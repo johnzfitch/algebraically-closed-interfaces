@@ -82,8 +82,8 @@ def check_primary(grids, post):
             check_estimate(differences(data["Inkling", k], data[m, k]), row, f"Inkling vs {m} {k}")
 
 
-def check_messages(grids, frozen):
-    rows = check_cases.read("inkling/messages.csv", "80e8635fb490b7fd898bb0c3f0f5e0522b317652b9509d0f4f9d8ec87ae9ecc1")
+def check_messages(grids, frozen, screen):
+    rows = check_cases.read("inkling/messages.csv", "85261fd5456fa0521acbee94982ddadb9e6db0cb561ca5e6602d75c184bfe307")
     casefile = check_cases.HERE / "inkling/exceptions.json"
     require(sha256(casefile.read_bytes()).hexdigest() ==
             "96ccd0cc2d77c22e5e2a2d27213e4e3173823c4dac8969d5fac0bf5da0179d3a", "Reply exceptions")
@@ -104,20 +104,28 @@ def check_messages(grids, frozen):
             multi[key] += 1
     require(multi == {(7, "P", "atomic_only"): 4} and incomplete == {(0, "P", "depth_pair"): 1},
             "Unexpected message exceptions")
+    flagged, buckets = Counter(), Counter()
     for row in rows:
         key = s, a, split = int(row["seed"]), row["arm"], row["split"]
         require(key in remaining, f"Unexpected or duplicate message cell {key}")
         remaining.remove(key)
         n = sizes[split]
+        words = Counter({k: int(row[k]) for k in ("one_word", "two_words", "four_words", "boundary_only")})
+        require(0 <= words.total() <= n and words["boundary_only"] == multi[key], key)
+        flagged[a] += words.total()
+        buckets.update(words)
         require(int(row["n"]) == int(row["header"]) == n and int(row["thinking"]) == 0
                 and int(row["multiple"]) == multi[key] and int(row["unclosed"]) == incomplete[key]
                 and int(row["complete_text"]) == n - incomplete[key], key)
         if split in ("iid", "pair", "atomic_only"):
             require(frozen["header"]["population_sizes"][f"{a} seed{s} {split}"] == f"{n}/{n}", key)
     require(not remaining and max(int(r["max_target"]) for r in rows) == 102, "Reply coverage")
+    require(all(flagged[a] == screen[a]["with_foreign_words"] for a in ARMS), "Vocabulary screen")
+    require(buckets == dict(one_word=308, two_words=23, four_words=1, boundary_only=4), "Unexpected words")
     require(sum(r["n_not_eos"] for r in grids["Inkling"].values()) == sum(incomplete.values()), "Stop count")
     require(all(frozen["header"][k] == v for k, v in frozen["all"].items()), "Header analysis mismatch")
     print("Inkling messages: 64,639 complete, 4 with two messages, 1 incomplete. No thinking markers.")
+    print("Vocabulary screen, per reply:", dict(buckets))
 
 
 def field_data(arms, greedy):
@@ -320,6 +328,6 @@ def check(grids):
         earlier = read_json(RESULTS / f"inkling_posthoc_20261215{suffix}/posthoc.json")
         require(all(earlier[k] == post[k] for k in keys), "Post hoc history")
     check_primary(grids, post["A"])
-    check_messages(grids, frozen["q1_q2"])
+    check_messages(grids, frozen["q1_q2"], post["F"])
     check_questions(frozen["q1_q2"]["all"], post["B"])
     check_depth(grids, frozen["q3_depth"])

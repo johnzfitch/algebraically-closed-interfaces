@@ -65,3 +65,9 @@ alone is wrong and changes the first-error label from unparseable to wrong opera
 between messages. The incomplete P reply is on Depth + Pair in world 0 and remains a failure in the original
 score. All replies used for Q1, Q2 and Depth have complete text parses. Their exact scores survive last-message
 scoring. A marker check cannot rule out explanations written in ordinary text.
+
+Check F split the decoded string at whitespace and program punctuation and compared the words with the
+world's operation and field names, `x` and `return`. In `messages.csv`, `boundary_only` counts flagged
+replies with no unfamiliar words after removing message markers. `one_word`, `two_words` and `four_words`
+count the remaining flagged replies by the number of unfamiliar words, including repeats. The four columns
+sum to the original check F count in each arm. A single invented name can trigger the screen.

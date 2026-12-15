@@ -5,7 +5,7 @@ import pytest
 
 from batch_a import INKLING, RESULTS
 from extract_inkling import (BOUNDARY, END, HEADER, LIMIT, STOP, THINKING, common_config,
-                             extract, substitution, text_messages)
+                             extract, foreign_count, substitution, text_messages)
 from verify import verdict
 from verify_inkling import reference
 
@@ -41,6 +41,14 @@ def test_integrity_exception_is_specific(tmp_path):
 def test_no_overwrite(tmp_path):
     with pytest.raises(ValueError, match="new output directory"):
         extract(tmp_path, tmp_path)
+
+
+def test_vocabulary_screen_separates_punctuation_and_markers():
+    vocab = {"first", "second"}
+    assert foreign_count("first |This second", vocab) == 1
+    assert foreign_count("first;The End", vocab) == 2
+    assert foreign_count("first" + BOUNDARY + "second", vocab) > 0
+    assert foreign_count("first second", vocab) == 0
 
 
 def test_reply_boundaries_and_incomplete_text():

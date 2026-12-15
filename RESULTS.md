@@ -455,9 +455,11 @@ unchanged**. See [counts by cell](analysis/review/inkling/messages.csv) and the
 [five exceptions](analysis/review/inkling/exceptions.json).
 
 The stronger restriction to replies without *any visible reasoning in the text* remains unverified. The
-vocabulary screen flagged 336 answers. Check H found two hits on a short list of English words, but missed
-prose attached to punctuation, for example `|This` in P world 6, `depthpair-0364`. These word searches
-cannot count all prose or classify reasoning. The [reporting note](docs/INKLING.md#two-populations-need-two-checks)
+vocabulary screen flagged 336 answers. Four contained only message markers outside the vocabulary. Of the
+rest, 308 contained one unfamiliar word, 23 contained two and one contained four. The separate check H
+found two hits on a short list of English words. It missed words attached to punctuation, including `|This`
+in P world 6, `depthpair-0364`, and `;This` in X world 6, `depth-0412`. These word searches cannot count
+all prose or classify reasoning. The [reporting note](docs/INKLING.md#two-populations-need-two-checks)
 explains the distinction.
 
 ### Departures

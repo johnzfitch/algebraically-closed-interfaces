@@ -9,6 +9,7 @@ import argparse
 from collections import Counter
 import json
 from pathlib import Path, PureWindowsPath
+import re
 
 import numpy as np
 
@@ -60,7 +61,14 @@ def check_native(renderer, ids, parts):
             and [m.content.text for m in parsed[:-1]] == parts, "Native parser disagrees on text")
 
 
+def foreign_count(text, vocabulary):
+    """Reproduce the vocabulary screen in check F, including words touching punctuation."""
+    return sum(bool(w) and w not in vocabulary for w in re.split(r"[\s():;.@|]+", text))
+
+
 def check_messages(folder, tasks, answers, world, arm, seed, renderer):
+    vocab = {"x", "return", world.shared_in, world.shared_out, *world.prim_names,
+             *world.in_fields, *world.out_fields}
     counts, exceptions = [], []
     for split, size in SIZES.items():
         with np.load(folder / f"{split}.npz", allow_pickle=False) as z:
@@ -74,7 +82,7 @@ def check_messages(folder, tasks, answers, world, arm, seed, renderer):
             require(all(list(targets[i:i + 2]) == HEADER and list(targets[j - 2:j]) == [END, STOP]
                         for i, j in zip(starts[:-1], starts[1:], strict=True)), "Target message markers")
             longest = int(np.diff(starts).max())
-        c = Counter()
+        c = Counter(one_word=0, two_words=0, four_words=0, boundary_only=0)
         for task, answer, i, j in zip(tasks[split], answers[split], offsets[:-1], offsets[1:], strict=True):
             seq = ids[i:j]
             require(0 < len(seq) == answer["n_gen_tokens"] <= LIMIT, task["id"])
@@ -86,6 +94,13 @@ def check_messages(folder, tasks, answers, world, arm, seed, renderer):
             c["complete_text"] += parts is not None
             c["multiple"] += bool(parts and len(parts) > 1)
             c["unclosed"] += parts is None
+            # F used the flattened string. Check separately whether anything
+            # outside the task vocabulary remains after removing message tags.
+            if foreign_count(answer["gen_text"], vocab):
+                plain = " ".join(parts) if parts else answer["gen_text"]
+                n = foreign_count(plain, vocab)
+                require(n in (0, 1, 2, 4) and (n or len(parts) > 1), task["id"])
+                c[{0: "boundary_only", 1: "one_word", 2: "two_words", 4: "four_words"}[n]] += 1
             if parts is None or len(parts) != 1:
                 final = classify(parts[-1], task["prog"], world, arm, "k2") if parts else None
                 exceptions.append(dict(seed=seed, arm=arm, split=split, item=task["id"],
