@@ -140,11 +140,11 @@ The plan names four.
 \underbrace{g_P-g_U}_{\text{brevity}}
 ```
 
-A positive **closure** means the uniform interface generalizes better than the crossing one. **Wiring** asks
-how much of that comes from placing each output name next to the call that produces it. **Vocabulary** is the
-remainder, attributed to operation-specific names. **Brevity** compares the short pipe format with U. The
-split of closure is an arithmetic identity, and L changes more than placement, so *wiring* and *vocabulary*
-name hypotheses rather than isolated causes.
+A positive **closure** means the closed interface, U, generalizes better than the bespoke crossing one, X.
+**Wiring** asks how much of that comes from placing each output name next to the call that produces it.
+**Vocabulary** is the remainder, attributed to operation-specific names. **Brevity** compares the short pipe format
+with U. The split of closure is an arithmetic identity, and L changes more than placement, so *wiring* and
+*vocabulary* name hypotheses rather than isolated causes.
 
 [PLAN v5](docs/PLAN.md?plain=1#L231-L267) uses mean contrasts, 95% t intervals and exact sign-flip tests over worlds. A family counts only if it passes a **gate** showing that it learned the training task: at least 95% mean accuracy in every arm, both on IID and on the 81 Atomic prompts for the 27 chained operations. At least three pretrained families must pass. A separate atomic-only gate requires all nine remaining Atomic answers to be correct.
 

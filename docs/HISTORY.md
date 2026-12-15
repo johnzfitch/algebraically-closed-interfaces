@@ -3,8 +3,9 @@
 *Zack Fitch · 12 December 2026 · Updated 15 December 2026*
 
 I started with a question about the interfaces we give language models. If I want a model to use two familiar
-operations together for the first time, how much does it matter that they take and return the same fields? I
-wanted a small experiment with a clear answer and more than one open-weight model.
+operations together for the first time, how much does it matter whether every operation reads and writes the same
+kind of slot, so that any output can be the next input? I wanted a small experiment with a clear answer and more
+than one open-weight model.
 
 This is a retrospective account of my decisions, drawn from the project sessions and the
 [lab notebook](STAGE0.md). The [plan and its change history](PLAN.md?plain=1#L500-L534) give the rules in
