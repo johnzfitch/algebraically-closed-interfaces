@@ -5,8 +5,8 @@
 [Research note](README.md) · [Pre-specified rule](docs/PLAN.md?plain=1#L231-L267) · [Offline check](docs/REPRODUCING.md) · [Report at unblinding](analysis/results/decision_20261212/REPORT.md) · [Inkling comparisons](#inkling-2-mini)
 
 **Inconclusive.** No pretrained family met all the support criteria. Qwen and Gemma met the null criteria.
-SmolLM3's interval extended to +10.172 points. Inkling's closure was +16.167 points, but wiring accounted
-for only 2.1% of it. The decision is the same under either reading of the gate.
+SmolLM3's interval extended to +10.172 points. Inkling's closure was +16.167 points, with an
+estimated wiring share of only 2.1%. The decision is the same under either reading of the gate.
 
 Batch A comprised the first 176 runs, including scratch. [Inkling](#inkling-2-mini) added 32 under a
 [separate reporting plan](docs/INKLING.md). The original decision, probe write-up, comparison scripts and

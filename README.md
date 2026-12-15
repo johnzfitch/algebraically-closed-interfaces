@@ -10,9 +10,9 @@ Will it write the chain more reliably if both operations use the same field name
 **The verdict under the pre-specified rule is inconclusive.** Shared names reduced the mean generalization
 gap by **1.5, 4.1 and 4.3 percentage points** in Qwen, Gemma and SmolLM3, and all three 95% intervals
 included zero. In [Inkling 2 Mini](#8-the-looped-model), the only looped transformer, the reduction was
-**16.2 points [6.3, 26.0]**. Almost none of it came from where the output names sit: moving each output name
-next to the operation that produces it accounted for just **0.3 points [−11.0, +11.6]**. A positive verdict
-needed a substantial benefit, traceable to that placement, in at least three models.
+**16.2 points [6.3, 26.0]**. On this test, moving each output name next to the operation that produces it
+recovered just **0.3 points [−11.0, +11.6]** of that. A positive verdict needed a substantial benefit,
+traceable to that placement, in at least three models.
 
 After unblinding, the raw answers showed a more specific failure. Qwen correctly returned `ribet` when asked
 to sort a list. When the next operation needed that result, Qwen changed one word.
@@ -82,7 +82,7 @@ In U, every operation reads `rulef` and writes `vegik`. In X, `faban` reads `wid
 `petif`, the output of `pitif`. In L, `pitif` names `petif` itself, so `faban` can simply refer to the previous
 result, `@`. P generates only operation names and separators.
 
-U and X share a template and differ only in their names. L keeps X's operation-specific names but moves each
+U and X share a template and differ only in their field names. L keeps X's operation-specific names but moves each
 output name to the call that produces it. U, X and L have the same number of tokens per program under every
 tokenizer checked. L also changes punctuation, the return expression and the text just before each operation
 name. P changes the syntax and is much shorter.
@@ -92,8 +92,8 @@ name. P changes the syntax and is much shorter.
 Of the 30 primitives, 27 appear in chains during training. Each has exactly two trained successors and two
 trained predecessors among the 27, giving 54 trained pairs. The plan calls this coverage **k2**. The other
 three primitives are **atomic-only**: training shows each of them only on its own, with extra standalone
-examples to balance exposure. Standalone examples of the 27 chained primitives are sampled, so with Gemma's
-smaller training set 36 of 216 primitive–world combinations have none.
+examples to balance exposure. Standalone examples of the 27 chained primitives are sampled, and in Gemma
+36 of 216 primitive–world combinations have none.
 
 | Test split | Prompts per world | Construction |
 |:---|---:|:---|
@@ -194,7 +194,7 @@ SmolLM3's upper limit of +10.172 fell just outside ±10, and Inkling's estimate 
 Support needs three families that meet every condition, and none did.
 
 U had the smallest mean gap in every family. In Batch A, L's gap was larger than X's. In Inkling the two were
-nearly equal (20.7 and 21.0 points), so wiring accounts for only **2.1%** of Inkling's closure estimate, far
+nearly equal (20.7 and 21.0 points), so the wiring estimate is only **2.1%** of Inkling's closure estimate, far
 below the required two-thirds. That puts Inkling in [PLAN's vocabulary-load category](docs/PLAN.md?plain=1#L242-L251).
 The label rests on point estimates. The wiring interval is wide, and L changes the syntax as well as the
 position of the field.
@@ -221,7 +221,7 @@ held-out Pair junction minus the rate at the trained IID junctions gives a name-
 gap minus U's is the name-level penalty.
 
 The penalty was **+5.83, +0.52, +13.96 and +10.10** points in Qwen, Gemma, SmolLM3 and Inkling, close to their
-whole-program effects. Most of the penalty is already visible at the name that follows the new junction. The
+whole-program effects. Much of the penalty is already visible at the name that follows the new junction. The
 two measures overlap by construction, since a generated program matches the correct one until its first
 error. Neither says why P suffers: it could be the missing tokens between operations or some other feature of
 the format.
@@ -455,8 +455,8 @@ a single new junction.
 
 **A different error in X.** On eight-call Depth programs, L scored 728/800 and X 453/800, a
 **34.4-point [12.7, 56.0]** advantage for L that was positive in all eight worlds. This post hoc comparison
-measures accuracy on long programs. The primary wiring contrast, which was near zero, measures a difference
-of gaps at three calls.
+measures accuracy on long programs. The primary wiring contrast measures a difference of gaps at three
+calls.
 
 Of the 347 X failures, 248 began with a field or reference error. In **167** the model wrote the current
 call's own output field where the previous call's field belonged, and in **49** that was the only wrong word.
@@ -506,9 +506,10 @@ The exceptions were Gemma's pipe contrast and scratch closure. Sensitivity to th
 limitation.
 
 A second implementation re-scored **420,160 final generations** from the retained data, including
-**64,640 Inkling replies**, and reproduced the recorded program scores. The
-[Batch A audit](RESULTS.md#process-and-corrections) explains its two discrepancies: an exact tie in Gemma that
-changed six sign counts, and one answer whose tokens differed although the scored program matched.
+**64,640 Inkling replies**, and reproduced the recorded program scores. One Gemma answer differed in its
+tokens although the scored program matched. The [Batch A audit](RESULTS.md#process-and-corrections) explains
+that case and a separate one, in the audit's comparison of estimates, where an exact tie in Gemma changed six
+sign counts.
 
 The [Inkling reply audit](RESULTS.md#answers-and-headers) found four replies split into two messages and one cut
 off at the length limit. Scoring only the final message changed four error labels and no exact scores. No saved
