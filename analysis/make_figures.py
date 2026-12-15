@@ -1,7 +1,7 @@
-"""Build both themes from published Batch A tables. No training archive required.
+"""Draw the primary plots for all families and the two Batch A follow-ups.
 
-Use a fresh --out directory. A replacement --summary is allowed with
---primary-only so archived probe and field results never stand in for new runs.
+Use a fresh --out directory. A replacement --summary replays the four
+historical Batch A families and requires --primary-only.
 """
 import argparse
 from collections import defaultdict
@@ -17,19 +17,19 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from batch_a import FAMILIES, HERE, RESULTS, per_run, select
-from verify import count, interval
+from batch_a import FAMILIES, HERE, INKLING, RESULTS, per_run, select
+from estimates import ARMS, count, interval
 
-ARMS = "ULXP"
 # This width is exactly representable and gives 1,845 pixels at 180 dpi.
 WIDTH = 10.25
 LABELS = [f.label for f in FAMILIES]
-MARKERS = ["o", "s", "D", "^"]
+STYLE_ORDER = FAMILIES + (INKLING,)
+MARKERS = ["o", "s", "D", "^", "P"]
 THEMES = {
     "light": dict(bg="#ffffff", fg="#1d2735", dim="#475769", grid="#d8e0e8",
-                  band="#e6eef9", bar="#ae4332", ink=["#135ca1", "#b34e0c", "#00755e", "#58657a"]),
+                  band="#e6eef9", bar="#ae4332", ink=["#135ca1", "#b34e0c", "#00755e", "#58657a", "#7a3f9e"]),
     "dark": dict(bg="#0d1117", fg="#f1f5fc", dim="#b2bfcd", grid="#313c4a",
-                 band="#182b41", bar="#ff9d83", ink=["#74bfff", "#ffa765", "#54dabb", "#c1c7d6"]),
+                 band="#182b41", bar="#ff9d83", ink=["#74bfff", "#ffa765", "#54dabb", "#c1c7d6", "#cba1ff"]),
 }
 
 
@@ -57,7 +57,7 @@ def save(fig, path):
 
 
 def paired_gaps(paths):
-    result = []
+    result = {}
     for family, path in paths.items():
         grid = per_run(family, path)
         by_arm = {}
@@ -65,35 +65,38 @@ def paired_gaps(paths):
             scores = [grid[arm, seed] for seed in range(family.worlds)]
             by_arm[arm] = [(count(r["iid.exact"], 300) - count(r["pair.exact"], 300)) / 3
                            for r in scores]
-        result.append(by_arm)
+        result[family] = by_arm
     return result
 
 
 def contrasts(t, gaps):
-    fig, axes = plt.subplots(2, 2, figsize=(WIDTH, 5.8), layout="constrained")
+    n = len(gaps)
+    fig, axes = plt.subplots(2, 2, figsize=(WIDTH, 5.8 + .85 * (n - 4)), layout="constrained")
     fig.get_layout_engine().set(w_pad=.14, h_pad=.12, wspace=.05, hspace=.09)
     for ax, (name, a, b) in zip(axes.flat, [("Closure", "X", "U"), ("Wiring", "X", "L"),
                                            ("Vocabulary", "L", "U"), ("Brevity", "P", "U")]):
         primary = name == "Closure"
         ax.set_title(f"{name}    {a} − {b}", loc="left")
-        ax.set_ylim(-.53, 3.53)
-        ax.set_yticks(range(4), LABELS[::-1])
+        ax.set_ylim(-.53, n - .47)
+        ax.set_yticks(range(n), [f.label for f in reversed(gaps)])
         estimates = [interval([x - y for x, y in zip(group[a], group[b], strict=True)])
-                     for group in gaps]
-        bound = max(13 if primary else 32, max(abs(v) for row in estimates for v in row) * 1.04)
+                     for group in gaps.values()]
+        base = 13 if primary and INKLING not in gaps else 32
+        bound = max(base, max(abs(v) for row in estimates for v in row) * 1.04)
         ax.set_xlim(-bound, bound)
-        if bound <= (13 if primary else 32):
-            ax.set_xticks([-10, -5, 0, 5, 10] if primary else [-30, -15, 0, 15, 30])
+        if bound == base:
+            ax.set_xticks(range(-10, 11, 5) if base == 13 else range(-30, 31, 10))
         ax.grid(axis="x")
         if primary:
             ax.axvspan(-10, 10, color=t["band"], zorder=0)
             ax.axvline(10, color=t["bar"], lw=1.6, ls=(0, (4, 3)))
         ax.axvline(0, color=t["dim"], lw=1)
-        for i, (m, lo, hi) in enumerate(estimates):
-            y, color = 3 - i, t["ink"][i]
+        for y, (family, (m, lo, hi)) in enumerate(zip(reversed(gaps), reversed(estimates), strict=True)):
+            i = STYLE_ORDER.index(family)
+            color = t["ink"][i]
             ax.plot([lo, hi], [y, y], color=color, lw=2.4, solid_capstyle="round")
             ax.plot(m, y, marker=MARKERS[i], ms=8, color=color,
-                    mfc=t["bg"] if i == 3 else color, mew=1.6)
+                    mfc=t["bg"] if family.label == "Scratch" else color, mew=1.6)
             ax.text(1.03, y, f"{m:+.3f}".replace("-", "−"), color=color, fontweight="bold",
                     transform=ax.get_yaxis_transform(), va="center", ha="left")
     fig.supxlabel("Difference in generalization gaps (percentage points)", fontsize=11)
@@ -118,12 +121,13 @@ def worlds(ax, t, i, x, values, width, bars=False):
 
 
 def by_world(t, gaps):
-    fig, axes = plt.subplots(1, 4, figsize=(WIDTH, 3.65), sharey=True, layout="constrained")
+    fig, axes = plt.subplots(1, len(gaps), figsize=(WIDTH, 3.65), sharey=True, layout="constrained")
     fig.get_layout_engine().set(w_pad=.09, h_pad=.1)
-    extent = [v for group in gaps for values in group.values() for v in (*values, *interval(values))]
+    extent = [v for group in gaps.values() for values in group.values() for v in (*values, *interval(values))]
     limits = min(-6, min(extent) - 2), max(54, max(extent) + 2)
-    for i, (ax, group) in enumerate(zip(axes, gaps, strict=True)):
-        ax.set_title(f"{LABELS[i]}  ({len(group['X'])})", color=t["ink"][i])
+    for ax, (family, group) in zip(axes, gaps.items(), strict=True):
+        i = STYLE_ORDER.index(family)
+        ax.set_title(f"{family.label}  ({len(group['X'])})", color=t["ink"][i])
         ax.set_xticks(range(4), ARMS)
         ax.set_xlim(-.5, 3.5)
         ax.set_ylim(*limits)
@@ -239,7 +243,13 @@ def main():
     args = parser.parse_args()
     if args.summary and not args.primary_only:
         parser.error("Replacement summaries require --primary-only")
-    gaps = paired_gaps(select(args.summary))
+    paths = select(args.summary)
+    if not args.summary:
+        # Show the four pretrained families together, followed by the control.
+        control = FAMILIES[-1]
+        paths[INKLING] = RESULTS / INKLING.main / "summary.json"
+        paths[control] = paths.pop(control)
+    gaps = paired_gaps(paths)
     args.out.mkdir(parents=True, exist_ok=False)
     for theme, t in THEMES.items():
         with plt.rc_context(style(t)):

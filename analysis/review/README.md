@@ -2,6 +2,9 @@
 
 [Read the complete Qwen example](example.json) · [Run the offline checks](../../docs/REPRODUCING.md) · [Back to the note](../../README.md)
 
+The [Inkling supplement](inkling/README.md) covers the later 32 runs, the four-model junction counts and
+all 800 eight-call Inkling X programs on Depth. The original selection below is unchanged.
+
 These are post hoc extracts from the completed Batch A runs. All tasks are synthetic. The files include
 successes as well as failures within each stated selection. World numbers are shared across families. Repeated
 rows, fields, prompts and model families within a world are dependent.
@@ -42,7 +45,7 @@ The check runs with Python's standard library. From the repository root use
 python -B analysis/verify.py
 ```
 
-For the two case tables alone use `python -B analysis/review/check_cases.py`. Reading a compressed CSV requires
+For just the three-call and probe cases use `python -B analysis/review/check_cases.py`. Reading a compressed CSV requires
 only `gzip.open(path, "rt", encoding="utf8", newline="")` and `csv.DictReader`.
 
 [extract_review.py](../extract_review.py) records how to rebuild the tables. It needs the original study archive, NumPy and the independent probe fits. The release does not include the full generation archive, token arrays or activations. These extracts support recounting specific observations. They cannot reproduce the training, refit a probe or establish a causal mechanism.

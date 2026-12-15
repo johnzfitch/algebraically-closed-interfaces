@@ -12,11 +12,13 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs" / "provenance"
+INKLING_GATE = "main_inkling_20261211-211839"
 GATES = (
     "main_pretrained_20261210-104057", "main_qwen_gc_20261210-182315",
     "main_rp_gemma_20261211-080616", "main_rp_gemma_20261211-080741",
     "main_rp_scratch_20261211-112824",
     "main_rp_smollm3_20261211-080618", "main_rp_smollm3_20261211-080743",
+    INKLING_GATE,
 )
 
 
@@ -63,7 +65,7 @@ def restored_bytes(out):
             check(digest(local) == row["worktree_sha256"], f"Restored digest for {name}")
             restored[name] = local
             emit(out, f"worktree/{name}", local)
-    check(len(restored) == 105, "Incomplete newline inventory")
+    check(len(restored) == 107, "Incomplete newline inventory")
     return restored
 
 
@@ -73,6 +75,9 @@ def check_freezes(restored, out):
     check(digest(predictions) in notes, "Prediction record")
     for name in ("INKLING_QUESTIONS.md", "INKLING_OUTCOMES.md", "inkling_compare.py"):
         check(digest((ROOT / "analysis" / name).read_bytes()) in notes, f"Notebook digest for {name}")
+    # The post hoc script is a dated record, separate from the frozen comparison.
+    check(digest((ROOT / "analysis/inkling_posthoc.py").read_bytes()) in notes,
+          "Notebook digest for Inkling post hoc revision c")
     # Only prefixes were recorded for these four scripts at the later freeze.
     for name in ("explore_probes.py", "explore_cuts.py", "score_predictions.py", "decision_rule.py"):
         key = f"analysis/{name}"
@@ -102,23 +107,28 @@ def check_gates(restored, out):
     helper = "scripts/jobs_common.py"
     original = (DOCS / "jobs_common.batch-a.py.txt").read_bytes()
     emit(out, f"batch-a/{helper}", original)
-    historical = {**restored, helper: original}
 
-    def check_sources(record):
+    def check_sources(record, historical):
         for key, expected in record.items():
             data = historical[key] if key in historical else location(ROOT, key).read_bytes()
             check(digest(data) == expected, f"Historical source {key}")
 
-    check_sources(json.loads((ROOT / "configs/env/local_source_sha256.json").read_bytes()))
+    batch_a = {**restored, helper: original}
+    check_sources(json.loads((ROOT / "configs/env/local_source_sha256.json").read_bytes()), batch_a)
     passed = 0
     for name in GATES:
         entry = json.loads((ROOT / "gate/records" / f"{name}.json").read_bytes())
-        check_sources(entry["source_sha256"])
+        # Inkling launched after the queue helper changed. Use the released helper for it.
+        check_sources(entry["source_sha256"], restored if name == INKLING_GATE else batch_a)
         jobs = json.loads(location(ROOT, entry["jobs_file"]).read_bytes())
         check(digest(json.dumps(jobs, sort_keys=True).encode()) == entry["jobs_sha256"], name)
+        if name == INKLING_GATE:
+            check(entry["passed"] and len(jobs) == entry["n_jobs"] == 32, "Inkling job list")
+            check(len(entry["results"]) == entry["n_signatures"] == 4
+                  and all(not sig["problems"] for sig in entry["results"]), "Inkling gate")
         passed += int(entry["passed"])
-    check(passed == 5, "Unexpected gate status")
-    print(f"Checked {len(restored)} newline restorations, the source manifest and seven historical "
+    check(passed == 6, "Unexpected gate status")
+    print(f"Checked {len(restored)} newline restorations, the source manifest and {len(GATES)} historical "
           f"main gates ({passed} passed, {len(GATES) - passed} failed).")
 
 
@@ -156,7 +166,7 @@ def verify(out=None):
         files += int(count > 0)
         missing += count
         emit(out, f"portable/{name}", data)
-    check((len(manifest), files, missing) == (44, 14, 547), "Unexpected release inventory")
+    check((len(manifest), files, missing) == (50, 14, 547), "Unexpected release inventory")
     print(f"Validated {len(manifest)} JSON/JSONL files. Portable copies use null for "
           f"{missing} undefined values in {files} files.")
 

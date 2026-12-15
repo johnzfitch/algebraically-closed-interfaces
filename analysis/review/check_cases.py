@@ -28,13 +28,14 @@ def read(name, expected):
 
 def roles():
     rows = read("role_cases.csv.gz", "f3ff7f6079ca96fd6e5f3b9f532457e9018f0be060175db76dd45b852f597f08")
+    rows += read("inkling/role_cases.csv.gz", "9f9f3692f57f9a36f3d22835c44e6dad1ce9993db4b52e8cd2ac697851c99456")
     example = json.loads((HERE / "example.json").read_bytes())
     single, chain = example["single"], example["chain"]
     check(single["generated_X"].split() == single["targets"]["X"].split(), "Standalone generation")
     check(all(single[k] == chain[k][:1] for k in ("prog", "phr")), "First instruction changed")
     check([(p["name"], p["output"], p["count"]) for p in example["training_predecessors"]] ==
           [("munep", "welad", 55), ("posof", "gutuj", 90)], "Training predecessors")
-    families = ["qwen3.5-2b-base", "gemma-4-e2b", "smollm3-3b-base"]
+    families = ["qwen3.5-2b-base", "gemma-4-e2b", "smollm3-3b-base", "inkling-2-mini"]
     design = {"atomic_only": 36, "pair": 150}
     by_world = defaultdict(Counter)
     unique = set()
@@ -51,7 +52,7 @@ def roles():
         field_only = (len(target) == len(answer) and target[13] != answer[13]
                       and target[:13] == answer[:13] and target[14:] == answer[14:])
         by_world[model, world, split].update(n=1, missed=int(target != answer), isolated=int(field_only))
-    check(len(by_world) == 48 and len(unique) == 4464, "unexpected field slice")
+    check(len(by_world) == 64 and len(unique) == 5952 and len(shared) == 1488, "unexpected field slice")
     case = next(r for r in rows if r["model"] == families[0] and r["world"] == "0"
                 and r["split"] == "atomic_only" and r["item"] == chain["id"])
     check(case["target"] == chain["targets"]["X"] and case["generation"] == chain["generated_X"],
@@ -62,7 +63,8 @@ def roles():
     for split in design:
         print(f"\n{split}   isolated wrong field / all rows   (any error)")
         total = Counter()
-        for model, expected in zip(families, (26, 108, 26) if split == "atomic_only" else (0, 1, 0)):
+        counts_expected = (26, 108, 26, 25) if split == "atomic_only" else (0, 1, 0, 1)
+        for model, expected in zip(families, counts_expected, strict=True):
             group = Counter()
             for s in range(8):
                 counts = by_world[model, s, split]
@@ -72,7 +74,7 @@ def roles():
             check(group["isolated"] == expected, f"{model} {split} word count")
             total += group
         print(f"  {'pooled':18s} {total['isolated']:3d} / {total['n']:4d}   ({total['missed']:3d})")
-        check(total["isolated"] == (160 if split == "atomic_only" else 1), "unexpected word count")
+        check(total["isolated"] == (185 if split == "atomic_only" else 2), "unexpected word count")
 
 
 def probes():

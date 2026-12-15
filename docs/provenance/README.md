@@ -1,7 +1,7 @@
 # Reconciling the archive
 
-This index accompanies the 12 December 2026 Batch A release at
-[8650fcb](https://github.com/johnzfitch/algebraically-closed-interfaces/tree/8650fcb8c4a3bdf72f3c201fcc72a1dbfe5d44a1).
+This index covers the [12 December 2026 release](https://github.com/johnzfitch/algebraically-closed-interfaces/tree/8650fcb8c4a3bdf72f3c201fcc72a1dbfe5d44a1)
+and the [15 December Inkling addition](https://github.com/johnzfitch/algebraically-closed-interfaces/tree/265149a0deed68d783fb8025ec9890c069b9b2ac).
 The [notebook](../STAGE0.md), gate records, predictions and scored reports retain their historical contents.
 These checks compare bytes and recorded hashes. They provide no external timestamp or independent registration.
 
@@ -17,8 +17,8 @@ export. Neither command calls a trainer, changes a historical file or authorizes
 
 ## Line endings
 
-For 105 paths the published Git bytes used LF where the study worktree had CRLF. In 103 files this affected all
-line endings. In two logs it affected selected lines. The current `* -text` attribute preserves committed
+For 107 paths the published Git bytes use LF where the study worktree had CRLF. In 105 files this affects all
+line endings, including the Inkling job list and gate record. In two logs it affects selected lines. The `* -text` attribute preserves committed
 bytes, including earlier normalization.
 
 [line_endings.csv](line_endings.csv) lists the SHA-256 digests of both forms and the one-based line numbers requiring CRLF, or `all`. The exporter verifies both digests and places the reconstructed files in `worktree/`. Examples below give digest prefixes.
@@ -45,7 +45,7 @@ the notebook.
 
 ## Launch history
 
-The [source manifest](../../configs/env/local_source_sha256.json) and seven archived main gate records include
+The [source manifest](../../configs/env/local_source_sha256.json) and seven earlier main gate records include
 two dependencies that differ from the published versions. Restoring CRLF recovers the retention contract. The
 queue helper also changed in substance. The [historical helper](jobs_common.batch-a.py.txt) was reconstructed
 from the original authoring history and checked against the recorded full digest,
@@ -54,9 +54,26 @@ It is supplied as evidence only.
 
 [verify_archive.py](../../analysis/verify_archive.py) checks the recorded source maps using those historical bytes. It also verifies the job-list digests using sorted-key JSON, the same serialization as the launcher. Five historical gates passed and two failed. The two failures were the first Gemma and SmolLM3 attempts on 11 December. Each was followed about 90 seconds later by a passing record for the same job list and job-list digest, and both main queues launched on the passing records. Matching a digest says which files were checked. It leaves the gate outcome unchanged. Any new run requires its own valid gate for the actual source and job list.
 
+The eighth record belongs to the [32 Inkling jobs](../../configs/jobs/main_inkling.json).
+That [gate](../../gate/records/main_inkling_20261211-211839.json) used the later queue helper in the
+repository and the CRLF version of the retention contract. All four signatures passed. The source map,
+job digest and original file bytes are checked separately from the first seven gates.
+
+## Inkling results
+
+The [notebook](../STAGE0.md?plain=1#L721-L774) records the model summary, frozen comparison output and
+the later post hoc analyses. Revision a put a local path in the digest field. Revision b corrected it and
+added check F. Revision c added G and H. The original outputs remain available. Only the
+[revision c source](../../analysis/inkling_posthoc.py) survives in this release. Its digest includes CRLF.
+The [new checks](../../RESULTS.md#inkling-2-mini) leave those records intact.
+
 ## Strict JSON
 
-[results.sha256](results.sha256) selects 44 JSON and JSONL files from the published analysis, including the retained unsuccessful fits and the pre-main Inkling checks. Fourteen files contain 547 nonstandard `NaN` values. They include undefined conditional accuracies, for example a probe accuracy when a world has no model errors in the relevant subset, and undefined quantities in a degenerate mixed-model fit.
+[results.sha256](results.sha256) selects 50 JSON and JSONL files from the published analysis. The six Inkling
+additions cover the summary, per-run table, frozen comparison and all three post hoc outputs. Fourteen earlier
+files contain 547 nonstandard `NaN` values. They include undefined conditional accuracies, for example a probe
+accuracy when a world has no model errors in the relevant subset, and undefined quantities in a degenerate
+mixed-model fit.
 
 The optional `portable/analysis/results/` export serializes those entries as JSON `null`. A missing value
 carries no score. Keep the corresponding denominator or fit warning with it. Strings and numeric zeroes are
