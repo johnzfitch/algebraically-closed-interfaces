@@ -1,6 +1,6 @@
 # How the results were reached
 
-*Zack Fitch · 12 December 2026*
+*Zack Fitch · 12 December 2026 · Updated 15 December 2026*
 
 I started with a question about the interfaces we give language models. If I want a model to use two familiar
 operations together for the first time, how much does it matter that they take and return the same fields? I
@@ -86,3 +86,20 @@ I kept the scope to the model already in the plan. The
 [architecture questions](../analysis/INKLING_QUESTIONS.md) were written before the first main run, using
 measures developed after Batch A. A comparison between these families can motivate a later intervention on loop
 count. This study leaves that intervention open.
+
+## 15 December · A second reading of the Inkling results
+
+After the first analysis, I asked for a fresh reading of the results. I was concerned that writing down
+possible explanations in advance could steer how we interpreted the data. I also asked for the Inkling
+tables and figures to be updated and for the changes to go through a separate review.
+
+The [advance table](../analysis/INKLING_OUTCOMES.md) suggested that a lower average field cost could mean
+easier transfer to a new role. In the [model-by-model comparison](../RESULTS.md#post-hoc-model-by-model),
+Gemma's cost was much higher than the others. The comparisons with Qwen and SmolLM3 were too imprecise to
+settle the direction. The note reports the original prediction, its outcome and the later breakdown
+separately.
+
+I then asked Codex to review the pull request. That check went back to the saved replies, including the
+[programs with eight calls](../analysis/review/inkling/README.md). The counts of substitutions, the
+comparison at fixed length with one held-out pair and the checks of message boundaries came after
+unblinding.

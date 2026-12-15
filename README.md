@@ -7,10 +7,11 @@
 A model knows how to sort a list and how to compute a running total. It has never seen one follow the other.
 Will it write the chain more reliably if both operations use the same field names?
 
-**The pre-specified verdict was inconclusive.** A shared interface reduced the mean generalization gap by
-**1.5, 4.1 and 4.3 percentage points** in Qwen, Gemma and SmolLM3. All three 95% intervals included zero. The
-study set a ten-point threshold for a substantial effect. SmolLM3's upper limit of +10.17 also kept the result
-outside the pre-specified null.
+**The verdict under the pre-specified rule is inconclusive.** Shared names reduced the mean generalization
+gap by **1.5, 4.1 and 4.3 percentage points** in Qwen, Gemma and SmolLM3. All three 95% intervals included zero.
+In [Inkling 2 Mini](#8-the-looped-model), the only looped transformer, the reduction was **16.2 points
+[6.3, 26.0]**. Moving each output name next to its producer recovered just **0.3 points [−11.0, +11.6]**
+on this test. The study required a substantial benefit traceable to that change in at least three models.
 
 A more specific failure turned up after unblinding. Qwen correctly returned `ribet` when asked to sort a list.
 When the next operation needed that result, Qwen changed one word.
@@ -23,11 +24,6 @@ Generated   morab ( kusiv : @ . welad )
 The substituted field belongs to an operation that preceded `morab` **55 times** in training.
 [Inspect the whole program](analysis/review/example.json) or
 [see how often this happened](#5-a-field-in-a-new-role).
-
-A looped model, Inkling 2 Mini, was run afterwards. Its closure estimate was **+16.2 points [+6.3, +26.0]**,
-but its wiring estimate was +0.3 points [−11.0, +11.6], so the data do not trace that difference to wiring. The
-verdict, already fixed by Batch A, does not change.
-[Section 8](#8-the-looped-model) shows why its differences from the other families cannot be credited to looping.
 
 <details>
 <summary>Contents</summary>
@@ -143,27 +139,28 @@ entangled.
 
 ## 3. Models and training
 
-Batch A contains **176 runs**, and Inkling adds 32. Each world uses the same names, graph and test items across arms and
-models. The eight pretrained worlds are also the first eight scratch worlds.
+There were **208 completed runs** across four pretrained families (128 runs) and a scratch control (80).
+Batch A comprised Qwen, Gemma, SmolLM3 and scratch. Inkling followed on the same eight pretrained worlds.
+Within a world all arms and families share the names, graph and test items. The four arms of each family
+also share the training examples. Calibration selected different training sizes across families.
 
 | Model | Training | Base rows | With top-up | Worlds × arms |
 |:---|:---|---:|---:|---:|
 | [Qwen3.5-2B-Base][qwen] | LoRA · local RTX 4090 | 2,000 | 2,555 | 8 × 4 |
 | [Gemma 4 E2B][gemma] | LoRA · Runpod RTX 4090 | 500 | 638 | 8 × 4 |
 | [SmolLM3-3B-Base][smol] | LoRA · Runpod RTX 4090 | 1,000 | 1,279 | 8 × 4 |
-| [Scratch](src/algenv/scratch.py) · 7.5M | Word-level · Runpod RTX 4090 | 1,000 | 1,279 | 20 × 4 |
 | [Inkling 2 Mini][inkling] | LoRA · Tinker service | 2,000 | 2,555 | 8 × 4 |
+| [Scratch](src/algenv/scratch.py) · 7.5M | Word-level · Runpod RTX 4090 | 1,000 | 1,279 | 20 × 4 |
 
 Pilot calibration selected the smallest passing training size for each model. The
 [calibration rule](docs/PLAN.md?plain=1#L422-L432) required at least 97.5% mean Atomic and IID accuracy in each
 arm, a 96% floor for each pilot run and the atomic-only gate.
 
-The three pretrained models used rank-16 LoRA with α = 32, learning rate 0.0002 and ten epochs.
-[The local trainer](src/algenv/train_local.py) used AdamW, a batch of 32, 5% warmup, linear decay and gradient
-clipping at 1. The scratch control has six transformer blocks plus the input representation. It trained for 60
-epochs at 0.0003. [Inkling](#8-the-looped-model) used the same rank, learning rate, batch and schedule through
-[a separate trainer](src/algenv/train_tinker_pipe.py) on Thinking Machines' Tinker service, and is reported
-separately.
+All four pretrained models used rank-16 LoRA, a learning rate of 0.0002, batches of 32 and ten epochs.
+[The local trainer](src/algenv/train_local.py) used α = 32, AdamW, 5% warmup, linear decay and gradient
+clipping at 1. [Inkling's trainer](src/algenv/train_tinker_pipe.py) used the Tinker service with the
+same learning-rate schedule. The scratch control has six transformer blocks plus the input representation.
+It trained for 60 epochs at 0.0003.
 
 ## 4. Primary result
 
@@ -172,25 +169,30 @@ separately.
 | Qwen | +1.542 [−1.419, +4.502] | .2891 | 63 → 8 (−87.3%) |
 | Gemma | +4.125 [−1.422, +9.672] | .0625 | 206 → 86 (−58.3%) |
 | SmolLM3 | +4.292 [−1.589, +10.172] | .0938 | 141 → 39 (−72.3%) |
+| Inkling | +16.167 [+6.296, +26.037] | .0078 | 506 → 123 (−75.7%) |
 | Scratch control | +0.250 [−0.625, +1.125] | .5919 | 116 → 90 (−22.4%) |
 
-The estimates are small on the absolute scale. They coexist with large relative reductions because X already
-made few Pair errors. Each pretrained arm had 2,400 Pair prompts, and each scratch arm had 6,000. Intervals use
-worlds as replicates.
+All four pretrained families passed the gate. Each pretrained arm had 2,400 Pair prompts and each scratch
+arm had 6,000. The intervals use worlds as replicates. With few errors in X, even a small absolute change can
+give a large relative reduction. In Qwen, for example, 55 fewer errors in 2,400 attempts amounts to an 87% reduction.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/fig1-contrasts-dark.png">
-  <img src="docs/figures/fig1-contrasts-light.png" alt="All four closure intervals cross zero. Wiring is negative on average in every family. The pipe contrast is largest in SmolLM3 and scratch.">
+  <img src="docs/figures/fig1-contrasts-light.png" alt="Only Inkling clears ten points of closure. Its wiring interval spans zero. The wiring intervals for Qwen and scratch lie below zero.">
 </picture>
 
-**Figure 1.** Paired differences and 95% t intervals. The closure panel uses a finer horizontal scale. Shading
-marks the ±10 interval criterion for the null. The estimate must also fall strictly between −5 and +5. The
-dashed line marks the +10 support threshold. The hollow triangle denotes the control.
+**Figure 1.** Paired differences and 95% t intervals. The shaded band marks the ±10 interval criterion for the
+null. The dashed line marks the +10 closure threshold for support. The hollow triangle denotes scratch.
 
-U had the smallest mean gap in every family. L had a larger mean gap than X in all four. The X − L interval lay
-below zero in Qwen and scratch and included zero in Gemma and SmolLM3. This ordering runs against the
-prediction that cross-step wiring drives the Pair gap. No family reached the threshold for attributing the gap
-to vocabulary under the plan.
+**Why inconclusive?** Qwen and Gemma met the null criteria. SmolLM3's upper limit was +10.172, just beyond
+the boundary. Inkling's estimate alone exceeds the five-point null limit. No model met all the
+support criteria.
+
+U had the smallest mean gap in every family. In Batch A the gap was larger in L than X. In Inkling, X and L
+had nearly the same mean gap (21.0 and 20.7 points). The wiring estimate accounts for **2.1%** of Inkling's
+closure estimate, far below the required two-thirds. This falls in [PLAN's vocabulary-load category](docs/PLAN.md?plain=1#L242-L251).
+That label describes the point estimates. The wiring interval is wide and moving the field in L also changes
+the syntax and the prefix before the next name.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/fig2-gaps-dark.png">
@@ -201,18 +203,18 @@ to vocabulary under the plan.
 arm. Figure 1 takes the paired differences within worlds before averaging.
 [All gaps, intervals and sign counts](RESULTS.md#primary-estimates).
 
-**Post hoc average.** Averaging the three pretrained effects within each shared world gives
+**Post hoc average for Batch A.** Averaging the Qwen, Gemma and SmolLM3 effects within each shared world gives
 **+3.32 [+0.80, +5.84]** points, positive in seven of eight worlds. This answers a different question from
 requiring a substantial effect in three families.
 
 ### Why does the pipe arm lose ground?
 
-P had a larger mean gap than U in all four families. Gemma's estimate was only +0.71 points with a wide
+P had a larger mean gap than U in all five families. Gemma's estimate was only +0.71 points with a wide
 interval. To locate the penalty, supply the correct program prefix and ask whether the greedy prediction is
 right at every subtoken of the next operation's name. Compare the error rate at the held-out Pair junction with
 the rate at both IID junctions, then subtract U's gap from P's.
 
-This gives **+5.83, +0.52 and +13.96** points in the three pretrained families, close to the corresponding
+This gives **+5.83, +0.52, +13.96 and +10.10** points in Qwen, Gemma, SmolLM3 and Inkling, close to their
 whole-program effects. Much of the penalty is already visible at a name boundary. Greedy generation follows the
 correct prefix until its first error, so these measurements overlap by construction. This decomposition leaves
 open whether extra output tokens help or whether the model responds to some other feature of the format.
@@ -242,14 +244,16 @@ match.
 | Qwen | 26 / 288 | 0 / 1,200 |
 | Gemma | 108 / 288 | 1 / 1,200 |
 | SmolLM3 | 26 / 288 | 0 / 1,200 |
-| **Total** | **160 / 864** | **1 / 3,600** |
+| Inkling | 25 / 288 | 1 / 1,200 |
+| **Total** | **185 / 1,152** | **2 / 4,800** |
 
-The denominator includes every answer in each group. Gemma contributes 108 of the 160 cases. Different
-operations and different training histories remain in the two groups.
-[Inspect the selection and counting rule](analysis/review/README.md#counting-a-substitution).
+The denominator includes every answer in each group. Gemma contributes 108 of the 185 cases. The two groups
+contain different operations with different training histories. The [Batch A examples](analysis/review/README.md#counting-a-substitution)
+and [Inkling examples](analysis/review/inkling/README.md#fields-and-eight-call-programs) use the same prompts.
+Repeated observations within a world are dependent.
 
-Including two-call programs gives 72 first-position prompts per world. Exact match over the three pretrained
-families was **72.5% in X, 94.2% in U and 92.3% in L**. Given a correct first name in X, the next name was
+Including two-call programs gives 72 first-position prompts per world. Exact match over the three Batch A
+pretrained families was **72.5% in X, 94.2% in U and 92.3% in L**. Given a correct first name in X, the next name was
 right in 543/546 Qwen cases, 508/537 Gemma cases and 531/541 SmolLM3 cases.
 
 <picture>
@@ -257,7 +261,7 @@ right in 543/546 Qwen cases, 508/537 Gemma cases and 531/541 SmolLM3 cases.
   <img src="docs/figures/fig3-atomic-only-light.png" alt="Atomic-only-first exact match varies across worlds. For X, the matched output word has much higher loss in the next call than in a standalone return. The shaded Pair reference uses different primitives.">
 </picture>
 
-**Figure 3.** Small dots are worlds and larger symbols are means. A shows whole-program accuracy. B shows
+**Figure 3.** Batch A only. Small dots are worlds and larger symbols are means. A shows whole-program accuracy. B shows
 negative log probability in nats, summed over the output word's subtokens under a correct prefix. The first two
 groups match the same primitive and instruction wording. The shaded Pair reference uses the other 27
 primitives. The loss scale is logarithmic.
@@ -267,12 +271,14 @@ primitives. The loss scale is logarithmic.
 | Qwen | 0.00003375 | 0.412 | +0.411 [+0.021, +0.801] |
 | Gemma | 0.00000538 | 3.345 | +3.351 [+1.326, +5.376] |
 | SmolLM3 | 0.00003715 | 0.330 | +0.329 [+0.030, +0.627] |
+| Inkling | 0.00000384 | 0.285 | +0.282 [+0.044, +0.521] |
 | Scratch | 0.00046312 | 0.00214 | +0.00133 [+0.00050, +0.00216] |
 
 For each arm, subtract the matched standalone loss from the loss on the first output in a chain. Subtract the
 same change on ordinary Pair items with an unseen first junction. The final column compares that adjusted cost
 in X with L, where the producer names its own field.
-[All 19,536 matched observations](analysis/review/README.md#matching-a-field) are available.
+The release includes [19,536 original matches](analysis/review/README.md#matching-a-field) and
+[3,552 Inkling matches](analysis/review/inkling/README.md#fields-and-eight-call-programs).
 
 The adjusted difference was positive in all eight worlds of each pretrained family. Scratch also had a small
 positive difference in all 20 worlds, though none of its 319 failures began with a classified field error. A
@@ -281,14 +287,15 @@ change in probability need not change the greedy answer.
 
 ## 6. What a probe can recover
 
-*Exploratory. Hidden states were saved for IID and Pair. They cannot directly explain the atomic-only errors in §5.*
+*Exploratory. The saved hidden states cover IID and Pair in Batch A. They cannot explain individual
+atomic-only failures directly. Inkling has no hidden-state probes.*
 
 At a held-out junction, a common wrong answer was an operation that had followed the previous one in training.
 For instance, Qwen X produced a trained successor on **40 of 53 wrong names** at that junction. It failed on 63
 whole programs. The graph's two trained successors out of 26 possible operations describe training coverage.
 They supply no empirical chance rate for the model's errors.
 
-Could a simple readout recover the requested operation when the model missed it? For each model, arm, world and
+Could a simple readout recover the requested operation when the model missed it? For each Batch A model, arm, world and
 sampled layer, a [separate classifier](analysis/explore_probes.py) learned from the hidden state just before a
 name under the correct prefix. Each fit standardized the inputs, used 64 principal components and fit logistic
 regression on 200 junctions in 100 IID programs. Evaluation used the held-out junctions of 100 Pair programs
@@ -344,7 +351,7 @@ rescue and reverse impairment would implicate that component. This intervention 
 | P9 · Later fitting predicts more failures | Miss | Miss | — |
 | **Met / scored** | **2 / 9** | **4 / 9** | **2 / 5** |
 
-P2 and P4 transferred to both other pretrained families. P1 missed in Gemma's pipe arm despite a positive
+P2 and P4 transferred to Gemma and SmolLM3. Inkling was outside this scorecard. P1 missed in Gemma's pipe arm despite a positive
 average difference. The wording trend also appeared in scratch, where P4 was outside the five scored
 predictions. For P6, Gemma L reached 57/86 but X reached only 33/68. SmolLM3 would have passed one layer
 earlier. The [fixed-layer counts and sensitivity check](RESULTS.md#readouts-and-predictions) retain the
@@ -352,12 +359,14 @@ original score.
 
 ## 8. The looped model
 
-I chose to run **Inkling 2 Mini** for the architecture comparison even though the primary verdict was already
-determined. All 32 main runs finished on 14 December 2026 with the same worlds, arms and test items as the
-other families. A Windows restart interrupted one run. It was repeated from step zero in a new attempt folder,
-and the partial attempt is kept.
+I chose to run **Inkling 2 Mini** because it was the only looped transformer in the study. The primary verdict
+was already determined. The pipe format offers a concrete test. Does a model that reuses its internal layers
+pay a smaller penalty when there are very few written tokens between operations?
 
-[Thinking Machines](https://thinkingmachines.ai/news/inkling-2-mini/) describes 24 stored layers. The middle twelve run three times per token with shared weights, giving 48 layer applications. [Goodfire](https://www.goodfire.com/research/interpreting-inkling-2-mini/) examines information flow through those passes. Here the behavioral question is whether the model responds differently when the *written* program leaves fewer tokens between operations.
+[Thinking Machines](https://thinkingmachines.ai/news/inkling-2-mini/) describes 24 stored layers. The middle
+twelve run three times per token with shared weights, giving 48 layer applications.
+[Goodfire](https://www.goodfire.com/research/interpreting-inkling-2-mini/) examines how information moves
+between those passes. This experiment measures behavior at the output.
 
 ```mermaid
 flowchart LR
@@ -366,116 +375,109 @@ flowchart LR
     B -->|"After pass 3"| C["Layers 19–24"]
 ```
 
-[Three questions](analysis/INKLING_QUESTIONS.md) were recorded before the first Inkling main run. Their measurements came from exploring Batch A.
+### Two predictions across eight shared worlds
 
-1. Is Inkling's correct-prefix pipe penalty smaller than the three-family mean in most shared worlds?
-2. Is the adjusted X − L loss for a field in a new role positive within Inkling in most worlds?
-3. How do exact match and failure classes change from four to eight calls?
+The [questions](analysis/INKLING_QUESTIONS.md) were recorded before the Inkling runs using measures developed
+after seeing Batch A. Each comparison pairs Inkling with the mean of Qwen, Gemma and SmolLM3 **in the same
+world**. The [reporting note](docs/INKLING.md) defines a majority as at least five worlds.
 
-The [reporting note](docs/INKLING.md) separates those predictions from differences in means. An
-[outcome table](analysis/INKLING_OUTCOMES.md) written before the runs offered a reading for each pattern. Applied as written, it
-would select the row for a comparable Q1 and a reduced Q2. The reduced Q2 depends on a three-family mean that
-Gemma dominates, as shown below, so I do not use the table's readings.
-
-### Within Inkling
-
-Inkling passed the same gate as the other families, with Atomic and IID at 99.7% or higher in every arm. The
-planned contrasts use worlds as replicates.
-
-| Contrast | Inkling, points [95% CI] | Exact p | + / − / tie |
-|:---|---:|---:|---:|
-| **Closure · X − U** | **+16.167 [+6.296, +26.037]** | .0078 | 8 / 0 / 0 |
-| Wiring · X − L | +0.333 [−10.969, +11.635] | .9609 | 5 / 3 / 0 |
-| Vocabulary · L − U | +15.833 [+3.943, +27.724] | .0234 | 7 / 1 / 0 |
-| Brevity · P − U | +10.208 [−3.439, +23.856] | .0938 | 6 / 2 / 0 |
-
-U generalized best to an unseen junction. L and X had nearly the same mean gap, 20.7 and 21.0 points, but their
-world-by-world difference ranged from −26 to +14 points and is unresolved. Closure met the size and interval
-conditions for support. The plan also required wiring to account for at least two thirds of it, and the wiring
-estimate is 2% of it. **Inkling meets neither the support nor the null conditions.** The study verdict was
-already fixed as inconclusive.
+| Question | Prediction | Observed |
+|:---|:---|:---|
+| Q1 · Does the pipe penalty shrink? | Inkling's P − U next-name penalty is below the three-family mean in most worlds. | **4 of 8** below. Miss. |
+| Q2 · Does a field still cost more in a new role? | The adjusted X − L field loss is positive within Inkling in most worlds. | **8 of 8** positive. Met. |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/fig5-inkling-contrasts-dark.png">
-  <img src="docs/figures/fig5-inkling-contrasts-light.png" alt="Inkling's closure and vocabulary intervals lie above zero. Its wiring estimate is near zero, while Qwen's is near minus sixteen. Brevity intervals overlap across models.">
+  <img src="docs/figures/fig5-inkling-contrasts-light.png" alt="Eight paired worlds. Inkling has the smaller next-name penalty in four. Its field cost is positive in all eight and lower than the comparison mean in seven.">
 </picture>
 
-**Figure 5.** Paired differences and 95% t intervals over eight worlds. The shaded row is Inkling. The other
-rows repeat Figure 1. Comparing which intervals exclude zero is not a test of a difference between models.
+**Figure 5.** Each line connects observations in the same world. Q1 compares the two markers. Q2 asks whether
+Inkling's own value is positive. The second panel uses a logarithmic scale.
 
-### Compared with the other families
+Inkling's pipe penalty was **+10.10 points**. The paired difference from the other three averaged **+3.33
+[−8.50, +15.16]**. Its field cost was **+0.28 [+0.04, +0.52] nats**, **1.08 nats lower** on average than
+the comparison mean (difference −1.08 [−1.89, −0.27]). A cost can persist and still be smaller.
 
-> [!NOTE]
-> The comparison against the three-family mean was specified before the runs. Everything from the second
-> paragraph onward, including the model-by-model differences, was computed after the results were read.
+The [advance outcome table](analysis/INKLING_OUTCOMES.md) calls this combination “Q1 comparable, Q2 reduced”
+and suggests easier transfer across roles alongside continued reliance on an explicit scaffold. Two details
+limit that reading. The Q1 interval allows substantial differences in either direction. And the three-family
+mean for Q2 combines very different starting points.
 
-The planned comparison subtracts the mean of Qwen, Gemma and SmolLM3 from Inkling within each world. For the
-correct-prefix pipe penalty, the difference was **+3.33 [−8.50, +15.16]** points with four worlds on each side.
-The prediction that Inkling would be lower in at least five worlds was not met. The field cost was positive
-within Inkling in all eight worlds, **+0.28 [+0.04, +0.52]** nats, as predicted. Against the three-family mean
-it was **−1.08 [−1.89, −0.27]** nats.
+### Which families differ?
 
-That mean mixes training sizes. Calibration chose 500 base rows for Gemma, 1,000 for SmolLM3, and 2,000 for Qwen
-and Inkling. Compared model by model, Inkling's field cost differs from Gemma's (−3.07 [−5.16, −0.98]) but not
-from Qwen's (−0.13 [−0.64, +0.39]) or SmolLM3's (−0.05 [−0.46, +0.36]). The same holds for the greedy error
-rate at that field. **The lower field cost is a difference from Gemma, not from the open models generally.**
+*Post hoc comparisons after reading the Inkling results.*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/fig6-inkling-pair-field-dark.png">
-  <img src="docs/figures/fig6-inkling-pair-field-light.png" alt="Inkling's X arm scores well below Qwen's X on held-out pairs, while the L arms are similar. Inkling's field cost overlaps Qwen's and SmolLM3's and lies well below Gemma's.">
+  <img src="docs/figures/fig6-inkling-pair-field-light.png" alt="Inkling X scores below Qwen X on Pair. Mean field costs are 0.28 nats for Inkling, 0.41 for Qwen, 3.35 for Gemma and 0.33 for SmolLM3.">
 </picture>
 
-**Figure 6.** (A) Exact match on Pair for each world, with arm means and 95% t intervals. (B) Field cost per
-world on a log scale. The larger marker is the geometric mean. Every world value is positive.
+**Figure 6.** Pair exact match (A) and adjusted field loss (B). Small dots are worlds. The larger markers
+and bars show arithmetic means and 95% t intervals. B displays the estimates on a log scale.
 
-Qwen is the only family trained on the same amount of data. Against Qwen, Inkling's closure was higher by
-**+14.6 [+6.5, +22.8]** points in all eight worlds. Most of that comes from one arm. Inkling's X scored
-**18.5 points lower** on Pair (8 of 8 worlds). Its L differed from Qwen's by −2.4 [−15.8, +11.0], which is
-unresolved. Qwen's X had a mean gap close to its U. Inkling's X had a mean gap close to its L. These data do not
-say why.
+Gemma's field cost was 3.35 nats, compared with 0.41 for Qwen and 0.33 for SmolLM3. Inkling's paired
+differences were **−3.07 [−5.16, −0.98]** against Gemma, **−0.13 [−0.64, +0.39]** against Qwen and
+**−0.05 [−0.46, +0.36]** against SmolLM3. The latter two comparisons leave the direction unresolved.
 
-The errors themselves look like the other families' errors. When Inkling wrote the wrong operation right after
-an unseen junction, the substitute had followed the previous operation in training 66% to 89% of the time,
-depending on arm. Qwen ranged from 75% to 91%.
+Qwen and Inkling shared the same 2,000 base training rows. Inkling's closure estimate exceeded Qwen's in
+all eight worlds, by **14.6 points [6.5, 22.8]** on average. The largest arm difference was in X, where
+Inkling scored **18.5 points lower** on Pair. In L the difference was −2.4 [−15.8, +11.0]. Inkling often
+substituted a familiar successor. In X, 355 of 483 wrong names at the held-out junction had followed the
+previous operation in training. [Counts for all arms](RESULTS.md#trained-successors).
 
-### Longer programs
+### Q3 · What happens as programs get longer?
+
+Training used one to three operations. The length question specified no direction. At eight calls with every
+adjacent pair familiar, Inkling still wrote **97.6%** of pipe programs exactly. The other models reached
+51.9% (Qwen), 3.5% (Gemma) and 53.0% (SmolLM3).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/fig7-inkling-depth-dark.png">
-  <img src="docs/figures/fig7-inkling-depth-light.png" alt="Inkling stays above 85% at eight operations in U, L and P, and falls to 57% in X. The open families fall much faster in every arm.">
+  <img src="docs/figures/fig7-inkling-depth-light.png" alt="Exact match at four to eight calls. With familiar pairs Inkling P stays above 97% while X falls to 57%. With one unfamiliar pair P ends at 80% and X at 38%.">
 </picture>
 
-**Figure 7.** Exact match on the Depth split by program length, averaged over eight worlds.
+**Figure 7.** Each point averages 100 prompts per world across eight worlds. A shows the planned Depth
+comparison. B adds the Depth + Pair split after unblinding. The splits use different prompts.
 
-Training used programs of one to three operations. At eight, Inkling still wrote 87.6% of U programs, 91.0% of
-L and 97.6% of P exactly. Qwen reached 22.1%, 2.1% and 51.9%. Qwen's misses divided between ending the program
-early with an end token and writing a wrong operation. Inkling's X fell to 56.6%, and 31% of its X answers at that length went wrong first at a
-field or reference. No correct program needed more than 102 tokens, so the 128-token generation limit did not
-cut off any correct answer.
+**Length and novelty separate in P.** At the same eight-call length, Inkling P scored 781/800 with all
+pairs familiar and 637/800 with one held out. The difference was **18.0 points [7.1, 28.9]**, positive in
+every world. Strong performance on long chains of familiar pairs coexisted with difficulty at a new junction.
 
-### What this does and does not show
+**A different error in X.** At eight calls on Depth, L scored 728/800 and X scored 453/800. That is a
+**34.4-point [12.7, 56.0]** advantage for L, positive in all eight worlds. This post hoc comparison measures
+accuracy on long programs. The primary wiring contrast measures a difference of gaps at three calls.
 
-Inkling differs from the other families in more than looping. It has 26.4B total parameters with 3.4B active,
-is chat-trained and ran through a separate training service with its own LoRA implementation. Any of these could produce the differences above. The study cannot attribute them to
-the repeated layers. A fixed-weight change in pass count would be needed for that.
+Of 347 X failures, 248 began with a field or reference error. In **167** the model wrote the current call's
+own output field where the previous call's field belonged. In **49** this was the only word wrong. In world 1,
+item `depth-0404`, the seventh call `majif` produces `mimaz`. The last call `kobiv` produces `tasom`.
 
-**Every Inkling answer on the IID, Pair and atomic-only splits opened with the trained message header**, so the
-header-matched population equals the full set and adds nothing. A vocabulary check on all 64,640 decoded answers found two with English prose.
-Other unexpected words were invented names or plain-English operation names written where a name belonged.
-[All Inkling tables](RESULTS.md#inkling-2-mini).
+```text
+Expected    kobiv ( peloj : @ . mimaz ) ; return @ . tasom
+Generated   kobiv ( peloj : @ . tasom ) ; return @ . tasom
+```
+
+[Inspect all 800 programs](analysis/review/inkling/README.md#fields-and-eight-call-programs) ·
+[Full curves, first errors and adjacent changes](RESULTS.md#length)
+
+### What would isolate looping?
+
+Inkling also differs in scale, expert routing, chat training and the service used to fit its adapters.
+The comparisons identify behaviors worth testing. To isolate pass count, one could evaluate the same
+variable-loop checkpoint at several depths with weights, prompts and decoding fixed. The
+[original questions](analysis/INKLING_QUESTIONS.md) leave that intervention for another study.
 
 ## 9. Limitations
 
 - **Scope.** These are synthetic chains with explicit instructions. Real tools can require planning, intermediate observations and recovery from errors. The study tested one coverage level.
 - **Precision.** Eight worlds per pretrained family give wide intervals. Several prompts share each IID chain. The pooled analyses retain eight independent world units. A large count of prompts does not resolve the uncertainty across worlds.
-- **Models.** The scratch network has 7.5M parameters and a word-level tokenizer. [Gemma's model card][gemma] distinguishes 2.3B effective parameters from 5.1B including embeddings. [Inkling][inkling] has 26.4B total and 3.4B active, uses expert routing and is chat-trained through a separate service.
+- **Models.** The scratch network has 7.5M parameters and a word-level tokenizer. [Gemma's model card][gemma] distinguishes 2.3B effective parameters from 5.1B including embeddings. [Inkling][inkling] has 26.4B total and 3.4B active, uses expert routing and is a chat model fine-tuned here through a separate service.
 - **Mechanism.** The field and probe observations concern different examples. Different syntax, training exposure and readout transfer all remain plausible explanations. The exploratory cuts have had no independent replication.
 
 ## 10. How the study was run
 
 I asked for the raw Qwen data to be examined after its primary analysis. That led to the predictions tested on
 the other families. The [notebook](docs/STAGE0.md?plain=1#L568-L594) records the scripts and the 95% arm-mean
-interpretation **after Qwen and before the other three main blocks were opened**. Gemma X world 5 had IID
+interpretation **after Qwen and before Gemma, SmolLM3 and scratch were opened**. Gemma X world 5 had IID
 accuracy of 92.3%. Applying the gate to every individual run also gives an inconclusive verdict.
 
 The calibration selector used Atomic and IID. The [process record](RESULTS.md#process-and-corrections)
@@ -487,10 +489,15 @@ The planned mixed logistic fit was unusable on Qwen under both fitting methods. 
 separate [log-odds check](analysis/results/decision_20261212/logit_check.txt) kept 14 of 16 signs. The
 exceptions were Gemma's pipe contrast and scratch closure. Ceiling sensitivity remains a limitation.
 
-A second implementation checked **355,520 final generations** against the raw archive. It reproduced the
-recorded normalized program scores. Across 16,831 comparisons, six sign-count discrepancies traced to a single
-exact tie in Gemma. [The audit and corrections](RESULTS.md#process-and-corrections) describe that tie and a
-separate tokenization discrepancy.
+A second implementation checked **420,160 final generations** against the retained data, including
+**64,640 Inkling replies**. It recovered the normalized program scores. The
+[Batch A audit](RESULTS.md#process-and-corrections) explains one exact tie in Gemma that affected six
+sign counts and a separate tokenization discrepancy.
+
+The [Inkling reply audit](RESULTS.md#answers-and-headers) found four two-message replies and one incomplete
+reply. Reading only the final message changed four error labels and no exact scores. The saved sequences
+contain no marked thinking channel. The trainer check and one interrupted run are documented under
+[departures](RESULTS.md#departures).
 
 ## 11. Reproducing
 
@@ -500,9 +507,9 @@ From the repository root, with Python 3.11 or later and no additional packages, 
 python -B analysis/verify.py
 ```
 
-The final line should read `Batch A verified. PLAN verdict: inconclusive.` This recalculates the primary
-estimates from 176 per-run rows, checks the published examples and losses and verifies historical file
-identities. It reads no model weights and writes no results.
+The final line should read `Batch A and Inkling verified (208 runs). PLAN verdict: inconclusive.`
+This command recalculates the primary estimates from 208 per-run rows, checks both gate readings,
+recounts the released cases and verifies historical file identities. It reads no weights and writes no files.
 
 [Reproduction guide](docs/REPRODUCING.md) · [Case tables and definitions](analysis/review/README.md) · [Archive hashes and portable JSON](docs/provenance/README.md) · [Original report at unblinding](analysis/results/decision_20261212/REPORT.md)
 
@@ -518,11 +525,9 @@ alternatives.
 
 Large language models were used throughout.
 
-- **Claude Code** ran the training and evaluation and maintained the notebook. Claude Fable 5.2 drafted the plan, wrote the main analysis and predictions, and produced the report at unblinding. Claude Opus 5.5 implemented the generator and trainers, drafted the original research note and figures, and wrote the Inkling comparison. After the Inkling results
-  were in, I asked for them to be reviewed again without the pre-written outcome readings. Claude Opus 5.5 wrote
-  the [post hoc checks](analysis/inkling_posthoc.py), the Inkling figures and the Inkling results in Section 8.
+- **Claude Code** ran the training and evaluation and maintained the notebook. Claude Fable 5.2 drafted the plan, wrote the main analysis and predictions, and produced the report at unblinding. Claude Opus 5.5 implemented the generator and trainers, drafted the original note and figures, and wrote the Inkling comparison. After seeing the Inkling results I asked for a fresh interpretation independent of the advance outcome table. Opus wrote the [post hoc checks](analysis/inkling_posthoc.py) and the initial Inkling figures and text.
 - **ChatGPT Deep Research and Claude Fable 5.2 Research** produced the two background literature reviews. **Gemini** reviewed the plan in two rounds. The [change history](docs/PLAN.md?plain=1#L500-L534) identifies the adopted suggestions.
-- **OpenAI Codex** independently checked the retained outputs, proposed the correct-prefix name and field-loss measures, and matched individual generations and probe predictions. At my request it also drafted this revision, rebuilt the figures and wrote the offline verification tools and tests.
+- **OpenAI Codex** independently checked retained outputs, proposed the correct-prefix name and field-loss measures, and matched individual generations and probe predictions. It audited the Inkling messages, recounted trained successors and added the eight-call comparisons and field examples. It also revised the note and figures and wrote the offline verification tools and tests.
 
 Responsibility for the content, and for any error that remains, is mine.
 
