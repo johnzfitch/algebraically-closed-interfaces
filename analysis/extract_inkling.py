@@ -173,16 +173,39 @@ def common_config(run, arm, seed):
     return cfg
 
 
+def capped_replies(tasks, answers, family, arm, seed):
+    """Check the actual decoded length, independent of the number of target tokens."""
+    cap = LIMIT if family == INKLING else 128
+    for split in ("depth", "depth_pair"):
+        for task, gen in zip(tasks[split], answers[split], strict=True):
+            if gen["hit_eos"]:
+                continue
+            require(gen["n_gen_tokens"] == cap, gen["id"])
+            yield dict(model=family.label, seed=seed, arm=arm, split=split, item=task["id"],
+                       tokens=cap, target_words=len(task["targets"][arm].split()),
+                       generated_words=len(gen["gen_text"].split()), first=gen["first_error"]["cls"])
+
+
+def three_call_roles(tasks, answers, seed):
+    """Use exactly the same three-call selection as the original X case table."""
+    for split, key in (("atomic_only", "atomic_pos"), ("pair", "heldout_pos")):
+        for task, gen in zip(tasks[split], answers[split], strict=True):
+            if task["depth"] == 3 and task[key] == [0]:
+                require(task["heldout_pos"] == [0], task["id"])
+                yield dict(model=INKLING.model, world=seed, split=split, item=task["id"],
+                           target=task["targets"]["X"], generation=gen["gen_text"])
+
+
 def extract(study, out, renderer=None):
     require(not out.exists(), "Choose a new output directory")
     counts_by_world, fields, messages, exceptions, depth = [], [], [], [], []
-    configs = []
+    configs, capped, roles = [], [], []
     for family in (INKLING, *FAMILIES[:3]):
         grid = per_run(family, RESULTS / family.main / "summary.json")
         for seed in range(8):
             base = study / "data/exp1" / f"seed{seed}"
             world = World.from_json((base / "world.json").read_text(encoding="utf8"))
-            splits = SIZES if family == INKLING else ("pair", "atomic_only")
+            splits = SIZES if family == INKLING else ("pair", "atomic_only", "depth", "depth_pair")
             tasks = {s: lines(base / "k2" / f"test_{s}.jsonl") for s in splits}
             for arm in "ULXP":
                 row = grid[arm, seed]
@@ -201,6 +224,9 @@ def extract(study, out, renderer=None):
                     require(sum(x["exact"] for x in answers[split]) == round(row[f"{split}.exact"] * SIZES[split]),
                             f"Run score differs for {run} {split}")
                 counts_by_world.append(counts(folder, base, tasks, answers, world, family, seed, arm))
+                limited = list(capped_replies(tasks, answers, family, arm, seed))
+                require(len(limited) == row["n_not_eos"], "Unexpected missing stop outside depth splits")
+                capped.extend(limited)
                 if family != INKLING:
                     continue
                 require(step == 800, "Wrong Inkling checkpoint")
@@ -208,6 +234,7 @@ def extract(study, out, renderer=None):
                 if arm in "LX":
                     fields.extend(field_observations(folder, tasks, answers, seed, arm))
                 if arm == "X":
+                    roles.extend(three_call_roles(tasks, answers, seed))
                     # Include every success and every failure at this length.
                     for task, answer in zip(tasks["depth"], answers["depth"], strict=True):
                         if task["depth"] == 8:
@@ -222,10 +249,13 @@ def extract(study, out, renderer=None):
     require(len(configs) == 32 and all(c == configs[0] for c in configs), "Inkling settings differ")
     require((len(counts_by_world), len(messages), len(fields)) == (128, 224, 3552), "Unexpected coverage")
     require(len(depth) == 800, "Incomplete eight-call X set")
+    require(len(roles) == 1488, "Incomplete three-call X set")
     out.mkdir(parents=True, exist_ok=False)
     write(out / "by_world.csv", counts_by_world)
     write(out / "fields.csv.gz", fields)
     write(out / "depth8_X.csv.gz", depth)
+    write(out / "role_cases.csv.gz", roles)
+    write(out / "limits.csv.gz", capped)
     write(out / "messages.csv", messages)
     store(out / "exceptions.json", (json.dumps(exceptions, indent=2) + "\n").encode())
 

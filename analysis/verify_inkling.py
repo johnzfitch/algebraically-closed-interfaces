@@ -264,7 +264,30 @@ def check_eight_call_fields(tables):
     print(f"Eight-call X: {own} first errors use the current output, {isolated} as the sole change.")
 
 
+def check_limits(grids):
+    rows = check_cases.read("inkling/limits.csv.gz",
+                            "57440e90788e606ba5466d17a53b9a7d0c5adf4f61046fd088da0ac2dac5f2e5")
+    by_run, totals, keys = Counter(), Counter(), set()
+    extra = []
+    for row in rows:
+        key = row["model"], row["arm"], int(row["seed"])
+        item = key + (row["split"], row["item"])
+        require(item not in keys and row["split"] in ("depth", "depth_pair"), item)
+        require(int(row["tokens"]) == (132 if key[0] == "Inkling" else 128)
+                and row["first"] == "unparseable", item)
+        keys.add(item)
+        by_run[key] += 1
+        totals[key[0], row["split"]] += 1
+        extra.append(int(row["generated_words"]) - int(row["target_words"]))
+    require(by_run == Counter({(m, a, s): grids[m][a, s]["n_not_eos"]
+                               for m in ["Inkling", *MODELS] for a, s in product(ARMS, SEEDS)}),
+            "Generation limit counts")
+    require(len(rows) == 1117 and min(extra) == 22, "Generation limit lengths")
+    print("At limit and already longer than target:", dict(totals))
+
+
 def check_depth(grids, depth):
+    check_limits(grids)
     check_eight_call_fields(depth["Inkling"]["X"])
     require(set(depth) == {"Inkling", *MODELS}, "Depth families")
     for model, arms in depth.items():

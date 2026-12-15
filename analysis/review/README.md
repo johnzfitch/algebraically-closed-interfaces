@@ -45,7 +45,7 @@ The check runs with Python's standard library. From the repository root use
 python -B analysis/verify.py
 ```
 
-For the two case tables alone use `python -B analysis/review/check_cases.py`. Reading a compressed CSV requires
+For just the three-call and probe cases use `python -B analysis/review/check_cases.py`. Reading a compressed CSV requires
 only `gzip.open(path, "rt", encoding="utf8", newline="")` and `csv.DictReader`.
 
 [extract_review.py](../extract_review.py) records how to rebuild the tables. It needs the original study archive, NumPy and the independent probe fits. The release does not include the full generation archive, token arrays or activations. These extracts support recounting specific observations. They cannot reproduce the training, refit a probe or establish a causal mechanism.

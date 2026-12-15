@@ -11,7 +11,9 @@ original attempts. The [verifier](../../verify_inkling.py) uses the files here a
 |---|---:|---|
 | [by_world.csv](by_world.csv) | 128 | Four pretrained models × eight worlds × four arms. Atomic-only first-position exact counts, correct-prefix name errors and a partition of all 300 Pair generations. |
 | [fields.csv.gz](fields.csv.gz) | 3,552 | Each Inkling X and L field at the first junction and its standalone reference, including successes. Each world and arm contributes 72 atomic-only and 150 ordinary Pair examples. |
+| [role_cases.csv.gz](role_cases.csv.gz) | 1,488 | The same three-call X prompts as in [the earlier table](../role_cases.csv.gz), with Inkling generations. The verifier checks target identity across all four families. |
 | [depth8_X.csv.gz](depth8_X.csv.gz) | 800 | Every eight-call Inkling X target and generation on Depth. Includes the first error category and zero-based step when present. |
+| [limits.csv.gz](limits.csv.gz) | 1,117 | Every pretrained generation without a stop token. All are on Depth or Depth + Pair. Includes the token limit reached and both whitespace word counts. |
 | [messages.csv](messages.csv) | 224 | Each Inkling world, arm and split. Saved lengths include message framing. |
 | [exceptions.json](exceptions.json) | 5 | All exceptions to a single complete message. Each entry gives the task, length, target, text parts when complete and scores for the original and last-message readings. |
 
@@ -40,6 +42,10 @@ by operation, wording, arm and world. See [how fields are matched](../README.md#
 `greedy_error` flags a non-greedy target token at that field under the correct prefix. `first_field` flags
 the corresponding first error in the generated program. It refers to the producer's local output for L or
 the next call's reference for X. Both denominators include all selected items.
+
+[check_cases.py](../check_cases.py) applies the [one-word test](../README.md#counting-a-substitution) to
+each three-call program. The original three families contribute 160 substitutions in 864 atomic-only cases
+and one in 3,600 ordinary Pair cases. Inkling adds 25 in 288 and one in 1,200 respectively.
 
 In eight-call X, split the target and generation on whitespace. For call `s` from 1 through 7 (zero-based),
 the previous field is at word `9*s + 4` (also zero-based). The current call's output is nine words later in the
