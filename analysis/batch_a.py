@@ -23,6 +23,9 @@ class Family:
     worlds: int = 8
 
 
+# The historical selector takes only the initial four releases. The later
+# Inkling result has a service metadata warning checked separately.
+INKLING = Family("Inkling", "inkling-2-mini", "main_inkling_20261214-160927", "inkling_main_20261215")
 FAMILIES = (
     Family("Qwen", "qwen3.5-2b-base", "main_qwen_gc_20261211-031733", "explore_qwen_20261211"),
     Family("Gemma", "gemma-4-e2b", "main_rp_gemma_20261211-181122", "explore_gemma_20261212"),

@@ -1,4 +1,4 @@
-"""Offline check of the published Batch A note. Python 3.11+, standard library.
+"""Offline check of the published research note. Python 3.11+, standard library.
 
 Use the per-run rates for the primary estimates, then check the post hoc
 observations against the case extracts. Never search for a latest run.
@@ -6,65 +6,35 @@ observations against the case extracts. Never search for a latest run.
 from collections import Counter, defaultdict
 import csv
 import json
-import math
-from statistics import mean, stdev
+from statistics import mean
 
-from batch_a import FAMILIES, RESULTS, per_run, select
+from batch_a import FAMILIES, INKLING, RESULTS, per_run, select
+from estimates import ARMS, CONTRASTS, close, count, flip_p, interval, read_json, require
 from review import check_cases
 import verify_archive
-
-CONTRASTS = {"closure": "XU", "wiring": "XL", "vocabulary": "LU", "brevity": "PU"}
-T975 = {7: 2.364624251592785, 19: 2.093024054408263}
-ARMS = "ULXP"
+import verify_inkling
 
 
-def require(ok, where):
-    if not ok:
-        raise ValueError(where)
-
-
-def close(actual, reference, where):
-    require(math.isclose(actual, reference, rel_tol=0, abs_tol=1e-8),
-            f"{where} differs, got {actual} vs {reference}")
-
-
-def read_json(path):
-    return json.loads(path.read_bytes())
-
-
-def count(rate, n):
-    value = round(rate * n)
-    require(0 <= value <= n, "invalid rate")
-    close(value / n, rate, "rate does not recover an integer count")
-    return value
-
-
-def interval(x):
-    m = mean(x)
-    delta = T975[len(x) - 1] * stdev(x) / math.sqrt(len(x))
-    return m, m - delta, m + delta
-
-
-def flip_p(counts):
-    # Count all sign patterns, including ties, without enumerating the full matrix.
-    mass = Counter({0: 1})
-    for x in counts:
-        nxt = Counter()
-        for total, n in mass.items():
-            nxt[total + x] += n
-            nxt[total - x] += n
-        mass = nxt
-    threshold = abs(sum(counts))
-    return sum(n for t, n in mass.items() if abs(t) >= threshold) / (2 ** len(counts))
+def verdict(eligible):
+    """Each entry is (meets support criteria, meets null criteria) for a gated family."""
+    if sum(support for support, _ in eligible) >= 3:
+        return "substantial support"
+    if len(eligible) >= 3 and all(null for _, null in eligible):
+        return "null"
+    return "inconclusive"
 
 
 def primary():
     archived = read_json(RESULTS / "decision_20261212/decision.json")
-    passed, support, nulls, contrasts = [], [], [], {}
-    for family, path in select().items():
+    original, eligible, strict = {}, {}, {}
+    grids, contrasts = {}, {}
+    paths = select()
+    paths[INKLING] = RESULTS / INKLING.main / "summary.json"
+    for family, path in paths.items():
         model, n = family.label, family.worlds
-        grid = per_run(family, path)
-        ref = archived["models"][family.model]
+        grid = grids[model] = per_run(family, path)
+        ref = (verify_inkling.reference(read_json(path)) if family == INKLING
+               else archived["models"][family.model])
         gate = True
         every = True
         gaps, errors = {}, {}
@@ -106,28 +76,37 @@ def primary():
         reduction = (errors["X"] - errors["U"]) / errors["X"]
         close(reduction, ref["relative_pair_error_reduction_X_to_U"], f"{model} reduction")
         print(f"  Pair errors, X to U: {errors['X']} to {errors['U']} ({reduction:.1%} reduction)")
-        if model == "Scratch" or not gate:
+        if model == "Scratch":
             continue
-        passed.append(model)
         m, lo, hi = stats["closure"]
         w, wl, wh = stats["wiring"]
-        if m >= 10 and lo > 0 and reduction >= .25 and (wl > 0 or wh < 0) and w / m >= 2 / 3:
-            support.append(model)
-        if abs(m) < 5 and lo > -10 and hi < 10:
-            nulls.append(model)
-    verdict = "inconclusive"
-    if len(support) >= 3:
-        verdict = "substantial support"
-    elif len(passed) >= 3 and nulls == passed:
-        verdict = "null"
-    require(verdict == archived["verdict_three_open_models_provisional_on_inkling"], "verdict")
-    print(f"\nThe verdict across three pretrained families is {verdict}.")
-    print(f"Models meeting the null criteria include {', '.join(nulls)}.")
-    require(len(passed) == 3, "Pretrained gate count")
+        clears_bar = m >= 10 and lo > 0
+        support = clears_bar and reduction >= .25 and (wl > 0 or wh < 0) and w / m >= 2 / 3
+        null = abs(m) < 5 and lo > -10 and hi < 10
+        require((clears_bar, gate and support, null) ==
+                (ref["closure_clears_bar"], ref["support_this_model"], ref["null_shape"]),
+                f"{model} decision criteria")
+        if clears_bar:
+            close(w / m, ref["wiring_share"], f"{model} wiring share")
+            print(f"  Wiring share at the point estimates: {w / m:.1%}. Full support criteria met: {support}")
+        if gate:
+            eligible[model] = support, null
+            if family != INKLING:
+                original[model] = support, null
+        if every:
+            strict[model] = support, null
+    require(verdict(original.values()) == archived["verdict_three_open_models_provisional_on_inkling"],
+            "Three-family verdict")
+    require(len(original) == 3 and len(eligible) == 4 and strict.keys() == eligible.keys() - {"Gemma"},
+            "Pretrained gate membership")
+    require(verdict(eligible.values()) == verdict(strict.values()) == "inconclusive", "Four-family verdict")
+    print("\nFour pretrained families pass on arm means. Three pass on every run.")
+    print("Models meeting the null criteria:", ", ".join(k for k, (_, null) in eligible.items() if null))
     for label in ("closure", "brevity"):
-        pooled = [mean(contrasts[m, label][s] for m in passed) for s in range(8)]
+        pooled = [mean(contrasts[m, label][s] for m in original) for s in range(8)]
         m, lo, hi = interval(pooled)
-        print(f"Post hoc {label}, averaged within world  {m:+.3f} [{lo:+.3f}, {hi:+.3f}]")
+        print(f"Original three-family {label}, averaged within world  {m:+.3f} [{lo:+.3f}, {hi:+.3f}]")
+    return grids
 
 
 def field_rows():
@@ -217,11 +196,11 @@ def secondary():
         print(f"{model:9s} X field-first {errors['X']['first_error_field_or_wiring']}/{errors['X']['n_fail']} failures"
               f"   standalone {single:.5g}   predecessor {used:.5g}   adjusted X-L {mean(excess):+.6g}"
               f"   positive {sum(x > 0 for x in excess)}/{n}   name P-U {mean(pipe):+.3f}")
-    print("Pretrained exact counts out of 1,728:", dict(pooled))
+    print("Original three-family exact counts out of 1,728:", dict(pooled))
     pooled_pipe = list(map(mean, zip(*penalties, strict=True)))
     check_summary(pooled_pipe, ref["Pretrained", "name_wrong_gap_pp_PU"])
     m, lo, hi = interval(pooled_pipe)
-    print(f"Pretrained correct-prefix name P-U, averaged within world  {m:+.3f} [{lo:+.3f}, {hi:+.3f}]")
+    print(f"Original three-family correct-prefix name P-U, averaged within world  {m:+.3f} [{lo:+.3f}, {hi:+.3f}]")
 
 
 def probe_agreement(paired):
@@ -240,12 +219,13 @@ def probe_agreement(paired):
 
 
 def main():
-    primary()
+    grids = primary()
     secondary()
     check_cases.roles()
     probe_agreement(check_cases.probes())
+    verify_inkling.check(grids)
     verify_archive.verify()
-    print("\nBatch A verified. PLAN verdict: inconclusive.")
+    print("\nBatch A and Inkling verified (208 runs). PLAN verdict: inconclusive.")
 
 
 if __name__ == "__main__":

@@ -18,7 +18,10 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_offline_check_has_no_site_dependencies(tmp_path):
     result = subprocess.run([sys.executable, "-B", "-S", ROOT / "analysis/verify.py"],
                             cwd=tmp_path, check=True, capture_output=True, text=True)
-    assert "Batch A verified. PLAN verdict: inconclusive." in result.stdout
+    assert "Batch A and Inkling verified (208 runs). PLAN verdict: inconclusive." in result.stdout
+    assert "Q1 below the comparison mean in 4 of 8" in result.stdout
+    assert "Q2 positive within Inkling in 8 of 8" in result.stdout
+    assert "Inkling messages: 64,639 complete" in result.stdout
     assert "Sign-count difference" in result.stdout
     assert not list(tmp_path.iterdir())
 

@@ -10,22 +10,26 @@ python -B analysis/verify.py
 python -B analysis/batch_a.py --out scratch/decision-01
 ```
 
-The first command reads the [four named releases](../analysis/batch_a.py) and the
+The first command reads the [five named releases](../analysis/batch_a.py) and the
 [case extracts](../analysis/review/README.md). It reconstructs integer success counts from per-run rates, pairs
-the arms by world, recomputes 16 estimates, intervals and exact sign-flip tests, and checks the gates. It also
-checks the word substitutions, correct-prefix measures, paired Qwen readouts and archive hashes. It writes no
-files.
+the arms by world, recomputes 20 estimates, intervals and exact sign-flip tests, and checks the gates. It
+applies PLAN to the four pretrained families under both gate readings. It also checks the word substitutions,
+correct-prefix measures, paired Qwen readouts, [Inkling comparisons](../analysis/verify_inkling.py) and archive
+hashes. This is a check of the released evidence. Replaying the scorer or the message parser requires the
+original runs. The command writes no files.
 
-Look for the closure estimates **+1.542, +4.125, +4.292 and +0.250**. One
+Look for the closure estimates **+1.542, +4.125, +4.292, +0.250 and +16.167** in print order
+(Qwen, Gemma, SmolLM3, scratch, Inkling). One
 [documented Gemma sign-count difference](../RESULTS.md#process-and-corrections) is expected. Other numerical
 discrepancies should stop the check. The last line is
 
 ```text
-Batch A verified. PLAN verdict: inconclusive.
+Batch A and Inkling verified (208 runs). PLAN verdict: inconclusive.
 ```
 
-The second command invokes the original [decision script](../analysis/decision_rule.py) with one summary per
-family. It writes `scratch/decision-01/decision.json`. That replay retains the historical sign counts. Path
+The second command invokes the original [decision script](../analysis/decision_rule.py) for the first three
+pretrained models and scratch. It writes `scratch/decision-01/decision.json`. That replay retains the historical
+sign counts and the provisional verdict before Inkling. Path
 strings identify the selected summaries and can differ between machines. The
 [archive guide](provenance/README.md) covers hash reconciliation and a strict JSON export for software that
 rejects `NaN`.
@@ -98,7 +102,7 @@ python analysis/batch_a.py --summary "QWEN_DIR/summary.json" --out scratch/decis
 python analysis/make_figures.py --summary "QWEN_DIR/summary.json" --primary-only --out scratch/figures-02
 ```
 
-For a full replay run the analyzer separately with the following lists, then repeat `--summary` for each of the
+For a Batch A replay run the analyzer separately with the following lists, then repeat `--summary` for each of the
 four explicit paths. The wrapper refuses a repeated model, another coverage level, an incomplete world grid or
 mismatched per-run gaps. It never expands a wildcard or chooses a folder by recency. With replacements the
 plotter draws only Figures 1 and 2 because the secondary tables belong to the published runs.
@@ -131,6 +135,19 @@ across platforms. Line endings, paths and the order of sample strings from direc
 
 `batch_a.py` and `decision_rule.py` retain the original three-family decision. Do not pass Inkling as a
 replacement to either command.
+
+To rebuild the [additional extracts](../analysis/review/inkling/README.md), install the project as in
+section 2 and supply the original study root with its `data` and `runs` directories. The extractor reads the
+specific completed attempts named by the released tables. It requires the final token arrays, compares
+the 32 Inkling configurations after removing job and service identifiers, and checks the saved message markers.
+
+```sh
+python analysis/extract_inkling.py --study STUDY_ROOT --out scratch/inkling-cases-01
+```
+
+For a second check, run the same command with `--native` and a new output path in a Linux environment with
+`tml-renderers==0.5.0`. This additionally parses all 64,640 saved replies with the Inkling renderer offline.
+Compare CSV contents after decompression because gzip encoders can differ across platforms.
 
 ### Earlier case tables
 

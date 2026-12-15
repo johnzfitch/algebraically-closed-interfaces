@@ -2,6 +2,9 @@
 
 [Read the complete Qwen example](example.json) · [Run the offline checks](../../docs/REPRODUCING.md) · [Back to the note](../../README.md)
 
+The [Inkling supplement](inkling/README.md) covers the later 32 runs, the four-model junction counts and
+all 800 eight-call Inkling X programs on Depth. The original selection below is unchanged.
+
 These are post hoc extracts from the completed Batch A runs. All tasks are synthetic. The files include
 successes as well as failures within each stated selection. World numbers are shared across families. Repeated
 rows, fields, prompts and model families within a world are dependent.

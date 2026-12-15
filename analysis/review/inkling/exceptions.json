@@ -1,0 +1,127 @@
+[
+  {
+    "seed": 0,
+    "arm": "P",
+    "split": "depth_pair",
+    "item": "depthpair-0154",
+    "target": " kukug | posof | morab | nonin | mogik",
+    "messages": null,
+    "tokens": 132,
+    "original_exact": false,
+    "original_error": {
+      "cls": "unparseable",
+      "step": 2,
+      "detail": "segment 2 has 0 tokens"
+    },
+    "final_exact": null,
+    "final_error": null
+  },
+  {
+    "seed": 7,
+    "arm": "P",
+    "split": "atomic_only",
+    "item": "atomonly-0011",
+    "target": " ritid | robir",
+    "messages": [
+      " ritid",
+      " robir"
+    ],
+    "tokens": 11,
+    "original_exact": false,
+    "original_error": {
+      "cls": "unparseable",
+      "step": 0,
+      "detail": "segment 0 has 2 tokens"
+    },
+    "final_exact": false,
+    "final_error": {
+      "cls": "wrong_primitive",
+      "step": 0,
+      "detail": {
+        "pred": "robir",
+        "want": "ritid"
+      }
+    }
+  },
+  {
+    "seed": 7,
+    "arm": "P",
+    "split": "atomic_only",
+    "item": "atomonly-0015",
+    "target": " ritid | finof",
+    "messages": [
+      " ritid",
+      " finof"
+    ],
+    "tokens": 11,
+    "original_exact": false,
+    "original_error": {
+      "cls": "unparseable",
+      "step": 0,
+      "detail": "segment 0 has 2 tokens"
+    },
+    "final_exact": false,
+    "final_error": {
+      "cls": "wrong_primitive",
+      "step": 0,
+      "detail": {
+        "pred": "finof",
+        "want": "ritid"
+      }
+    }
+  },
+  {
+    "seed": 7,
+    "arm": "P",
+    "split": "atomic_only",
+    "item": "atomonly-0022",
+    "target": " ritid | dolaj",
+    "messages": [
+      " ritid",
+      " dolaj"
+    ],
+    "tokens": 11,
+    "original_exact": false,
+    "original_error": {
+      "cls": "unparseable",
+      "step": 0,
+      "detail": "segment 0 has 2 tokens"
+    },
+    "final_exact": false,
+    "final_error": {
+      "cls": "wrong_primitive",
+      "step": 0,
+      "detail": {
+        "pred": "dolaj",
+        "want": "ritid"
+      }
+    }
+  },
+  {
+    "seed": 7,
+    "arm": "P",
+    "split": "atomic_only",
+    "item": "atomonly-0032",
+    "target": " ritid | zabaf",
+    "messages": [
+      " ritid",
+      " zabaf"
+    ],
+    "tokens": 11,
+    "original_exact": false,
+    "original_error": {
+      "cls": "unparseable",
+      "step": 0,
+      "detail": "segment 0 has 2 tokens"
+    },
+    "final_exact": false,
+    "final_error": {
+      "cls": "wrong_primitive",
+      "step": 0,
+      "detail": {
+        "pred": "zabaf",
+        "want": "ritid"
+      }
+    }
+  }
+]

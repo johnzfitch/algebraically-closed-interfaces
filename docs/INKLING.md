@@ -3,8 +3,9 @@
 **12 December 2026 · Reporting note for an open question**
 
 > [!NOTE]
-> Added 15 December 2026: the results are in [Section 8 of the research note](../README.md#8-the-looped-model) and
-> [RESULTS](../RESULTS.md#inkling-2-mini). The text below is unchanged.
+> Results added 15 December 2026. See [the research note](../README.md#8-the-looped-model),
+> [the detailed comparisons](../RESULTS.md#inkling-2-mini) and the
+> [reply audit](../analysis/review/inkling/README.md). The text below is unchanged.
 
 The [questions](../analysis/INKLING_QUESTIONS.md) and [outcome table](../analysis/INKLING_OUTCOMES.md) were
 recorded before the Inkling main batch started. The [comparison program](../analysis/inkling_compare.py) was
