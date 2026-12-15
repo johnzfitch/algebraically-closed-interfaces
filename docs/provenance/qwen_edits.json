@@ -1,0 +1,31 @@
+{
+  "explore_probes.py": {
+    "published_sha256": "b82f4a7c2bea66cce0adb56f1a6897b79d3cf2f09469c209c10a38f09b47d42b",
+    "crlf": true,
+    "reverse_edits": [
+      {
+        "start": 51,
+        "stop": 55,
+        "lines": [
+          "        ev = {x['id']: x for x in map(json.loads, open(os.path.join(att, 'eval', 'step_000800', 'pair.jsonl'),\n"
+        ]
+      }
+    ]
+  },
+  "explore_cuts.py": {
+    "published_sha256": "f08db834d1eb1d38e3af372ee7a10fdd4c9881cd05ba3b70378e9409c9fe752d",
+    "crlf": false,
+    "reverse_edits": [
+      {
+        "start": 356,
+        "stop": 359,
+        "lines": []
+      },
+      {
+        "start": 379,
+        "stop": 383,
+        "lines": []
+      }
+    ]
+  }
+}

@@ -5,12 +5,18 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "algenv"
 version = "0.1.0"
-description = "Closed versus bespoke interfaces and compositional generalization (experiment 1, see PLAN.md)"
+description = "Shared field names and compositional generalization (experiment 1, see docs/PLAN.md)"
 requires-python = ">=3.11"
 dependencies = ["numpy"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+figures = ["matplotlib>=3.7"]
+analysis = ["scipy", "pandas", "scikit-learn"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src", "analysis"]
