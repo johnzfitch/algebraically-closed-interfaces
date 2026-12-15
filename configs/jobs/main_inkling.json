@@ -1,0 +1,354 @@
+[
+ {
+  "trainer": "tinker_pipe",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 0,
+   "phase": "main",
+   "n-composed": 2000
+  }
+ },
+ {
+  "trainer": "tinker_pipe",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 0,
+   "phase": "main",
+   "n-composed": 2000
+  }
+ },
+ {
+  "trainer": "tinker_pipe",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 0,
+   "phase": "main",
+   "n-composed": 2000
+  }
+ },
+ {
+  "trainer": "tinker_pipe",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 0,
+   "phase": "main",
+   "n-composed": 2000
+  }
+ },
+ {
+  "trainer": "tinker_pipe",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 1,
+   "phase": "main",
+   "n-composed": 2000
+  }
+ },
+ {
+  "trainer": "tinker_pipe",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 1,
+   "phase": "main",
+   "n-composed": 2000
+  }
+ },
+ {
+  "trainer": "tinker_pipe",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 1,
+   "phase": "main",
+   "n-composed": 2000
+  }
+ },
+ {
+  "trainer": "tinker_pipe",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 1,
+   "phase": "main",
+   "n-composed": 2000
+  }
+ },
+ {
+  "trainer": "tinker_pipe",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 2,
+   "phase": "main",
+   "n-composed": 2000
+  }
+ },
+ {
+  "trainer": "tinker_pipe",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 2,
+   "phase": "main",
+   "n-composed": 2000
+  }
+ },
+ {
+  "trainer": "tinker_pipe",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 2,
+   "phase": "main",
+   "n-composed": 2000
+  }
+ },
+ {
+  "trainer": "tinker_pipe",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 2,
+   "phase": "main",
+   "n-composed": 2000
+  }
+ },
+ {
+  "trainer": "tinker_pipe",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 3,
+   "phase": "main",
+   "n-composed": 2000
+  }
+ },
+ {
+  "trainer": "tinker_pipe",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 3,
+   "phase": "main",
+   "n-composed": 2000
+  }
+ },
+ {
+  "trainer": "tinker_pipe",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 3,
+   "phase": "main",
+   "n-composed": 2000
+  }
+ },
+ {
+  "trainer": "tinker_pipe",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 3,
+   "phase": "main",
+   "n-composed": 2000
+  }
+ },
+ {
+  "trainer": "tinker_pipe",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 4,
+   "phase": "main",
+   "n-composed": 2000
+  }
+ },
+ {
+  "trainer": "tinker_pipe",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 4,
+   "phase": "main",
+   "n-composed": 2000
+  }
+ },
+ {
+  "trainer": "tinker_pipe",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 4,
+   "phase": "main",
+   "n-composed": 2000
+  }
+ },
+ {
+  "trainer": "tinker_pipe",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 4,
+   "phase": "main",
+   "n-composed": 2000
+  }
+ },
+ {
+  "trainer": "tinker_pipe",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 5,
+   "phase": "main",
+   "n-composed": 2000
+  }
+ },
+ {
+  "trainer": "tinker_pipe",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 5,
+   "phase": "main",
+   "n-composed": 2000
+  }
+ },
+ {
+  "trainer": "tinker_pipe",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 5,
+   "phase": "main",
+   "n-composed": 2000
+  }
+ },
+ {
+  "trainer": "tinker_pipe",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 5,
+   "phase": "main",
+   "n-composed": 2000
+  }
+ },
+ {
+  "trainer": "tinker_pipe",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 6,
+   "phase": "main",
+   "n-composed": 2000
+  }
+ },
+ {
+  "trainer": "tinker_pipe",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 6,
+   "phase": "main",
+   "n-composed": 2000
+  }
+ },
+ {
+  "trainer": "tinker_pipe",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 6,
+   "phase": "main",
+   "n-composed": 2000
+  }
+ },
+ {
+  "trainer": "tinker_pipe",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 6,
+   "phase": "main",
+   "n-composed": 2000
+  }
+ },
+ {
+  "trainer": "tinker_pipe",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "U",
+   "coverage": "k2",
+   "seed": 7,
+   "phase": "main",
+   "n-composed": 2000
+  }
+ },
+ {
+  "trainer": "tinker_pipe",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "L",
+   "coverage": "k2",
+   "seed": 7,
+   "phase": "main",
+   "n-composed": 2000
+  }
+ },
+ {
+  "trainer": "tinker_pipe",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "X",
+   "coverage": "k2",
+   "seed": 7,
+   "phase": "main",
+   "n-composed": 2000
+  }
+ },
+ {
+  "trainer": "tinker_pipe",
+  "args": {
+   "model": "inkling-2-mini",
+   "arm": "P",
+   "coverage": "k2",
+   "seed": 7,
+   "phase": "main",
+   "n-composed": 2000
+  }
+ }
+]

@@ -8,6 +8,7 @@ import sys
 import pytest
 
 import batch_a
+import verify_archive
 from verify import flip_p
 from verify_archive import portable
 
@@ -31,6 +32,21 @@ def test_explicit_selection_keeps_the_other_three_models(tmp_path):
     assert selected == {**archived, qwen: alternate.resolve()}
     with pytest.raises(ValueError, match="repeated"):
         batch_a.select([archived[qwen], alternate])
+
+
+def test_inkling_archive_includes_the_job_list_and_the_later_queue_helper(tmp_path):
+    out = tmp_path / "export"
+    verify_archive.verify(out)
+    gate = json.loads((out / "worktree/gate/records/main_inkling_20261211-211839.json").read_bytes())
+    jobs = json.loads((out / "worktree" / gate["jobs_file"]).read_bytes())
+    assert [(j["args"]["seed"], j["args"]["arm"]) for j in jobs] == [
+        (seed, arm) for seed in range(8) for arm in "ULXP"]
+    assert all(j["trainer"] == "tinker_pipe" and j["args"]["n-composed"] == 2000 for j in jobs)
+    helper = "scripts/jobs_common.py"
+    assert gate["source_sha256"][helper] != verify_archive.digest((out / "batch-a" / helper).read_bytes())
+    for path in ("inkling_main_20261215/inkling_compare.json", "inkling_posthoc_20261215c/posthoc.json"):
+        assert json.loads((out / "portable/analysis/results" / path).read_bytes()) == json.loads(
+            (batch_a.RESULTS / path).read_bytes())
 
 
 @pytest.mark.parametrize("change", [dict(model="unknown"), dict(coverage="dense"), dict(n_runs=31),

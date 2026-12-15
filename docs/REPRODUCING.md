@@ -65,7 +65,7 @@ python scripts/make_data.py --seeds 8 9 10 11 12 13 14 15 16 17 18 19 --n-compos
 ```
 
 This gives 20 worlds, 140 test files and 36 training files, plus manifests under `data/exp1/`. The first eight
-worlds support the three pretrained families as well as scratch. The remaining twelve belong to scratch. For a
+worlds support all four pretrained families as well as scratch. The remaining twelve belong to scratch. For a
 quick inspection, compare the targets in `seed0/k2/test_iid.jsonl`, `test_atomic.jsonl` and
 `test_atomic_only.jsonl` with [the three examples](../analysis/review/example.json). The seed regenerates
 targets. Model answers come from the retained runs.
@@ -109,6 +109,30 @@ plotter draws only Figures 1 and 2 because the secondary tables belong to the pu
 | Gemma | [main_rp_gemma.json](../configs/jobs/main_rp_gemma.json) | 0–7 |
 | SmolLM3 | [main_rp_smollm3.json](../configs/jobs/main_rp_smollm3.json) | 0–7 |
 | Scratch | [main_rp_scratch.json](../configs/jobs/main_rp_scratch.json) | 0–19 |
+
+### Inkling replay
+
+Inkling uses a separate [job list](../configs/jobs/main_inkling.json). Run the following in the isolated
+checkout with the four pretrained families' retained outputs. The last two commands also need the final
+`.npz` token arrays. No Tinker connection is involved.
+
+```sh
+python analysis/analyze_main.py configs/jobs/main_inkling.json
+python analysis/inkling_compare.py main scratch/inkling-comparison-01
+python analysis/inkling_posthoc.py scratch/inkling-posthoc-01
+```
+
+Compare the first output with the [archived summary](../analysis/results/main_inkling_20261214-160927/summary.json).
+The analyzer flags two configuration keys. The original records varied only in the service identifiers
+`tinker_run_id` and `tinker_info.model_id` beyond arm, seed and attempt path. Investigate any other difference.
+The other references are [the frozen comparison](../analysis/results/inkling_main_20261215/inkling_compare.json)
+and [post hoc revision c](../analysis/results/inkling_posthoc_20261215c/posthoc.json). Compare parsed numbers
+across platforms. Line endings, paths and the order of sample strings from directory listings can vary.
+
+`batch_a.py` and `decision_rule.py` retain the original three-family decision. Do not pass Inkling as a
+replacement to either command.
+
+### Earlier case tables
 
 The [case extractor](../analysis/extract_review.py) also needs final per-token NPZ arrays and the separate
 audit's Qwen L fits. Given a study root containing `data/` and `runs/`, and a fit root containing `Qwen/L0/`
