@@ -55,9 +55,11 @@ python analysis/make_inkling_figures.py --out scratch/figures-inkling-01
 
 The package itself depends on NumPy. The optional groups add pytest, Matplotlib, SciPy, pandas and
 scikit-learn. The synthetic Inkling tests use SciPy and skip if it is unavailable. No weight download, API key,
-CUDA runtime or paid service is needed for these checks. The first figure command writes eight PNGs in light and dark
-pairs, and the second writes the six Inkling PNGs (Figures 5 to 7) from the published Inkling result files. It leaves the [published figures](figures/) intact. Byte-level rendering can depend on the library, font
-and platform versions.
+CUDA runtime or paid service is needed for these checks. The first figure command writes Figures 1–4 in
+both themes. The primary plots include all five families. Figures 3 and 4 cover the original Batch A.
+The second command draws Figures 5–7 from the Inkling comparisons and the four pretrained per-run tables.
+Both commands leave the [published figures](figures/) intact. Byte-level rendering can depend on the library,
+font and platform versions.
 
 ## 3. Recreate the tasks from seeds
 
@@ -105,7 +107,8 @@ python analysis/make_figures.py --summary "QWEN_DIR/summary.json" --primary-only
 For a Batch A replay run the analyzer separately with the following lists, then repeat `--summary` for each of the
 four explicit paths. The wrapper refuses a repeated model, another coverage level, an incomplete world grid or
 mismatched per-run gaps. It never expands a wildcard or chooses a folder by recency. With replacements the
-plotter draws only Figures 1 and 2 because the secondary tables belong to the published runs.
+plotter draws only Figures 1 and 2 for the original four Batch A families. Inkling and the secondary tables
+belong to the published runs.
 
 | Family | Completed job list | Expected worlds |
 |:---|:---|:---|
