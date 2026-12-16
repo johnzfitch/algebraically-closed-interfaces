@@ -1,7 +1,7 @@
 # Reconciling the archive
 
-This index covers the [12 December 2026 release](https://github.com/johnzfitch/algebraically-closed-interfaces/tree/8650fcb8c4a3bdf72f3c201fcc72a1dbfe5d44a1)
-and the [15 December Inkling addition](https://github.com/johnzfitch/algebraically-closed-interfaces/tree/265149a0deed68d783fb8025ec9890c069b9b2ac).
+This index covers the [12 December 2026 release](https://github.com/johnzfitch/closed-interfaces-study/tree/8650fcb8c4a3bdf72f3c201fcc72a1dbfe5d44a1)
+and the [15 December Inkling addition](https://github.com/johnzfitch/closed-interfaces-study/tree/265149a0deed68d783fb8025ec9890c069b9b2ac).
 The [notebook](../STAGE0.md), gate records, predictions and scored reports retain their historical contents.
 These checks compare bytes and recorded hashes. They provide no external timestamp or independent registration.
 

@@ -1,18 +1,24 @@
-# Do shared field names help language models compose unfamiliar programs?
+# Do closed interfaces help language models compose unfamiliar programs?
 
 **Zack Fitch** · 12 December 2026 · Research note · Inkling results added 15 December 2026
 
 [Results and corrections](RESULTS.md) · [Check the evidence](#11-reproducing) · [Plan](docs/PLAN.md) · [Lab notebook](docs/STAGE0.md) · [Research decisions](docs/HISTORY.md)
 
-A model knows how to sort a list and how to compute a running total. It has never seen one follow the other.
-Will it write the chain more reliably if both operations use the same field names?
+In a **closed** interface, every operation reads and writes the same kind of slot, much as an algebra's
+operations take and return elements of one set. Any output can be the next input, and each step can be written
+without looking at its neighbours. In a **bespoke** interface, every operation has its own input and output
+fields. Chaining two of them means wiring one's output field into the other's input, so the text at the
+junction depends on both.
 
-**The verdict under the pre-specified rule is inconclusive.** Shared names reduced the mean generalization
-gap by **1.5, 4.1 and 4.3 percentage points** in Qwen, Gemma and SmolLM3, and all three 95% intervals
-included zero. In [Inkling 2 Mini](#8-the-looped-model), the only looped transformer, the reduction was
-**16.2 points [6.3, 26.0]**. On this test, moving each output name next to the operation that produces it
-recovered just **0.3 points [−11.0, +11.6]** of that. A positive verdict needed a substantial benefit,
-traceable to that placement, in at least three models.
+Suppose a model has learned to sort a list and to compute a running total but has never seen one follow the
+other. Will it write that chain more reliably if the interface is closed?
+
+**The verdict under the pre-specified rule is inconclusive.** Compared with the bespoke interface, the closed
+one reduced the mean generalization gap by **1.5, 4.1 and 4.3 percentage points** in Qwen, Gemma and
+SmolLM3, and all three 95% intervals included zero. In [Inkling 2 Mini](#8-the-looped-model), the only
+looped transformer, the reduction was **16.2 points [6.3, 26.0]**. On this test, moving each output name
+next to the operation that produces it recovered just **0.3 points [−11.0, +11.6]** of that. A positive
+verdict needed a substantial benefit, traceable to that placement, in at least three models.
 
 After unblinding, the raw answers showed a more specific failure. Qwen correctly returned `ribet` when asked
 to sort a list. When the next operation needed that result, Qwen changed one word.
@@ -60,8 +66,12 @@ explain that decision.
 
 ## 2. Design
 
-A **world** is a random assignment of names, a graph of trained operation pairs and a set of examples. Each
-world has 30 list-to-list operations, called primitives. The primitive names and field names are invented
+The experiment is repeated in independently generated **worlds**: eight for each pretrained model and 20 for
+scratch. A world is a fresh random draw of the task, with new invented names, a different choice of which
+operation pairs are trained together, and its own examples. Worlds are the replicates: every interval and sign
+count treats one world as one observation.
+
+Each world has 30 list-to-list operations, called primitives. The primitive names and field names are invented
 five-letter strings. Symbols such as `x` and the keyword `return` stay fixed. Every interface can express the
 same chains. A **junction** is the point in a chain where one operation's output feeds the next operation.
 
@@ -78,9 +88,10 @@ interface, or arm.
 | **L** · Local | `pitif ( dolaj : x ) . petif ; faban ( widiz : @ ) . nazad ; sagut ( sorif : @ ) . surub ; return @` |
 | **P** · Pipe | <code>pitif &#124; faban &#124; sagut</code> |
 
-In U, every operation reads `rulef` and writes `vegik`. In X, `faban` reads `widiz` and must refer back to
-`petif`, the output of `pitif`. In L, `pitif` names `petif` itself, so `faban` can simply refer to the previous
-result, `@`. P generates only operation names and separators.
+U is the closed interface: every operation reads `rulef` and writes `vegik`. X and L are bespoke. In X,
+`faban` reads `widiz` and must refer back to `petif`, the output of `pitif`. In L, `pitif` names `petif`
+itself, so `faban` can simply refer to the previous result, `@`. P generates only operation names and
+separators.
 
 U and X share a template and differ only in their field names. L keeps X's operation-specific names but moves each
 output name to the call that produces it. U, X and L have the same number of tokens per program under every
@@ -129,11 +140,11 @@ The plan names four.
 \underbrace{g_P-g_U}_{\text{brevity}}
 ```
 
-A positive **closure** means the uniform interface generalizes better than the crossing one. **Wiring** asks
-how much of that comes from placing each output name next to the call that produces it. **Vocabulary** is the
-remainder, attributed to operation-specific names. **Brevity** compares the short pipe format with U. The
-split of closure is an arithmetic identity, and L changes more than placement, so *wiring* and *vocabulary*
-name hypotheses rather than isolated causes.
+A positive **closure** means the closed interface, U, generalizes better than the bespoke crossing one, X.
+**Wiring** asks how much of that comes from placing each output name next to the call that produces it.
+**Vocabulary** is the remainder, attributed to operation-specific names. **Brevity** compares the short pipe format
+with U. The split of closure is an arithmetic identity, and L changes more than placement, so *wiring* and
+*vocabulary* name hypotheses rather than isolated causes.
 
 [PLAN v5](docs/PLAN.md?plain=1#L231-L267) uses mean contrasts, 95% t intervals and exact sign-flip tests over worlds. A family counts only if it passes a **gate** showing that it learned the training task: at least 95% mean accuracy in every arm, both on IID and on the 81 Atomic prompts for the 27 chained operations. At least three pretrained families must pass. A separate atomic-only gate requires all nine remaining Atomic answers to be correct.
 

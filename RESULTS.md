@@ -15,8 +15,9 @@ dated results remain available as historical records.
 ## Primary estimates
 
 An arm's gap is IID exact match minus Pair exact match, in percentage points. Each family has 300 prompts per
-split, arm and world. The contrasts subtract gaps **within** the same world. Each row below is a mean across
-worlds.
+split, arm and world. A world is an independently generated copy of the task and the unit of replication ([research
+note §2](README.md#2-design)). The contrasts subtract gaps **within** the same world. Each row below is a mean
+across worlds.
 
 | Family | Worlds | U · uniform | L · local | X · crossing | P · pipe |
 |:---|---:|---:|---:|---:|---:|

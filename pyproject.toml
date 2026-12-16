@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "algenv"
 version = "0.1.0"
-description = "Shared field names and compositional generalization (experiment 1, see docs/PLAN.md)"
+description = "Closed versus bespoke interfaces and compositional generalization (experiment 1, see docs/PLAN.md)"
 requires-python = ">=3.11"
 dependencies = ["numpy"]
 
